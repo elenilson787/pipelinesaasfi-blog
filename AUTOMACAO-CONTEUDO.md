@@ -9,8 +9,12 @@
   cripto — Bitcoin, Ethereum, ETFs, Fed, juros, inflação, bolsas e
   regulação.
 
-A tarefa diária prepara no máximo 1 rascunho por site por dia, cada um
-no seu repositório (`drafts-news/`), e nada é publicado sem aprovação.
+A tarefa diária publica sozinha, sem esperar aprovação: no máximo 1
+rascunho por site por dia, cada um no seu repositório e no seu assunto.
+Depois de publicar, o Mestre avisa no chat com os links. Trava de
+segurança: se algum fato central estiver incerto ou for rumor sem fonte
+oficial, o rascunho fica em `drafts-news/` e NÃO é publicado — o
+Elenilson decide.
 
 Plano de publicações automáticas (com aprovação humana antes de publicar)
 para manter o blog ativo e crescer o tráfego — que é o que faz o AdSense
