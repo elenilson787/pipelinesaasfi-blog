@@ -14,7 +14,8 @@ const reviews = defineCollection({
     rating: z.coerce.number().optional(),
     toolName: z.string().optional(),
     price: z.string().optional(),
-    image: z.string().optional(), // <--- CAMPO DE IMAGEM ADICIONADO COM SUCESSO
+    image: z.string().optional(), // capa/thumbnail da postagem (ex.: "/images/reviews/n8n-vs-make.png")
+    imageAlt: z.string().optional(), // texto alternativo da capa (acessibilidade/SEO)
     faqs: z.array(
       z.object({
         question: z.string(),

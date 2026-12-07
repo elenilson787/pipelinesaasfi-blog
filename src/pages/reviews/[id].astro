@@ -17,6 +17,12 @@ const { Content } = await render(review);
 // MONTAGEM DA URL CANÔNICA PADRONIZADA (Sempre com barra no final)
 const siteUrl = 'https://pipelineasafi.com';
 const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
+
+// URL absoluta da imagem de capa (para Open Graph / Twitter). Sem imagem, usa a capa padrão do site.
+const imageUrl = review.data.image
+  ? (review.data.image.startsWith('http') ? review.data.image : `${siteUrl}${review.data.image}`)
+  : `${siteUrl}/images/social/og-home.jpg`;
+const imageAlt = review.data.imageAlt || review.data.title;
 ---
 
 <!DOCTYPE html>
@@ -36,6 +42,11 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
     <meta property="og:description" content={review.data.description}>
     <meta property="og:url" content={canonicalUrl}>
     <meta property="og:site_name" content="PipelineSaaSFi">
+    <meta property="og:image" content={imageUrl}>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={review.data.title}>
+    <meta name="twitter:description" content={review.data.description}>
+    <meta name="twitter:image" content={imageUrl}>
 
     <!-- Injeção dos Schemas do Google (Rich Snippets) -->
     {review.data.toolName && review.data.rating && (
@@ -96,6 +107,13 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
                 <span>⏱️ {review.data.readTime}</span>
                 <span class="rating-tag">★ {review.data.rating} / 5</span>
             </div>
+
+            {/* Imagem de capa da postagem (aparece quando houver `image:` no frontmatter) */}
+            {review.data.image && (
+                <figure class="article-hero">
+                    <img src={review.data.image} alt={imageAlt} fetchpriority="high" />
+                </figure>
+            )}
 
             <!-- Corpo da Matéria formatado -->
             <div class="article-body">
@@ -311,6 +329,30 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
 
       .article-body li {
         margin-bottom: 0.6rem !important;
+      }
+
+      /* Imagem de capa da postagem */
+      .article-hero {
+        margin: 0 0 2rem 0 !important;
+      }
+
+      .article-hero img {
+        width: 100% !important;
+        max-height: 460px !important;
+        object-fit: cover !important;
+        border-radius: 14px !important;
+        border: 1px solid #334155 !important;
+        display: block !important;
+      }
+
+      /* Imagens dentro do texto (Markdown: ![legenda](/images/reviews/....webp)) */
+      .article-body img {
+        max-width: 100% !important;
+        height: auto !important;
+        border-radius: 10px !important;
+        border: 1px solid #334155 !important;
+        display: block !important;
+        margin: 1.5rem auto !important;
       }
 
       /* === ESTILOS DA SEÇÃO VISUAL DE FAQS === */
