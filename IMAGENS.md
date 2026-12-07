@@ -51,3 +51,11 @@ e use outro nome no frontmatter) antes de referenciá-lo.
 - [ ] Imagem em `public/images/reviews/`, 1200 × 630 px, `.webp`
 - [ ] `image:` + `imageAlt:` no frontmatter da postagem
 - [ ] `npm run build` sem erros e conferir a página no ar
+
+## Notícias
+
+As notícias usam o mesmo sistema, com os arquivos em
+`src/content/news/*.md` e as capas em `public/images/news/`. O frontmatter
+de uma notícia tem `title`, `description`, `date`, `category`, `image`,
+`imageAlt`, `sourceName` e `sourceUrl` — a capa aparece na home, na página
+`/news/`, dentro da notícia e no compartilhamento.

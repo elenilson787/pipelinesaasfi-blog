@@ -3,6 +3,11 @@ import { getCollection } from 'astro:content';
 
 // Busca os reviews usando a coleção do Astro 5
 const allReviews = await getCollection('reviews');
+
+// Últimas notícias, da mais recente para a mais antiga
+const latestNews = (await getCollection('news'))
+  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
+  .slice(0, 3);
 ---
 
 <!DOCTYPE html>
@@ -73,6 +78,7 @@ const allReviews = await getCollection('reviews');
             <!-- NAV COM LINKS DIRETO PARA AS CATEGORIAS -->
             <nav class="main-nav" aria-label="Main navigation">
                 <a href="#reviews">All Reviews</a>
+                <a href="/news/">News</a>
                 <a href="/categories/automation/">Automation</a>
                 <a href="/categories/developers/">Developers</a>
                 <a href="/categories/sales/">Sales</a>
@@ -211,6 +217,53 @@ const allReviews = await getCollection('reviews');
         <p>No reviews found.</p>
     )}
 </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE ÚLTIMAS NOTÍCIAS -->
+        <section class="content-section" id="news">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">Latest news</span>
+                        <h2>Crypto &amp; Finance News</h2>
+                    </div>
+                    <p>The latest developments in crypto and finance — with sources, dates and context.</p>
+                </div>
+
+                <div class="blog-grid">
+                    {latestNews.map((item) => (
+                        <article class="post-card" style="background-color: #1e293b !important; border: 1px solid #334155 !important; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); transition: transform 0.3s ease;">
+                            {item.data.image && (
+                                <div class="card-image-wrapper" style="width: 100%; height: 170px; overflow: hidden; border-radius: 10px; margin-bottom: 16px; background-color: #334155; border: 1px solid #334155;">
+                                    <a href={`/news/${item.id}/`}>
+                                        <img src={item.data.image} alt={item.data.imageAlt || item.data.title} class="card-thumbnail" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
+                                    </a>
+                                </div>
+                            )}
+                            <div class="card-badge" style="display: inline-block; width: fit-content; margin-bottom: 12px; padding: 4px 10px; color: #60a5fa; background: #12233d; border-radius: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">
+                                {item.data.category || 'News'}
+                            </div>
+                            <div class="card-content" style="display: flex; flex-direction: column; flex-grow: 1;">
+                                <h3 style="margin-bottom: 10px; font-size: 1.15rem; font-weight: 700; line-height: 1.4;">
+                                    <a href={`/news/${item.id}/`} style="color: #f1f5f9; text-decoration: none;">
+                                        {item.data.title}
+                                    </a>
+                                </h3>
+                                <p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.5; margin-bottom: 20px; flex-grow: 1;">
+                                    {item.data.description}
+                                </p>
+                                <div class="card-details" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #334155; padding-top: 14px; font-size: 0.85rem; color: #94a3b8; margin-bottom: 12px;">
+                                    <span>📅 {item.data.date}</span>
+                                    <a href={`/news/${item.id}/`} style="color: #60a5fa; text-decoration: none; font-weight: 700;">Read →</a>
+                                </div>
+                            </div>
+                        </article>
+                    ))}
+                </div>
+                <div style="text-align: center; margin-top: 28px;">
+                    <a href="/news/" class="secondary-button">View all news →</a>
+                </div>
             </div>
         </section>
 

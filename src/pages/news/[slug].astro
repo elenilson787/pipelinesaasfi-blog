@@ -1,0 +1,246 @@
+---
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const allNews = await getCollection('news');
+  return allNews.map((item) => ({
+    params: { slug: item.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const { Content } = await render(item);
+
+const siteUrl = 'https://pipelineasafi.com';
+const canonicalUrl = `${siteUrl}/news/${item.id}/`;
+const imageUrl = item.data.image
+  ? (item.data.image.startsWith('http') ? item.data.image : `${siteUrl}${item.data.image}`)
+  : `${siteUrl}/images/social/og-home.jpg`;
+const imageAlt = item.data.imageAlt || item.data.title;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{item.data.title} | PipelineSaaSFi</title>
+    <meta name="description" content={item.data.description}>
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph Tags -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content={item.data.title}>
+    <meta property="og:description" content={item.data.description}>
+    <meta property="og:url" content={canonicalUrl}>
+    <meta property="og:site_name" content="PipelineSaaSFi">
+    <meta property="og:image" content={imageUrl}>
+    <meta property="article:published_time" content={item.data.date}>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={item.data.title}>
+    <meta name="twitter:description" content={item.data.description}>
+    <meta name="twitter:image" content={imageUrl}>
+
+    <!-- NewsArticle Schema -->
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": item.data.title,
+      "description": item.data.description,
+      "image": [imageUrl],
+      "datePublished": item.data.date,
+      "author": { "@type": "Organization", "name": "PipelineSaaSFi", "url": siteUrl },
+      "publisher": { "@type": "Organization", "name": "PipelineSaaSFi", "url": siteUrl },
+      "mainEntityOfPage": canonicalUrl
+    })} />
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QRDV52HC7K"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QRDV52HC7K');
+    </script>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="container navbar-content">
+            <a href="/" class="logo" aria-label="PipelineSaaSFi home">
+                Pipeline<span>SaaS</span>Fi
+            </a>
+            <nav class="main-nav">
+                <a href="/#reviews">All Reviews</a>
+                <a href="/news/">News</a>
+                <a href="/categories/automation/">Automation</a>
+                <a href="/categories/developers/">Developers</a>
+                <a href="/categories/sales/">Sales</a>
+                <a href="/categories/productivity/">Productivity</a>
+                <a href="/#guides">Guides</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container content-section" style="padding-top: 40px; max-width: 900px; margin: 0 auto;">
+        <article class="review-article">
+            <div class="card-badge-vibrant">{item.data.category || 'News'}</div>
+            <h1 style="font-size: 2.6rem; font-weight: 800; line-height: 1.25; margin-bottom: 18px; color: #f1f5f9;">{item.data.title}</h1>
+
+            <div class="card-details-bar">
+                <span>📅 {item.data.date}</span>
+                {item.data.sourceName && (<span>Source: {item.data.sourceName}</span>)}
+            </div>
+
+            {item.data.image && (
+                <figure class="article-hero">
+                    <img src={item.data.image} alt={imageAlt} fetchpriority="high" />
+                </figure>
+            )}
+
+            <div class="article-body">
+                <Content />
+            </div>
+
+            {item.data.sourceUrl && (
+                <p style="margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid #334155; color: #94a3b8; font-size: 0.95rem;">
+                    Original reporting: <a href={item.data.sourceUrl} target="_blank" rel="noopener noreferrer" style="color: #60a5fa;">{item.data.sourceName || 'Source'}</a>
+                    &nbsp;·&nbsp; <a href="/news/" style="color: #60a5fa;">← All news</a>
+                </p>
+            )}
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col brand-col">
+                <a href="/" class="logo footer-logo">Pipeline<span>SaaS</span>Fi</a>
+                <p>Independent B2B software reviews, comparisons, and automated workflow guides to help teams scale faster.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Category Hubs</h4>
+                <ul>
+                    <li><a href="/categories/automation/">Automation Tools</a></li>
+                    <li><a href="/categories/developers/">Developer Tools</a></li>
+                    <li><a href="/categories/sales/">Sales & CRM</a></li>
+                    <li><a href="/categories/productivity/">Productivity</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal & Policies</h4>
+                <ul>
+                    <li><a href="/privacy-policy">Privacy Policy</a></li>
+                    <li><a href="/terms">Terms of Service</a></li>
+                    <li><a href="/affiliate-disclosure">Affiliate Disclosure</a></li>
+                    <li><a href="/contact">Contact Support</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom-bar">
+            <div class="container">
+                <p>&copy; 2026 PipelineSaaSFi. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <style is:global>
+      .card-badge-vibrant {
+        display: inline-block;
+        background: linear-gradient(135deg, #3b82f6, #60a5fa);
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 6px 14px;
+        border-radius: 20px;
+        margin-bottom: 16px;
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+      }
+      .card-details-bar {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 35px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #334155;
+        font-size: 0.95rem;
+        color: #94a3b8;
+        font-weight: 500;
+      }
+      .article-hero { margin: 0 0 2rem 0 !important; }
+      .article-hero img {
+        width: 100% !important;
+        max-height: 460px !important;
+        object-fit: cover !important;
+        border-radius: 14px !important;
+        border: 1px solid #334155 !important;
+        display: block !important;
+      }
+      .article-body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+        color: #e2e8f0 !important;
+        font-size: 1.125rem !important;
+        line-height: 1.85 !important;
+      }
+      .article-body h2 {
+        font-size: 1.85rem !important;
+        font-weight: 800 !important;
+        color: #f1f5f9 !important;
+        margin-top: 3rem !important;
+        margin-bottom: 1.25rem !important;
+        padding-bottom: 0.5rem !important;
+        border-bottom: 3px solid #334155 !important;
+      }
+      .article-body h3 {
+        font-size: 1.45rem !important;
+        font-weight: 700 !important;
+        color: #f1f5f9 !important;
+        margin-top: 2.2rem !important;
+        margin-bottom: 0.85rem !important;
+      }
+      .article-body p { margin-bottom: 1.6rem !important; }
+      .article-body ul, .article-body ol { margin-bottom: 1.6rem !important; padding-left: 2rem !important; }
+      .article-body li { margin-bottom: 0.6rem !important; }
+      .article-body img {
+        max-width: 100% !important;
+        height: auto !important;
+        border-radius: 10px !important;
+        border: 1px solid #334155 !important;
+        display: block !important;
+        margin: 1.5rem auto !important;
+      }
+      .article-body a { color: #60a5fa !important; }
+      .footer {
+        background-color: #0b1329 !important;
+        color: #94a3b8 !important;
+        padding-top: 60px !important;
+        border-top: 1px solid #1e293b !important;
+        margin-top: 60px !important;
+      }
+      .footer-content {
+        display: grid !important;
+        grid-template-columns: 2fr 1fr 1fr !important;
+        gap: 40px !important;
+        padding-bottom: 50px !important;
+        max-width: 1100px !important;
+        margin: 0 auto !important;
+      }
+      @media (max-width: 768px) {
+        .footer-content { grid-template-columns: 1fr !important; gap: 30px !important; }
+      }
+      .footer-col h4 { color: #ffffff !important; font-size: 1.1rem !important; font-weight: 700 !important; margin-bottom: 18px !important; }
+      .footer-col p { font-size: 0.95rem !important; line-height: 1.6 !important; color: #94a3b8 !important; margin-top: 12px !important; }
+      .footer-col ul { list-style: none !important; padding: 0 !important; margin: 0 !important; }
+      .footer-col li { margin-bottom: 10px !important; }
+      .footer-col a { color: #94a3b8 !important; text-decoration: none !important; font-size: 0.95rem !important; }
+      .footer-col a:hover { color: #38bdf8 !important; }
+      .footer-logo { color: #ffffff !important; font-size: 1.4rem !important; font-weight: 800 !important; text-decoration: none !important; }
+      .footer-logo span { color: #60a5fa !important; }
+      .footer-bottom-bar { border-top: 1px solid #1e293b !important; padding: 20px 0 !important; text-align: center !important; font-size: 0.875rem !important; color: #64748b !important; }
+    </style>
+</body>
+</html>

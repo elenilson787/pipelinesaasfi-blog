@@ -25,4 +25,18 @@ const reviews = defineCollection({
   }),
 });
 
-export const collections = { reviews };
+const news = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.string(), // data da notícia, ex.: "December 7, 2026"
+    category: z.string().optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    sourceName: z.string().optional(), // ex.: "Investopedia"
+    sourceUrl: z.string().optional(),
+  }),
+});
+
+export const collections = { reviews, news };
