@@ -168,40 +168,40 @@ const allReviews = await getCollection('reviews');
         allReviews.map((review) => {
             const rawCategory = (review.data.badge || review.data.category || '').toLowerCase().trim();
             return (
-                <article class="post-card" data-category={rawCategory} style="background-color: #f8fafc !important; border: 1px solid #cbd5e1 !important; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); transition: transform 0.3s ease;">
+                <article class="post-card" data-category={rawCategory} style="background-color: #1e293b !important; border: 1px solid #334155 !important; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); transition: transform 0.3s ease;">
                     
                     {/* Miniatura de Imagem Opcional (aparece quando houver imagem cadastrada) */}
                     {review.data.image && (
-                        <div class="card-image-wrapper" style="width: 100%; height: 170px; overflow: hidden; border-radius: 10px; margin-bottom: 16px; background-color: #e2e8f0; border: 1px solid #cbd5e1;">
+                        <div class="card-image-wrapper" style="width: 100%; height: 170px; overflow: hidden; border-radius: 10px; margin-bottom: 16px; background-color: #334155; border: 1px solid #334155;">
                             <a href={`/reviews/${review.id}/`}>
                                 <img src={review.data.image} alt={review.data.title} class="card-thumbnail" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
                             </a>
                         </div>
                     )}
 
-                    <div class="card-badge" style="display: inline-block; width: fit-content; margin-bottom: 12px; padding: 4px 10px; color: #2563eb; background: #eff6ff; border-radius: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">
+                    <div class="card-badge" style="display: inline-block; width: fit-content; margin-bottom: 12px; padding: 4px 10px; color: #60a5fa; background: #12233d; border-radius: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">
                         {review.data.badge}
                     </div>
 
                     <div class="card-content" style="display: flex; flex-direction: column; flex-grow: 1;">
                         <h3 style="margin-bottom: 10px; font-size: 1.15rem; font-weight: 700; line-height: 1.4;">
-                            <a href={`/reviews/${review.id}/`} style="color: #0f172a; text-decoration: none;">
+                            <a href={`/reviews/${review.id}/`} style="color: #f1f5f9; text-decoration: none;">
                                 {review.data.title}
                             </a>
                         </h3>
 
-                        <p style="color: #475569; font-size: 0.92rem; line-height: 1.5; margin-bottom: 20px; flex-grow: 1;">
+                        <p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.5; margin-bottom: 20px; flex-grow: 1;">
                             {review.data.description}
                         </p>
 
-                        <div class="card-details" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; padding-top: 14px; font-size: 0.85rem; color: #94a3b8; margin-bottom: 12px;">
+                        <div class="card-details" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #334155; padding-top: 14px; font-size: 0.85rem; color: #94a3b8; margin-bottom: 12px;">
                             <span>Updated {review.data.updatedDate}</span>
                             <span>{review.data.readTime}</span>
                         </div>
 
                         <div class="card-meta" style="display: flex; justify-content: space-between; align-items: center;">
-                            <span class="rating" style="font-size: 0.85rem; font-weight: 700; color: #16a34a;">★ {review.data.rating} / 5</span>
-                            <a href={`/reviews/${review.id}/`} class="read-more" style="color: #2563eb; font-weight: 600; text-decoration: none;">Read Review →</a>
+                            <span class="rating" style="font-size: 0.85rem; font-weight: 700; color: #4ade80;">★ {review.data.rating} / 5</span>
+                            <a href={`/reviews/${review.id}/`} class="read-more" style="color: #60a5fa; font-weight: 600; text-decoration: none;">Read Review →</a>
                         </div>
                     </div>
                 </article>
@@ -373,7 +373,7 @@ const allReviews = await getCollection('reviews');
   .chips-header h2 {
     font-size: 1.4rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #f1f5f9;
   }
   .category-chips {
     display: flex;
@@ -381,9 +381,9 @@ const allReviews = await getCollection('reviews');
     gap: 10px;
   }
   .chip-btn {
-    background: #f1f5f9;
-    color: #475569;
-    border: 1px solid #cbd5e1;
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
     padding: 8px 18px;
     border-radius: 20px;
     font-size: 0.875rem;
@@ -392,20 +392,20 @@ const allReviews = await getCollection('reviews');
     transition: all 0.2s ease;
   }
   .chip-btn:hover {
-    background: #e2e8f0;
-    color: #1e293b;
+    background: #334155;
+    color: #f1f5f9;
   }
   .chip-btn.active {
-    background: #2563eb;
+    background: #3b82f6;
     color: #ffffff;
-    border-color: #2563eb;
-    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+    border-color: #3b82f6;
+    box-shadow: 0 2px 4px rgba(96, 165, 250, 0.3);
   }
 
   /* NOVO VISUAL DOS CARDS DE REVIEW (Fundo diferenciado e destaque) */
   .post-card {
-    background-color: #f8fafc; /* Fundo cinza-azulado claro diferenciado */
-    border: 1px solid #e2e8f0;
+    background-color: #1e293b; /* Fundo azul-marinho escuro */
+    border: 1px solid #334155;
     border-radius: 14px;
     padding: 24px;
     display: flex;
@@ -417,8 +417,8 @@ const allReviews = await getCollection('reviews');
 
   .post-card:hover {
     transform: translateY(-5px);
-    background-color: #ffffff; /* Fica totalmente branco ao passar o mouse */
-    border-color: #cbd5e1;
+    background-color: #273449; /* Fica um tom acima ao passar o mouse */
+    border-color: #60a5fa;
     box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.08);
   }
 
@@ -429,8 +429,8 @@ const allReviews = await getCollection('reviews');
     overflow: hidden;
     border-radius: 10px;
     margin-bottom: 16px;
-    background-color: #e2e8f0;
-    border: 1px solid #e2e8f0;
+    background-color: #334155;
+    border: 1px solid #334155;
   }
 
   .card-thumbnail {
@@ -503,7 +503,7 @@ const allReviews = await getCollection('reviews');
     text-decoration: none !important;
   }
   .footer-logo span {
-    color: #3b82f6 !important;
+    color: #60a5fa !important;
   }
   .footer-bottom-bar {
     border-top: 1px solid #1e293b !important;
@@ -516,7 +516,7 @@ const allReviews = await getCollection('reviews');
   /* Guides */
   .guides-section {
     padding: 60px 0;
-    background-color: #f8fafc;
+    background-color: #0f172a;
   }
   .guides-grid {
     display: grid;
@@ -525,8 +525,8 @@ const allReviews = await getCollection('reviews');
     margin-top: 30px;
   }
   .guide-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: #1e293b;
+    border: 1px solid #334155;
     border-radius: 12px;
     padding: 28px;
     display: flex;
@@ -540,7 +540,7 @@ const allReviews = await getCollection('reviews');
     box-shadow: 0 10px 20px -3px rgba(0, 0, 0, 0.08);
   }
   .featured-guide {
-    border: 2px solid #2563eb;
+    border: 2px solid #60a5fa;
     position: relative;
   }
   .guide-badge {
@@ -548,26 +548,26 @@ const allReviews = await getCollection('reviews');
     font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
-    color: #2563eb;
-    background: #eff6ff;
+    color: #60a5fa;
+    background: #12233d;
     padding: 4px 10px;
     border-radius: 6px;
     margin-bottom: 12px;
     width: fit-content;
   }
   .premium-badge {
-    color: #1e40af;
-    background: #dbeafe;
+    color: #93c5fd;
+    background: #1e293b;
   }
   .guide-card h3 {
     font-size: 1.25rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #f1f5f9;
     margin-bottom: 10px;
     line-height: 1.4;
   }
   .guide-card p {
-    color: #64748b;
+    color: #94a3b8;
     font-size: 0.95rem;
     line-height: 1.6;
     margin-bottom: 20px;
@@ -577,13 +577,13 @@ const allReviews = await getCollection('reviews');
     align-items: center;
     justify-content: space-between;
     padding-top: 16px;
-    border-top: 1px solid #f1f5f9;
+    border-top: 1px solid #334155;
     margin-top: auto;
   }
   .price-tag {
     font-weight: 800;
     font-size: 1.1rem;
-    color: #0f172a;
+    color: #f1f5f9;
   }
   .guide-btn {
     display: inline-block;
@@ -592,12 +592,12 @@ const allReviews = await getCollection('reviews');
     font-weight: 700;
     font-size: 0.9rem;
     text-decoration: none;
-    color: #2563eb;
-    background: #f1f5f9;
+    color: #60a5fa;
+    background: #1e293b;
     transition: all 0.2s ease;
   }
   .guide-btn.primary {
-    background: #2563eb;
+    background: #3b82f6;
     color: #ffffff;
   }
   .guide-btn:hover {

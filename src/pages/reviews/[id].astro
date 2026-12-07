@@ -89,7 +89,7 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
         <article class="review-article">
 
             <div class="card-badge-vibrant">{review.data.badge}</div>
-            <h1 style="font-size: 2.6rem; font-weight: 800; line-height: 1.25; margin-bottom: 18px; color: #0f172a;">{review.data.title}</h1>
+            <h1 style="font-size: 2.6rem; font-weight: 800; line-height: 1.25; margin-bottom: 18px; color: #f1f5f9;">{review.data.title}</h1>
             
             <div class="card-details-bar">
                 <span>📅 Updated: {review.data.updatedDate}</span>
@@ -230,7 +230,7 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
       /* Badge de Categoria Vibrante */
       .card-badge-vibrant {
         display: inline-block;
-        background: linear-gradient(135deg, #2563eb, #3b82f6);
+        background: linear-gradient(135deg, #3b82f6, #60a5fa);
         color: #ffffff;
         font-weight: 700;
         font-size: 0.8rem;
@@ -249,15 +249,15 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
         gap: 16px;
         margin-bottom: 35px;
         padding-bottom: 20px;
-        border-bottom: 2px solid #f1f5f9;
+        border-bottom: 2px solid #334155;
         font-size: 0.95rem;
-        color: #64748b;
+        color: #94a3b8;
         font-weight: 500;
       }
 
       .rating-tag {
-        background-color: #fef3c7;
-        color: #d97706;
+        background-color: #2a1f0a;
+        color: #fbbf24;
         padding: 4px 10px;
         border-radius: 8px;
         font-weight: 700;
@@ -266,7 +266,7 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
       /* Tipografia do Artigo */
       .article-body {
         font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-        color: #334155 !important;
+        color: #e2e8f0 !important;
         font-size: 1.125rem !important;
         line-height: 1.85 !important;
       }
@@ -274,11 +274,11 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
       .article-body h2 {
         font-size: 1.85rem !important;
         font-weight: 800 !important;
-        color: #0f172a !important;
+        color: #f1f5f9 !important;
         margin-top: 3rem !important;
         margin-bottom: 1.25rem !important;
         padding-bottom: 0.5rem !important;
-        border-bottom: 3px solid #e2e8f0 !important;
+        border-bottom: 3px solid #334155 !important;
         position: relative;
       }
 
@@ -289,13 +289,13 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
         left: 0;
         width: 60px;
         height: 3px;
-        background: #2563eb;
+        background: #3b82f6;
       }
 
       .article-body h3 {
         font-size: 1.45rem !important;
         font-weight: 700 !important;
-        color: #1e293b !important;
+        color: #f1f5f9 !important;
         margin-top: 2.2rem !important;
         margin-bottom: 0.85rem !important;
       }
@@ -317,17 +317,17 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
       .faq-section {
         margin-top: 4rem !important;
         padding-top: 2.5rem !important;
-        border-top: 2px solid #e2e8f0 !important;
+        border-top: 2px solid #334155 !important;
       }
 
       .faq-section h2 {
         font-size: 1.85rem !important;
         font-weight: 800 !important;
-        color: #0f172a !important;
+        color: #f1f5f9 !important;
         margin-bottom: 1.8rem !important;
         position: relative;
         padding-bottom: 0.5rem !important;
-        border-bottom: 3px solid #e2e8f0 !important;
+        border-bottom: 3px solid #334155 !important;
       }
 
       .faq-section h2::after {
@@ -337,7 +337,7 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
         left: 0;
         width: 60px;
         height: 3px;
-        background: #2563eb;
+        background: #3b82f6;
       }
 
       .faq-container {
@@ -347,9 +347,9 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
       }
 
       .faq-card {
-        background-color: #f8fafc !important;
-        border: 1px solid #e2e8f0 !important;
-        border-left: 4px solid #2563eb !important;
+        background-color: #1e293b !important;
+        border: 1px solid #334155 !important;
+        border-left: 4px solid #60a5fa !important;
         border-radius: 10px !important;
         padding: 22px 26px !important;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02) !important;
@@ -364,12 +364,12 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
       .faq-card h3 {
         font-size: 1.25rem !important;
         font-weight: 700 !important;
-        color: #0f172a !important;
+        color: #f1f5f9 !important;
         margin: 0 0 10px 0 !important;
       }
 
       .faq-card p {
-        color: #475569 !important;
+        color: #cbd5e1 !important;
         font-size: 1.05rem !important;
         line-height: 1.65 !important;
         margin: 0 !important;
@@ -396,17 +396,17 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
       }
 
       .pros-card {
-        background-color: #f0fdf4 !important;
-        border: 2px solid #bbf7d0 !important;
+        background-color: #0f2a1d !important;
+        border: 2px solid #14532d !important;
       }
 
       .cons-card {
-        background-color: #fef2f2 !important;
-        border: 2px solid #fecaca !important;
+        background-color: #2a1215 !important;
+        border: 2px solid #7f1d1d !important;
       }
 
       .pros-card p, .pros-card strong, .pros-card h3, .pros-card h4 {
-        color: #166534 !important;
+        color: #4ade80 !important;
         font-size: 1.2rem !important;
         font-weight: 700 !important;
         margin-bottom: 12px !important;
@@ -414,7 +414,7 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
       }
 
       .cons-card p, .cons-card strong, .cons-card h3, .cons-card h4 {
-        color: #991b1b !important;
+        color: #f87171 !important;
         font-size: 1.2rem !important;
         font-weight: 700 !important;
         margin-bottom: 12px !important;
@@ -427,14 +427,14 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
       }
 
       .pros-card li {
-        color: #14532d !important;
+        color: #4ade80 !important;
         font-size: 1rem !important;
         line-height: 1.6 !important;
         margin-bottom: 8px !important;
       }
 
       .cons-card li {
-        color: #7f1d1d !important;
+        color: #f87171 !important;
         font-size: 1rem !important;
         line-height: 1.6 !important;
         margin-bottom: 8px !important;
@@ -445,7 +445,7 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
-        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+        background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%) !important;
         color: #ffffff !important;
         padding: 12px 24px !important;
         border-radius: 8px !important;
@@ -458,7 +458,7 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
       }
 
       .article-body a[href*="http"]:not(:has(img)):hover {
-        background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
         transform: translateY(-2px) !important;
         box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45) !important;
       }
@@ -472,11 +472,11 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
         border-radius: 10px !important;
         overflow: hidden !important;
         box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
-        border: 1px solid #e2e8f0 !important;
+        border: 1px solid #334155 !important;
       }
 
       .article-body th {
-        background-color: #0f172a !important;
+        background-color: #f1f5f9 !important;
         color: #ffffff !important;
         font-weight: 700 !important;
         padding: 1rem 1.2rem !important;
@@ -484,17 +484,17 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
 
       .article-body td {
         padding: 0.9rem 1.2rem !important;
-        border-bottom: 1px solid #f1f5f9 !important;
-        background-color: #ffffff !important;
+        border-bottom: 1px solid #334155 !important;
+        background-color: #1e293b !important;
       }
 
       .article-body tr:nth-child(even) td {
-        background-color: #f8fafc !important;
+        background-color: #1e293b !important;
       }
 
       /* === ESTILOS DO RODAPÉ COMPLETO === */
       .footer {
-        background-color: #0f172a !important;
+        background-color: #f1f5f9 !important;
         color: #94a3b8 !important;
         padding-top: 60px !important;
         border-top: 1px solid #1e293b !important;
@@ -561,7 +561,7 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
       }
 
       .footer-logo span {
-        color: #3b82f6 !important;
+        color: #60a5fa !important;
       }
 
       .footer-bottom-bar {
