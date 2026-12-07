@@ -1,0 +1,8 @@
+---
+import { ADSENSE_CLIENT_ID } from '../config/site';
+---
+
+{/* Google AdSense: só carrega o script quando o ID de editor estiver configurado em src/config/site.ts */}
+{ADSENSE_CLIENT_ID && (
+  <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`} crossorigin="anonymous"></script>
+)}

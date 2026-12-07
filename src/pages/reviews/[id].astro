@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import AdSense from '../../components/AdSense.astro';
 import SchemaReview from '../../components/SchemaReview.astro';
 import SchemaFAQ from '../../components/SchemaFAQ.astro';
 
@@ -74,6 +75,7 @@ const imageAlt = review.data.imageAlt || review.data.title;
 
     <!-- Carregamento do CSS global -->
     <link rel="stylesheet" href="/style.css">
+    <AdSense />
 </head>
 
 <body>

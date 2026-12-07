@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import AdSense from '../components/AdSense.astro';
 
 // Busca os reviews usando a coleção do Astro 5
 const allReviews = await getCollection('reviews');
@@ -50,6 +51,7 @@ const latestNews = (await getCollection('news'))
     <meta name="impact-site-verification" content="46283509-fd22-444c-bdda-1cfd2f0821ee">
 
     <link rel="stylesheet" href="/style.css">
+    <AdSense />
 
     <script type="application/ld+json" is:inline>
     {

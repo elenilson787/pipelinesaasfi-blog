@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import AdSense from '../../components/AdSense.astro';
 
 export async function getStaticPaths() {
   const allNews = await getCollection('news');
@@ -64,6 +65,7 @@ const imageAlt = item.data.imageAlt || item.data.title;
     </script>
 
     <link rel="stylesheet" href="/style.css">
+    <AdSense />
 </head>
 
 <body>

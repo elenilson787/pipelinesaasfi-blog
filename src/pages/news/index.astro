@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import AdSense from '../../components/AdSense.astro';
 
 // Todas as notícias, da mais recente para a mais antiga
 const allNews = (await getCollection('news')).sort(
@@ -26,6 +27,7 @@ const allNews = (await getCollection('news')).sort(
     <meta name="twitter:description" content="Crypto and finance news: Bitcoin, Ethereum, ETFs and the software behind the markets.">
     <meta name="twitter:image" content="https://pipelineasafi.com/images/social/og-home.jpg">
     <link rel="stylesheet" href="/style.css">
+    <AdSense />
 </head>
 
 <body>

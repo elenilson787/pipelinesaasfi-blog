@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import AdSense from '../../components/AdSense.astro';
 
 export async function getStaticPaths() {
   const allReviews = await getCollection('reviews');
@@ -38,6 +39,7 @@ const displayTitle = categoryTitles[categoryName] || categoryName.toUpperCase();
     <title>Best {displayTitle} (2026 Reviews & Comparisons) | PipelineSaaSFi</title>
     <meta name="description" content={`In-depth reviews, ratings, and comparisons for the best ${displayTitle} in 2026.`}>
     <link rel="stylesheet" href="/style.css">
+    <AdSense />
 </head>
 
 <body>
