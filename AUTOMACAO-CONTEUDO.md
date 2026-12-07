@@ -1,4 +1,16 @@
-# Automação de conteúdo do blog
+# Automação de conteúdo dos blogs
+
+## Os dois sites e seus assuntos (não misturar)
+
+- **Blog principal — PipelineSaaSFi (pipelineasafi.com):** reviews e
+  comparações de SaaS + notícias de IA, ferramentas, preços de software
+  e funding/M&A de empresas de software e IA.
+- **Pipeline Finance (finance.pipelineasafi.com):** só finanças e
+  cripto — Bitcoin, Ethereum, ETFs, Fed, juros, inflação, bolsas e
+  regulação.
+
+A tarefa diária prepara no máximo 1 rascunho por site por dia, cada um
+no seu repositório (`drafts-news/`), e nada é publicado sem aprovação.
 
 Plano de publicações automáticas (com aprovação humana antes de publicar)
 para manter o blog ativo e crescer o tráfego — que é o que faz o AdSense
