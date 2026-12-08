@@ -59,3 +59,24 @@ As notícias usam o mesmo sistema, com os arquivos em
 de uma notícia tem `title`, `description`, `date`, `category`, `image`,
 `imageAlt`, `sourceName` e `sourceUrl` — a capa aparece na home, na página
 `/news/`, dentro da notícia e no compartilhamento.
+
+## Logo da empresa na capa (notícias)
+
+A partir das próximas notícias, a capa leva o logo real da empresa ou
+instituição citada, num selo no canto inferior esquerdo — mesma arte
+chamativa de fundo, sem texto.
+
+- **Nunca gerar o logo por IA:** IA deforma logos e texto. O logo é
+  sempre o arquivo real: de preferência do Wikimedia Commons ou do press
+  kit / site oficial da empresa, em PNG com transparência.
+- **Montagem com o script:** `python3 tools/make-cover.py fundo.webp
+  logo.png saida.webp` — ele deixa a capa em 1200×630 e escolhe o selo
+  sozinho (logo escuro → selo claro, logo claro → selo escuro).
+- **Sem alterar o logo:** sem mudar cores, sem esticar, sem cortar.
+- **Sem texto na capa:** o título vai no texto do post, não na imagem
+  — o Facebook e o Google já mostram o título no link.
+- **Se não houver logo limpo:** publica só com a arte de fundo, sem
+  improvisar. O selo do Fed (domínio público, obra do governo dos EUA)
+  e o da Cognition/Devin já foram validados nesse formato.
+- O uso do logo é editorial, para identificar o assunto da notícia —
+  não sugere que a empresa endossa o blog.
