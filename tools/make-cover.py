@@ -21,7 +21,7 @@ import sys
 from PIL import Image, ImageDraw, ImageOps
 
 W, H = 1200, 630
-LOGO_H = 104          # altura do logo dentro do selo
+LOGO_H = 150          # altura do logo dentro do selo
 PAD = 26              # margem do selo até a borda da capa
 CHIP_PAD = 18         # respiro entre logo e borda do selo
 RADIUS = 20
