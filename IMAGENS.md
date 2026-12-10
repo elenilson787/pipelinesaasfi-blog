@@ -60,11 +60,19 @@ de uma notícia tem `title`, `description`, `date`, `category`, `image`,
 `imageAlt`, `sourceName` e `sourceUrl` — a capa aparece na home, na página
 `/news/`, dentro da notícia e no compartilhamento.
 
+## Foto real na capa (notícias)
+
+A partir de agora, a capa usa de preferência uma FOTO REAL relacionada à notícia — e não arte gerada.
+
+- **Fontes:** busca de imagens (`image-search`), Unsplash, Pexels, Pixabay, Wikimedia Commons e foto oficial de imprensa da empresa. A foto deve ser relevante, sem marca d'água, com boa resolução (mínimo ~1200px de largura) e licença livre para uso editorial/comercial — prefira as que não exigem atribuição. Nunca use foto de agência (Reuters, AP, Getty).
+- **Se não houver foto real boa:** gera a arte de fundo como antes (ilustração editorial azul-marinho, sem texto).
+- O `fundo.webp` do script pode ser a foto real ou a arte gerada.
+
 ## Logo da empresa na capa (notícias)
 
 A partir das próximas notícias, a capa leva o logo real da empresa ou
-instituição citada, num selo no canto inferior esquerdo — mesma arte
-chamativa de fundo, sem texto.
+instituição citada, num selo no canto inferior esquerdo — mesma foto
+ou arte chamativa de fundo, sem texto.
 
 - **Nunca gerar o logo por IA:** IA deforma logos e texto. O logo é
   sempre o arquivo real: de preferência do Wikimedia Commons ou do press
