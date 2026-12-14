@@ -2290,6 +2290,15 @@ select {
     font-weight: 800;
     flex-shrink: 0;
 }
+
+.author-photo-avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    display: block;
+}
 @media (max-width: 900px) {
     .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
     .main-nav { flex-wrap: wrap; gap: 14px; justify-content: flex-end; }
