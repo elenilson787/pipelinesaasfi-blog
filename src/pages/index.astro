@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import AdSense from '../components/AdSense.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 
 // Busca os reviews usando a coleção do Astro 5
 const allReviews = await getCollection('reviews');
@@ -19,9 +21,8 @@ const latestNews = (await getCollection('news'))
     <meta name="google-site-verification" content="4asuyrZjA0xOrMO97oqr-As2o-Np536vIrNMCu0EPso" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <link rel="icon" type="image/png" href="/images/logos/favicon.png">
-    <link rel="apple-touch-icon" href="/images/logos/apple-touch-icon.png">
-
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    
     <title>PipelineSaaSFi | Independent SaaS Reviews & Software Guides</title>
 
     <!-- Google tag (gtag.js) -->
@@ -38,15 +39,15 @@ const latestNews = (await getCollection('news'))
     <meta property="og:title" content="PipelineSaaSFi | Independent SaaS Reviews">
     <meta property="og:description" content="Independent SaaS reviews, comparisons and software buying guides to help businesses choose the best tools.">
     <meta property="og:url" content="https://pipelineasafi.com/">
-    <meta property="og:image" content="https://pipelineasafi.com/images/social/og-home.jpg">
+    <meta property="og:image" content="https://pipelineasafi.com/images/news/openai-gpt-6-3-astra-flagship-launch.jpg">
     <meta property="og:site_name" content="PipelineSaaSFi">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="PipelineSaaSFi | Independent SaaS Reviews">
     <meta name="twitter:description" content="Independent SaaS Reviews and Buying Guides.">
-    <meta name="twitter:image" content="https://pipelineasafi.com/images/social/og-home.jpg">
+    <meta name="twitter:image" content="https://pipelineasafi.com/images/news/openai-gpt-6-3-astra-flagship-launch.jpg">
     <meta name="keywords" content="SaaS reviews, software reviews, CRM software, AI tools, business software, software comparisons, buying guides">
-    <meta name="author" content="PipelineSaaSFi Editorial Team">
+    <meta name="author" content="Elenilson">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://pipelineasafi.com/">
     <meta name="impact-site-verification" content="46283509-fd22-444c-bdda-1cfd2f0821ee">
@@ -72,25 +73,7 @@ const latestNews = (await getCollection('news'))
 
 <body>
 
-    <header class="navbar">
-        <div class="container navbar-content">
-            <a href="/" class="logo" aria-label="PipelineSaaSFi home">
-                Pipeline<span>SaaS</span>Fi
-            </a>
-
-            <!-- NAV COM LINKS DIRETO PARA AS CATEGORIAS -->
-            <nav class="main-nav" aria-label="Main navigation">
-                <a href="#reviews">All Reviews</a>
-                <a href="/news/">News</a>
-                <a href="/categories/automation/">Automation</a>
-                <a href="/categories/developers/">Developers</a>
-                <a href="/categories/sales/">Sales</a>
-                <a href="/categories/productivity/">Productivity</a>
-                <a href="#guides">Guides</a>
-                <a href="/contact">Contact</a>
-            </nav>
-        </div>
-    </header>
+    <SiteHeader />
 
     <!-- HERO SECTION ENXUTO -->
     <section class="hero-section compact-hero">
@@ -135,7 +118,7 @@ const latestNews = (await getCollection('news'))
                 <span class="trust-icon">◎</span>
                 <div>
                     <strong>Editorial Independence</strong>
-                    <small>Commissions do not determine ratings</small>
+                    <small>Commissions do not determine our verdicts</small>
                 </div>
             </div>
         </div>
@@ -212,7 +195,8 @@ const latestNews = (await getCollection('news'))
                     <button class="chip-btn active" data-filter="all">All Reviews</button>
                     <button class="chip-btn" data-filter="automation">Automation</button>
                     <button class="chip-btn" data-filter="developers">Developers</button>
-                    <button class="chip-btn" data-filter="sales">Sales & CRM</button>
+                    <button class="chip-btn" data-filter="sales">Sales & Outreach</button>
+                    <button class="chip-btn" data-filter="crm">CRM & Email</button>
                     <button class="chip-btn" data-filter="productivity">Productivity</button>
                     <button class="chip-btn" data-filter="ai">AI Tools</button>
                 </div>
@@ -233,17 +217,21 @@ const latestNews = (await getCollection('news'))
                <div class="blog-grid" id="reviews-grid">
     {allReviews && allReviews.length > 0 ? (
         allReviews.map((review) => {
-            const rawCategory = (review.data.badge || review.data.category || '').toLowerCase().trim();
+            const rawCategory = (review.data.category || '').toLowerCase().trim();
             return (
                 <article class="post-card" data-category={rawCategory} style="background-color: #1e293b !important; border: 1px solid #334155 !important; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); transition: transform 0.3s ease;">
                     
                     {/* Miniatura de Imagem Opcional (aparece quando houver imagem cadastrada) */}
-                    {review.data.image && (
+                    {review.data.image ? (
                         <div class="card-image-wrapper" style="width: 100%; height: 170px; overflow: hidden; border-radius: 10px; margin-bottom: 16px; background-color: #334155; border: 1px solid #334155;">
                             <a href={`/reviews/${review.id}/`}>
                                 <img src={review.data.image} alt={review.data.imageAlt || review.data.title} class="card-thumbnail" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
                             </a>
                         </div>
+                    ) : (
+                        <a href={`/reviews/${review.id}/`} aria-hidden="true" tabindex="-1" style="display: flex; align-items: center; justify-content: center; width: 100%; height: 170px; overflow: hidden; border-radius: 10px; margin-bottom: 16px; background: linear-gradient(135deg, #12233d, #1e3a5f); border: 1px solid #334155; text-decoration: none;">
+                            <span style="color: #93c5fd; font-size: 1.6rem; font-weight: 800; letter-spacing: 0.02em; text-align: center; padding: 0 18px;">{review.data.toolName || review.data.badge}</span>
+                        </a>
                     )}
 
                     <div class="card-badge" style="display: inline-block; width: fit-content; margin-bottom: 12px; padding: 4px 10px; color: #60a5fa; background: #12233d; border-radius: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">
@@ -267,7 +255,7 @@ const latestNews = (await getCollection('news'))
                         </div>
 
                         <div class="card-meta" style="display: flex; justify-content: space-between; align-items: center;">
-                            <span class="rating" style="font-size: 0.85rem; font-weight: 700; color: #4ade80;">★ {review.data.rating} / 5</span>
+                            <span style="font-size: 0.85rem; color: #94a3b8;">By <a href="/author" style="color: #60a5fa; text-decoration: none; font-weight: 600;">Elenilson</a></span>
                             <a href={`/reviews/${review.id}/`} class="read-more" style="color: #60a5fa; font-weight: 600; text-decoration: none;">Read Review →</a>
                         </div>
                     </div>
@@ -291,6 +279,7 @@ const latestNews = (await getCollection('news'))
             </div>
             <p>In-depth framework guides, software selection checklists, and digital playbooks to optimize your SaaS stack.</p>
         </div>
+            <p style="color: #fbbf24; font-size: 0.95rem; margin: 0 0 20px;"><strong>Disclosure:</strong> the three guides below are Elenilson's own digital products, sold through Gumroad — buying one pays him directly. They are not affiliate offers or third-party recommendations.</p>
 
         <div class="guides-grid">
             <div class="guide-card featured-guide">
@@ -331,51 +320,14 @@ const latestNews = (await getCollection('news'))
                 <div class="methodology-content">
                     <span class="section-label">Our process</span>
                     <h2>How PipelineSaaSFi Reviews Software</h2>
-                    <p>Our reviews follow a consistent editorial process. We examine official product information, pricing, available features, usability, integrations, limitations and documented customer experiences.</p>
+                    <p>Our reviews follow a consistent editorial process. We research official product documentation, pricing, features, integrations and documented limitations, and use free trials or public demos where available — not every product is tested hands-on, and we do not claim otherwise. News articles cite and link their sources; drafting may be AI-assisted under our editorial standards, with Elenilson as responsible author and publisher.</p>
                     <a href="/review-methodology" class="text-link">Read our full review methodology →</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="container footer-content">
-            <!-- Coluna 1: Sobre o Site -->
-            <div class="footer-col brand-col">
-                <a href="/" class="logo footer-logo">Pipeline<span>SaaS</span>Fi</a>
-                <p>Independent B2B software reviews, comparisons, and automated workflow guides to help teams scale faster.</p>
-            </div>
-
-            <!-- Coluna 2: Hubs de Categoria -->
-            <div class="footer-col">
-                <h4>Category Hubs</h4>
-                <ul>
-                    <li><a href="/categories/automation/">Automation Tools</a></li>
-                    <li><a href="/categories/developers/">Developer Tools</a></li>
-                    <li><a href="/categories/sales/">Sales & CRM</a></li>
-                    <li><a href="/categories/productivity/">Productivity</a></li>
-                </ul>
-            </div>
-
-            <!-- Coluna 3: Páginas Institucionais & Políticas -->
-            <div class="footer-col">
-                <h4>Legal & Policies</h4>
-                <ul>
-                    <li><a href="/privacy-policy">Privacy Policy</a></li>
-                    <li><a href="/terms">Terms of Service</a></li>
-                    <li><a href="/affiliate-disclosure">Affiliate Disclosure</a></li>
-                    <li><a href="/contact">Contact Support</a></li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Linha de Copyright -->
-        <div class="footer-bottom-bar">
-            <div class="container">
-                <p>&copy; 2026 PipelineSaaSFi. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+    <SiteFooter />
 
     <!-- SCRIPT DE FILTRAGEM PRECISA DAS REVIEWS -->
     <script is:inline>
@@ -387,10 +339,11 @@ const latestNews = (await getCollection('news'))
         const categoryMap = {
           'all': [],
           'automation': ['automation'],
-          'developers': ['developer tools', 'developers'],
-          'sales': ['email marketing', 'crm & sales', 'crm', 'b2b lead generation', 'lead generation', 'sales outreach'],
+          'developers': ['developers'],
+          'sales': ['sales'],
+          'crm': ['crm'],
           'productivity': ['productivity'],
-          'ai': ['ai tools']
+          'ai': ['ai']
         };
 
         buttons.forEach(btn => {

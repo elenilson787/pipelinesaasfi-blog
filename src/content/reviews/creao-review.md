@@ -4,7 +4,6 @@ description: "In-depth Creao AI review for 2026. We evaluate autonomous AI agent
 category: "productivity"
 badge: "AI Tools"
 toolName: "Creao AI"
-rating: "4.8"
 price: "$20"
 updatedDate: "August 17, 2026"
 readTime: "8 min read"

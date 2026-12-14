@@ -10,8 +10,6 @@ const reviews = defineCollection({
     updatedDate: z.string().optional(),
     readTime: z.string().optional(),
     category: z.string().optional(),
-    // z.coerce.number() aceita tanto "4.9" quanto 4.9 e converte com segurança
-    rating: z.coerce.number().optional(),
     toolName: z.string().optional(),
     price: z.string().optional(),
     image: z.string().optional(), // capa/thumbnail da postagem (ex.: "/images/reviews/n8n-vs-make.png")

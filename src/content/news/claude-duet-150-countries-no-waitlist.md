@@ -29,6 +29,10 @@ The expansion does not reach Europe yet. The European Economic Area, the United 
 
 The timing puts Anthropic squarely in the race for proactive agents at work. OpenAI has its Dots agent and Meta has Muse, and Google spent this same week expanding its Gemini agent worldwide with rival models inside it. The question is no longer which model answers a question, but which agent can be trusted to start the work before anyone asks. Anthropic's answer is now in 150 countries — just not in Europe yet.
 
+## The adoption question
+
+Duet's expansion removes the waitlist but not the trust question. An agent that starts work unprompted, checks apps every few hours and asks for approval a third less often than in preview is asking users to supervise outcomes rather than steps. The December 17 Team-plan switch-on date makes this an admin decision, not just a personal one. Europe's exclusion, with no date given, also means multinational teams cannot standardize on Duet yet, however well it works elsewhere, and enterprise access remains a private beta rather than general availability.
+
 ## Sources
 
 - 9to5Mac, "Claude Duet drops waitlist, expands to more than 150 countries," December 10, 2026

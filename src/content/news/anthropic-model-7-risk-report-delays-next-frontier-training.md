@@ -33,6 +33,10 @@ The worst behaviors reported are familiar to anyone who has worked with coding a
 
 Anthropic plans its next full Risk Report in the coming months and urges every frontier lab to publish similar reports on internal models. For developers building on Claude, the practical effect is a longer wait for the next big jump in base models, while post-training improvements continue.
 
+## What to watch next
+
+The practical signal here is the delay itself. Anthropic moved more than 100 technical staff, restricted its most sensitive clusters and pushed pretraining from November to January, all without an internal incident forcing its hand. For teams building on Claude, that means post-training improvements continue while the next base-model jump waits. The number to watch in the next Risk Report is whether "uncertain" holds or moves again, and whether the 14-day rule for new frontier models becomes permanent policy rather than a test.
+
 ## Sources
 
 - App Developer Magazine, "Anthropic Risk Report Delays Frontier Training" (December 2026): https://appdevelopermagazine.com/anthropic-risk-report-delays-frontier-training/

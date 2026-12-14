@@ -33,6 +33,10 @@ The launch puts Google and Samsung squarely against Meta, whose Ray-Ban display 
 
 Whether the glasses become a mainstream product or another short-lived experiment will depend on what Gemini can usefully do from a wearer's face day after day. For now, the category has its clearest test yet: AI glasses you can walk into a shop and buy.
 
+## The test that starts now
+
+Google's bet is ordinariness: regular-looking frames, no lens display, fashion brands and store demos, against Meta's display-first approach. The constraints are equally clear — US and South Korea availability, account-region ties, phone-dependent features and a $395 starting price before prescriptions. Privacy controls such as the recording LED and automatic face redaction address the bystander problem that hurt earlier glasses. Whether Gemini is useful enough from a wearer's face, day after day, is what general sale, store demos and early restocks will finally measure in public.
+
 ## Sources
 
 - Samsung Newsroom, "Samsung Announces December Release for Intelligent Eyewear, Bringing a Smarter Way to See the World" (December 10, 2026): https://news.samsung.com/us/samsung-announces-u-s-release-intelligent-eyewear-bringing-smart-way-world/

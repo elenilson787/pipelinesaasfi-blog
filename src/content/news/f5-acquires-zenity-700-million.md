@@ -29,6 +29,10 @@ The price is a steep premium: according to CTech, it is about $200 million above
 
 The deal fits a pattern. Agent security is being absorbed into established application-security platforms: the big vendors already own the traffic, the identity layer and the customer relationships, and buying a specialist is faster than building the capability. For teams that run agents in production, the practical question is now which platform's controls they will live with — and F5 just made its bid.
 
+## What buyers should ask now
+
+Agent security is consolidating into the platforms that already control traffic and identity, and F5's premium — about $200 million above Zenity's last valuation, per CTech — shows how contested the capability is. For teams running agents in production, the practical questions are about access tracking and restriction: what can each agent reach, and what stops it when it steps outside its role? The cited 47% incident figure comes without a published method, so treat it as directional. Closing still needs regulatory approval, expected in F5's fiscal second quarter.
+
 ---
 
 **Sources:** [F5 — F5 to acquire AI agent security leader Zenity](https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity) · [SiliconANGLE — F5 to acquire AI agent security specialist Zenity for $700M](https://siliconangle.com/2026/12/04/f5-to-acquire-ai-agent-security-specialist-zenity-for-700m/) · [IT Daily — F5 acquires AI security firm Zenity for $700 million](https://itdaily.com/news/business/f5-acquires-zenity-ai-agent-security/)

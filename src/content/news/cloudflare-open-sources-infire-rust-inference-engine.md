@@ -25,6 +25,10 @@ The reason for the release is maintenance economics. Cloudflare says Infire is n
 
 For teams running their own AI infrastructure, the practical takeaway is to read Infire rather than deploy it. It is a worked example of disaggregated prefill and decode, FP8 cache transfer over RDMA and Rust-based GPU serving from a company that ran this at scale. Anyone who wants to compile it will need the Rust toolchain, an NVIDIA driver and CUDA toolkit 13.0 or newer — and, for the full disaggregated setup, serious GPU hardware. The lessons, as Cloudflare frames it, are the point of the release.
 
+## What teams should take from Infire
+
+Cloudflare is explicit that Infire is a reference implementation, so the value is architectural, not operational. The disaggregated split — compute-bound prefill on one server, memory-bound decode on another, linked over RDMA — is the idea worth studying, along with the warning that the setup has no application-layer authentication and must stay on a private network. The benchmark gains over SGLang are Cloudflare's own numbers without independent replication. Treat Infire as documentation of how a large operator served models, then build on maintained engines.
+
 ## Sources
 
 - Cloudflare Blog, "Open-sourcing Infire: Lessons from building an inference engine in Rust" (December 11, 2026): https://blog.cloudflare.com/open-sourcing-infire/

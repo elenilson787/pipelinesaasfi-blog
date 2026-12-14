@@ -27,6 +27,10 @@ The models are also rolling out to consumers. Google says the new transcription 
 
 Google's own model card adds a note of caution: like other speech models, the pair can still produce inaccuracies or hallucinations, and may occasionally hit latency or timeouts. The improvement is real, but transcription is not yet a solved problem — and for anything where the exact wording matters, a human check still earns its place.
 
+## Where the split helps
+
+Splitting transcription into a live model and a long-form model matches how the work actually arrives: phone calls and voice agents need low-latency streaming, while eight-hour recordings need timestamps, speaker separation and searchability. The shared custom-vocabulary feature — up to 1,000 terms per request — is the detail professional users will feel most, since names and jargon are where transcripts usually fail. Google's own caution stands, though: inaccuracies and hallucinations remain possible, so exact-wording use cases still need a human check.
+
 ## Sources
 
 - Dataconomy, "Google Launches Gemini Transcription Models For Live And Long Audio," December 11, 2026

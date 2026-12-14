@@ -31,7 +31,10 @@ The timing is no accident. Google says nearly 90% of the Fortune 100 now uses Ge
 
 The strategy is bigger than one model family: Google is betting the interface, the business context and the admin controls matter more than which model answers. If that bet holds, the Gemini agent becomes the front door to enterprise AI — and the model behind it interchangeable. A personal agent experience for consumers is coming soon, Pichai added.
 
-*This article is for informational purposes only and is not investment advice.*
+
+## Why the model choice matters
+
+Google is betting that interface, business context and admin controls matter more than which model answers — hence Claude today and OpenAI models in preview inside its own agent. For buyers, that turns model selection into a configuration decision rather than a platform migration, provided administrators opt in deliberately. The claims to verify in a pilot are the grounding numbers: nearly four times more accurate answers, up to 33% lower latency and up to 75% fewer tokens are Google's figures. Minis, the repeatable-work agents, are where routine value will show first.
 
 ## Sources
 

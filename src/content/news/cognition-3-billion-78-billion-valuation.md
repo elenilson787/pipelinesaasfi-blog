@@ -35,7 +35,10 @@ There is also a strategic question hanging over the whole category. Cognition re
 
 For now, though, the market's verdict is unambiguous: autonomous coding agents are the most richly valued application layer in AI.
 
-*This article is for informational purposes only and is not investment advice.*
+
+## What the valuation rests on
+
+Cognition's price has tracked its revenue run rate at roughly 53 to 56 times through three rounds this year, which makes the run rate the number that matters — and it is annualized, self-reported and not booked revenue. Set against that are reported server-lease costs and possible cash burn, plus dependence on frontier labs that sell competing products. The security segment, already about 20% of Devin sessions and growing fivefold in two months by the company's account, is the clearest sign of where demand is broadening beyond general coding.
 
 ## Sources
 

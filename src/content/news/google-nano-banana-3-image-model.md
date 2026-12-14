@@ -29,7 +29,10 @@ Every image generated or edited with the model carries Google's imperceptible Sy
 
 The timing matters. The first Nano Banana landed in August 2025 and quickly became the default way millions of people edited images with AI. This release is Google's answer to the complaint that followed: that AI image tools were great for a first draft and useless for the second. By turning generation into an editing workflow — layers, text you can actually edit, transparent exports — Nano Banana 3 moves from a tool for quick images toward one that fits inside professional production. Whether designers adopt it will depend on how well the precision holds up outside Google's demos.
 
-*This article is for informational purposes only and is not investment advice.*
+
+## What changes for design workflows
+
+The shift is from regeneration to editing. Layers with editable text, transparent backgrounds and object-level changes let a generated image enter a production workflow instead of ending as a flat draft, and SVG export with live text is the feature professional tools will be judged against. Google's Precise Edit Score lead is vendor-reported, so independent tests matter. Provenance is handled unusually thoroughly: SynthID watermarks and C2PA credentials travel with every output, which should ease adoption where image origin has to be documented.
 
 ## Sources
 

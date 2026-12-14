@@ -25,6 +25,10 @@ Google already accepts the opt-out flag, so there is no reason to wait for the f
 
 The sensible audit is by workload shape, not by model: mark each Gemini 4 call site as reused-prefix or unique-prompt, opt the unique ones out now, and keep caching on agent loops and shared prefixes, where one reuse inside five minutes already wins. After January 12, watch the reads-per-write ratio per route — anything under 0.263 should probably opt out.
 
+## Who should act before January 12
+
+The dividing line is workload shape, not model choice. Agent loops and shared prefixes reuse the cache and come out ahead — one reuse inside five minutes already saves roughly 35% on that input. Single-turn pipelines with unique prompts pay 25% more on cacheable input unless they opt out on every request, because the flag is per request and not inherited. The audit is straightforward: mark each call site as reused-prefix or unique-prompt, put the opt-out in a shared client wrapper, and monitor reads per write after the change.
+
 ## Sources
 
 - DEV Community, "Gemini 4 Cache Writes Will Cost 1.25x From January 12: Opt Out or Pay 25% More" (December 2026): https://dev.to/paullovelace/gemini-4-cache-writes-will-cost-125x-from-january-12-opt-out-or-pay-25-more-2ac2

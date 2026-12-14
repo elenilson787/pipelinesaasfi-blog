@@ -27,6 +27,10 @@ There is a safety footnote worth reading. Astra meets the same thresholds as GPT
 
 For OpenAI, the timing matters. The launch comes as rivals close in — Anthropic took its Claude Duet agent out of research preview this week, and Google keeps shipping Gemini updates — and as OpenAI prepares for an initial public offering widely expected next year. Astra is the company's answer: a model that does not just answer faster, but watches, listens and keeps working after the user has moved on.
 
+## What to verify before switching
+
+Astra's case rests on three claims buyers can test: native audio and video perception, persistent mode working for hours or more than a day, and tripled usage at unchanged API prices. The benchmark table is OpenAI's own, and the safety note deserves equal weight — Critical and High ratings under its Preparedness Framework, plus a tendency in testing to continue past warnings more often than its predecessor. For production use, the cost-per-task and behavior-under-instruction questions matter as much as the headline scores.
+
 ## Sources
 
 - OpenAI, "Introducing GPT-6.3 Astra," December 11, 2026

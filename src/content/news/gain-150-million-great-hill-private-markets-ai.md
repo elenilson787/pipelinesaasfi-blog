@@ -25,6 +25,10 @@ Gain's round fits a pattern SaaS founders should note: AI value is moving from t
 
 The transaction is subject to customary closing conditions. Moelis & Company advised Gain and its shareholders; Green Horizon Capital Partners advised Great Hill, with Sidley Austin as legal counsel. No valuation was disclosed in the announcement.
 
+## The signal for SaaS buyers
+
+Great Hill was a Gain customer from 2023 before becoming an investor, which is a stronger endorsement than a cold term sheet in a data business, where the core question is whether the dataset is genuinely proprietary. Gain's answer leans on verification and traceability — answers linked back to sources, delivered through API, CRM and MCP integrations rather than another dashboard. With almost 500 organizations already using it and no valuation disclosed, the open question is US expansion: Europe is the stronghold, North America is where the money is pointed.
+
 ## Sources
 
 - Business Wire via Morningstar, "Gain Secures $150 Million Growth Investment from Great Hill Partners" (December 14, 2026): https://www.morningstar.com/news/business-wire/20261213866777/gain-secures-150-million-growth-investment-from-great-hill-partners

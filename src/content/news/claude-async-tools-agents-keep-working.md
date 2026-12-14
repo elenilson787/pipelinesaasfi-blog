@@ -27,6 +27,10 @@ Anthropic also introduced Workload Authorization Grants in beta, an open standar
 
 Taken together, the release makes agents behave less like a blocking script and more like a worker you can manage: it keeps going while jobs run, asks before risky actions, can be paused, and carries its own credentials. For teams running Claude agents in production, the wait was the tax — and this week, Anthropic cut it.
 
+## Why it matters for agent builders
+
+Blocking tool calls were a hidden tax on agent design: a twenty-minute test suite meant twenty idle minutes, or awkward workarounds splitting one agent into several. Async tools remove that constraint without new tool definitions, which makes adoption mostly an application-side decision about which results can arrive late. The accompanying permission policies and pause switch matter just as much in production, because an agent that works in parallel also spends in parallel. Teams should pair the speed gain with explicit approval rules for risky actions.
+
 ## Sources
 
 - Anthropic, "Keep agents working while they wait for tools," December 9, 2026

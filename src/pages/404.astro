@@ -1,0 +1,35 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import AdSense from '../components/AdSense.astro';
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found | PipelineSaaSFi</title>
+    <meta name="description" content="The page you requested could not be found on PipelineSaaSFi.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/style.css">
+    <AdSense />
+</head>
+<body>
+    <SiteHeader />
+    <main class="legal-page">
+        <div class="container legal-page-container">
+            <span class="section-label">404</span>
+            <h1>Page not found</h1>
+            <p>The page you are looking for may have moved, been renamed, or no longer exists. Crypto and finance coverage now lives on our sister site, Pipeline Finance.</p>
+            <p>
+                <a href="/">Go to the homepage</a> ·
+                <a href="/news/">Read the latest SaaS &amp; AI news</a> ·
+                <a href="/about">About PipelineSaaSFi</a> ·
+                <a href="/contact">Contact us</a>
+            </p>
+        </div>
+    </main>
+    <SiteFooter />
+</body>
+</html>

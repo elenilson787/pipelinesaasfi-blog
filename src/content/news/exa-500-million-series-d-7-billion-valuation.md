@@ -25,6 +25,10 @@ The new money will keep widening that catalog, with particular emphasis on satel
 
 The round deepens Exa's position in a market where AI applications increasingly need programmatic search rather than human-facing results pages. Its customer base gives the $7 billion valuation a usage floor, and Menlo Ventures' lead check signals continued institutional appetite for AI infrastructure plays even as funding conditions tighten for earlier-stage startups. The test ahead is whether the new datasets — satellite imagery and ocean data — turn into the same kind of developer adoption that the web index already has.
 
+## Why search infrastructure is repricing
+
+Exa sells retrieval to software rather than people, and the round prices that shift: more than a million developers and 8,000 companies already build on it, seven months after a $250 million round. The strategic move is beyond the web index into structured datasets — flights, weather, academic papers, next satellite and ocean data — that agents can query directly. Whether those datasets earn the same developer adoption as web search is the test, because a $7 billion valuation needs the catalog, not just the index, to keep widening.
+
 ## Sources
 
 - Deal Announcements, "Menlo Ventures Leads Exa's $500M Round at $7B Valuation," December 10, 2026

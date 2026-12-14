@@ -3,6 +3,8 @@ import { getCollection, render } from 'astro:content';
 import AdSense from '../../components/AdSense.astro';
 import SchemaReview from '../../components/SchemaReview.astro';
 import SchemaFAQ from '../../components/SchemaFAQ.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
 
 export async function getStaticPaths() {
   const reviews = await getCollection('reviews');
@@ -22,7 +24,7 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
 // URL absoluta da imagem de capa (para Open Graph / Twitter). Sem imagem, usa a capa padrão do site.
 const imageUrl = review.data.image
   ? (review.data.image.startsWith('http') ? review.data.image : `${siteUrl}${review.data.image}`)
-  : `${siteUrl}/images/social/og-home.jpg`;
+  : `${siteUrl}/images/news/openai-gpt-6-3-astra-flagship-launch.jpg`;
 const imageAlt = review.data.imageAlt || review.data.title;
 ---
 
@@ -50,12 +52,11 @@ const imageAlt = review.data.imageAlt || review.data.title;
     <meta name="twitter:image" content={imageUrl}>
 
     <!-- Injeção dos Schemas do Google (Rich Snippets) -->
-    {review.data.toolName && review.data.rating && (
+    {review.data.toolName && (
       <SchemaReview
         title={review.data.title}
         description={review.data.description}
         itemReviewed={review.data.toolName}
-        ratingValue={Number(review.data.rating)}
         price={review.data.price || "0"}
       />
     )}
@@ -74,29 +75,14 @@ const imageAlt = review.data.imageAlt || review.data.title;
     </script>
 
     <!-- Carregamento do CSS global -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="/style.css">
     <AdSense />
 </head>
 
 <body>
     <!-- Cabeçalho -->
-    <header class="navbar">
-        <div class="container navbar-content">
-            <a href="/" class="logo" aria-label="PipelineSaaSFi home">
-                Pipeline<span>SaaS</span>Fi
-            </a>
-            <nav class="main-nav">
-                <a href="/#reviews">All Reviews</a>
-                <a href="/news/">News</a>
-                <a href="/categories/automation/">Automation</a>
-                <a href="/categories/developers/">Developers</a>
-                <a href="/categories/sales/">Sales</a>
-                <a href="/categories/productivity/">Productivity</a>
-                <a href="/#guides">Guides</a>
-                <a href="/contact">Contact</a>
-            </nav>
-        </div>
-    </header>
+    <SiteHeader />
 
     <!-- Conteúdo da Review -->
     <main class="container content-section" style="padding-top: 40px; max-width: 900px; margin: 0 auto;">
@@ -106,9 +92,9 @@ const imageAlt = review.data.imageAlt || review.data.title;
             <h1 style="font-size: 2.6rem; font-weight: 800; line-height: 1.25; margin-bottom: 18px; color: #f1f5f9;">{review.data.title}</h1>
             
             <div class="card-details-bar">
-                <span>📅 Updated: {review.data.updatedDate}</span>
-                <span>⏱️ {review.data.readTime}</span>
-                <span class="rating-tag">★ {review.data.rating} / 5</span>
+                <span>By <a href="/author" style="color: #60a5fa; text-decoration: none; font-weight: 700;">Elenilson</a></span>
+                {review.data.updatedDate && (<span>Updated: {review.data.updatedDate}</span>)}
+                <span>{review.data.readTime}</span>
             </div>
 
             {/* Imagem de capa da postagem (aparece quando houver `image:` no frontmatter) */}
@@ -141,43 +127,7 @@ const imageAlt = review.data.imageAlt || review.data.title;
     </main>
 
     <!-- Rodapé Completo em Colunas -->
-    <footer class="footer">
-        <div class="container footer-content">
-            <!-- Coluna 1: Sobre -->
-            <div class="footer-col brand-col">
-                <a href="/" class="logo footer-logo">Pipeline<span>SaaS</span>Fi</a>
-                <p>Independent B2B software reviews, comparisons, and automated workflow guides to help teams scale faster.</p>
-            </div>
-
-            <!-- Coluna 2: Hubs de Categoria -->
-            <div class="footer-col">
-                <h4>Category Hubs</h4>
-                <ul>
-                    <li><a href="/categories/automation/">Automation Tools</a></li>
-                    <li><a href="/categories/developers/">Developer Tools</a></li>
-                    <li><a href="/categories/sales/">Sales & CRM</a></li>
-                    <li><a href="/categories/productivity/">Productivity</a></li>
-                </ul>
-            </div>
-
-            <!-- Coluna 3: Legal -->
-            <div class="footer-col">
-                <h4>Legal & Policies</h4>
-                <ul>
-                    <li><a href="/privacy-policy">Privacy Policy</a></li>
-                    <li><a href="/terms">Terms of Service</a></li>
-                    <li><a href="/affiliate-disclosure">Affiliate Disclosure</a></li>
-                    <li><a href="/contact">Contact Support</a></li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="footer-bottom-bar">
-            <div class="container">
-                <p>&copy; 2026 PipelineSaaSFi. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+    <SiteFooter />
 
     <!-- Scripts interativos para melhorar UX e Links -->
     <script is:inline>
@@ -276,13 +226,6 @@ const imageAlt = review.data.imageAlt || review.data.title;
         font-weight: 500;
       }
 
-      .rating-tag {
-        background-color: #2a1f0a;
-        color: #fbbf24;
-        padding: 4px 10px;
-        border-radius: 8px;
-        font-weight: 700;
-      }
 
       /* Tipografia do Artigo */
       .article-body {

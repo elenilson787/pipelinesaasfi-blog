@@ -31,6 +31,10 @@ There are caveats worth noting. Rogo declined to disclose profitability, and a d
 
 Still, the round is a clear signal about where the money is going: not to another general-purpose chatbot, but to vertical AI that owns a specific, high-value workflow. Rogo was founded in 2022 by Gabriel Stengel, a former Lazard banker who is now chief executive, John Willett, who came from JPMorgan, and Tumas Rackaitis. Four years later, the company they built to automate bankers' grunt work is worth $3.75 billion — and the banks themselves are paying for it.
 
+## Reading Rogo's numbers
+
+Rogo's growth is the story and the question. Revenue passed $100 million, up nearly sixfold since January, with over 500 institutions including seven of the eight largest global investment banks — yet profitability is undisclosed and reported losses grew through the third quarter. Dependence on OpenAI and Anthropic models, from companies pushing into finance themselves, is the structural risk. The counterweight is workflow depth: pilots converting to firmwide rollouts suggest the product is embedded in how deals get done, not trialled at the edges.
+
 ## Sources
 
 - TechCrunch, "AI fintech Rogo hits $3.75B valuation 8 months after its last mega-raise" (December 10, 2026): https://techcrunch.com/2026/12/10/ai-fintech-rogo-hits-3-75b-valuation-8-months-after-its-last-mega-raise/

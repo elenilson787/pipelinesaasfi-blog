@@ -1,34 +1,63 @@
 ---
 import { getCollection } from 'astro:content';
 import AdSense from '../../components/AdSense.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
 
+// Category hubs: each lists its reviews plus related news coverage.
+// Thin categories were merged: email -> crm, lead-gen -> sales (see public/_redirects).
 export async function getStaticPaths() {
-  const allReviews = await getCollection('reviews');
-  
-  // Extrai todas as categorias únicas cadastradas nos Markdowns
-  const categories = [...new Set(allReviews.map(review => review.data.category).filter(Boolean))];
-
-  return categories.map(category => {
-    const filteredReviews = allReviews.filter(review => review.data.category === category);
-    return {
-      params: { category },
-      props: { reviews: filteredReviews, categoryName: category },
-    };
-  });
-}
-
-const { category } = Astro.params;
-const { reviews, categoryName } = Astro.props;
-
-// Títulos amigáveis para cada slug de categoria
-const categoryTitles: Record<string, string> = {
-  automation: "Automation & Workflow Tools",
-  developers: "Developer & AI Coding Tools",
-  sales: "Sales Outreach & B2B Prospecting",
-  productivity: "Productivity & Meeting Assistants"
+const HUBS: Record<string, { title: string; intro: string; news: string[] }> = {
+  automation: {
+    title: 'Automation & Workflow Tools',
+    intro: 'Workflow automation platforms connect the apps a business already runs, moving data and triggering actions without manual copy-paste. This hub compares the main contenders — visual builders like Make and Zapier against the self-hostable, code-friendly n8n — on pricing model, execution limits, error handling and how well each handles AI agent steps. Recent news on agents that keep working while slow jobs run sits below the reviews.',
+    news: ['claude-async-tools-agents-keep-working', 'claude-duet-150-countries-no-waitlist', 'google-gemini-agent-global-rollout-claude-openai-models'],
+  },
+  developers: {
+    title: 'Developer & AI Coding Tools',
+    intro: 'Tools for the people who build software: AI code editors, 3D asset generation for game pipelines, and internal developer portals that keep microservice sprawl visible. Reviews here weigh codebase awareness, export formats, self-hosting and governance features. The news below tracks the infrastructure underneath — inference engines, coding-model market share and API pricing changes that affect build costs.',
+    news: ['cloudflare-open-sources-infire-rust-inference-engine', 'claude-leads-enterprise-coding-gemini-neon-gains-ground', 'cognition-3-billion-78-billion-valuation', 'exa-500-million-series-d-7-billion-valuation', 'google-gemini-4-cache-writes-125x-january-12', 'f5-acquires-zenity-700-million'],
+  },
+  sales: {
+    title: 'Sales Outreach & B2B Prospecting',
+    intro: 'Cold outreach lives or dies on deliverability: mailbox rotation, warmup, sender authentication and list quality matter more than copy tricks. This hub covers the platforms built for that job — high-volume senders like Smartlead and Instantly, all-in-one prospecting databases like Apollo, enrichment orchestration with Clay, and multichannel personalization with Lemlist — including what each costs as volume grows and where the limits bite.',
+    news: ['gain-150-million-great-hill-private-markets-ai', 'rogo-400-million-series-e-3-75-billion-valuation'],
+  },
+  crm: {
+    title: 'CRM & Email Marketing',
+    intro: 'Customer records and the campaigns sent to them belong in the same conversation, so this hub groups CRM platforms with email marketing tools. HubSpot and Salesforce are compared on ease of adoption versus customization depth, while ActiveCampaign and Mailchimp are weighed on automation builders, built-in CRM features and pricing as contact lists grow. The recurring theme: the free or cheap tier is rarely where the real cost lands.',
+    news: ['google-gemini-agent-global-rollout-claude-openai-models'],
+  },
+  productivity: {
+    title: 'Productivity & Meeting Assistants',
+    intro: 'Software that gives hours back: meeting recorders that summarize calls and sync action items to a CRM, live translation for cross-border meetings, avatar video for training and outreach, and autonomous agents that run scheduled work. Reviews in this hub focus on accuracy claims, credit-based pricing traps and how much supervision each tool still needs before its output can be trusted.',
+    news: ['google-gemini-transcribe-1-transcribe-live-1', 'claude-duet-150-countries-no-waitlist'],
+  },
+  ai: {
+    title: 'AI Tools & Models',
+    intro: 'Applied AI for everyday business work — meeting intelligence, AI-assisted workspaces and knowledge bases — alongside coverage of the models themselves. The reviews examine where AI features genuinely save time and where they add cost or risk; the news below follows frontier model launches, image generation, smart glasses and the safety reporting that increasingly shapes release schedules.',
+    news: ['anthropic-model-7-risk-report-delays-next-frontier-training', 'openai-gpt-6-3-astra-flagship-launch', 'google-nano-banana-3-image-model', 'midjourney-v9-live-previews-4k-upscaler', 'google-samsung-gemini-smart-glasses-on-sale'],
+  },
 };
 
-const displayTitle = categoryTitles[categoryName] || categoryName.toUpperCase();
+  const allReviews = await getCollection('reviews');
+  const allNews = await getCollection('news');
+  return Object.entries(HUBS).map(([category, hub]) => ({
+    params: { category },
+    props: {
+      reviews: allReviews.filter((review) => review.data.category === category),
+      relatedNews: hub.news
+        .map((slug) => allNews.find((item) => item.id === slug))
+        .filter(Boolean),
+      categoryName: category,
+      title: hub.title,
+      intro: hub.intro,
+    },
+  }));
+}
+
+const { reviews, relatedNews, categoryName, title, intro } = Astro.props;
+const canonicalUrl = `https://pipelineasafi.com/categories/${categoryName}/`;
 ---
 
 <!DOCTYPE html>
@@ -36,63 +65,87 @@ const displayTitle = categoryTitles[categoryName] || categoryName.toUpperCase();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Best {displayTitle} (2026 Reviews & Comparisons) | PipelineSaaSFi</title>
-    <meta name="description" content={`In-depth reviews, ratings, and comparisons for the best ${displayTitle} in 2026.`}>
+    <title>{title} — Reviews, Comparisons & News | PipelineSaaSFi</title>
+    <meta name="description" content={intro.slice(0, 155)}>
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website">
+    <meta property="og:title" content={`${title} | PipelineSaaSFi`}>
+    <meta property="og:description" content={intro.slice(0, 155)}>
+    <meta property="og:url" content={canonicalUrl}>
+    <meta property="og:image" content="https://pipelineasafi.com/images/news/openai-gpt-6-3-astra-flagship-launch.jpg">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="/style.css">
     <AdSense />
 </head>
 
 <body>
-    <header class="navbar">
-        <div class="container navbar-content">
-            <a href="/" class="logo">Pipeline<span>SaaS</span>Fi</a>
-            <nav class="main-nav">
-                <a href="/#reviews">Reviews</a>
-                <a href="/news/">News</a>
-                <a href="/#comparisons">Comparisons</a>
-                <a href="/contact">Contact</a>
-            </nav>
-        </div>
-    </header>
+    <SiteHeader />
 
     <main class="container" style="padding: 60px 20px; max-width: 1100px; margin: 0 auto;">
         <div style="margin-bottom: 40px; text-align: center;">
-            <span class="card-badge-vibrant" style="text-transform: uppercase;">Category Hub</span>
-            <h1 style="font-size: 2.8rem; font-weight: 800; color: #f1f5f9; margin-top: 10px;">{displayTitle}</h1>
-            <p style="color: #94a3b8; font-size: 1.15rem; max-width: 600px; margin: 10px auto 0;">
-                Explore our independent, data-driven reviews and side-by-side comparisons for modern software in {displayTitle}.
+            <span style="display: inline-block; background: linear-gradient(135deg, #3b82f6, #60a5fa); color: #ffffff; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 6px 14px; border-radius: 20px;">Category Hub</span>
+            <h1 style="font-size: 2.8rem; font-weight: 800; color: #f1f5f9; margin-top: 10px;">{title}</h1>
+            <p style="color: #cbd5e1; font-size: 1.05rem; line-height: 1.65; max-width: 760px; margin: 14px auto 0; text-align: left;">
+                {intro}
             </p>
         </div>
 
-        <!-- Grid de Reviews da Categoria -->
+        <h2 style="color: #f1f5f9; font-size: 1.6rem; margin-bottom: 20px;">Reviews &amp; comparisons</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;">
             {reviews.map(review => (
                 <a href={`/reviews/${review.id}/`} style="text-decoration: none; color: inherit;">
-                    <div style="background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
-                        {review.data.image && (
+                    <div style="background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
+                        {review.data.image ? (
                             <div style="width: 100%; height: 170px; overflow: hidden; border-radius: 10px; margin-bottom: 16px; background-color: #334155; border: 1px solid #334155;">
                                 <img src={review.data.image} alt={review.data.imageAlt || review.data.title} style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
+                            </div>
+                        ) : (
+                            <div aria-hidden="true" style="display: flex; align-items: center; justify-content: center; width: 100%; height: 170px; overflow: hidden; border-radius: 10px; margin-bottom: 16px; background: linear-gradient(135deg, #12233d, #1e3a5f); border: 1px solid #334155;">
+                                <span style="color: #93c5fd; font-size: 1.6rem; font-weight: 800; text-align: center; padding: 0 18px;">{review.data.toolName || review.data.badge}</span>
                             </div>
                         )}
                         <div>
                             <span style="font-size: 0.8rem; font-weight: 700; color: #60a5fa; text-transform: uppercase; letter-spacing: 0.05em;">{review.data.badge}</span>
-                            <h2 style="font-size: 1.3rem; font-weight: 700; color: #f1f5f9; margin: 10px 0;">{review.data.title}</h2>
+                            <h3 style="font-size: 1.3rem; font-weight: 700; color: #f1f5f9; margin: 10px 0;">{review.data.title}</h3>
                             <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">{review.data.description}</p>
                         </div>
                         <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: #94a3b8;">
-                            <span>⏱️ {review.data.readTime}</span>
-                            <span style="background: #2a1f0a; color: #fbbf24; padding: 2px 8px; border-radius: 6px; font-weight: 700;">★ {review.data.rating} / 5</span>
+                            <span>By Elenilson{review.data.updatedDate ? ` · Updated ${review.data.updatedDate}` : ''}</span>
+                            <span>{review.data.readTime}</span>
                         </div>
                     </div>
                 </a>
             ))}
         </div>
+
+        {relatedNews.length > 0 && (
+            <>
+                <h2 style="color: #f1f5f9; font-size: 1.6rem; margin: 48px 0 20px;">Related news</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;">
+                    {relatedNews.map(item => (
+                        <a href={`/news/${item.id}/`} style="text-decoration: none; color: inherit;">
+                            <div style="background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
+                                {item.data.image && (
+                                    <div style="width: 100%; height: 170px; overflow: hidden; border-radius: 10px; margin-bottom: 16px; background-color: #334155; border: 1px solid #334155;">
+                                        <img src={item.data.image} alt={item.data.imageAlt || item.data.title} style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
+                                    </div>
+                                )}
+                                <div>
+                                    <span style="font-size: 0.8rem; font-weight: 700; color: #60a5fa; text-transform: uppercase; letter-spacing: 0.05em;">News · {item.data.date}</span>
+                                    <h3 style="font-size: 1.2rem; font-weight: 700; color: #f1f5f9; margin: 10px 0;">{item.data.title}</h3>
+                                    <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">{item.data.description}</p>
+                                </div>
+                                <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #334155; font-size: 0.85rem; color: #94a3b8;">
+                                    <span>By Elenilson{item.data.sourceName ? ` · Source: ${item.data.sourceName}` : ''}</span>
+                                </div>
+                            </div>
+                        </a>
+                    ))}
+                </div>
+            </>
+        )}
     </main>
 
-    <footer class="footer">
-        <div class="container footer-bottom-bar" style="text-align: center;">
-            <p>&copy; 2026 PipelineSaaSFi. All rights reserved.</p>
-        </div>
-    </footer>
+    <SiteFooter />
 </body>
 </html>

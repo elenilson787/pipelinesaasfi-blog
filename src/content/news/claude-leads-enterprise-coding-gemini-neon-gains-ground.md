@@ -29,7 +29,10 @@ Switching models looks less daunting than buyers often assume. Among 59 responde
 
 December is the first full month since Neon's launch. When VentureBeat Intelligence reports its December results in January, the two numbers to watch are whether Gemini's 5% share of enterprise coding reliance rises — and whether Claude's 58% starts to fall.
 
-*This article is for informational purposes only and is not investment advice.*
+
+## How to read these numbers
+
+The two datasets measure different things. VentureBeat's 58%-to-5% enterprise reliance gap reflects organizations with at least 100 employees, surveyed partly before Neon launched; OpenRouter and T3 Code show where individual developers are actually spending and typing now. Both can be true at once. Cost per successful fix is the metric buyers should track alongside share: Neon passed more trials but cost more per fix than either Claude model in a small sample. December's survey round will show whether developer momentum converts into enterprise reliance.
 
 ## Sources
 

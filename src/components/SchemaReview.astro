@@ -3,9 +3,6 @@ interface Props {
   title: string;
   description: string;
   itemReviewed: string;
-  ratingValue: number;
-  bestRating?: number;
-  authorName?: string;
   price?: string;
   priceCurrency?: string;
 }
@@ -14,15 +11,12 @@ const {
   title,
   description,
   itemReviewed,
-  ratingValue,
-  bestRating = 5,
-  authorName = "Elenilson Colares",
   price = "0",
   priceCurrency = "USD"
 } = Astro.props;
 
 const schemaData = {
-  "@context": "https://schema.org/",
+  "@context": "https://schema.org",
   "@type": "Review",
   "name": title,
   "reviewBody": description,
@@ -36,14 +30,10 @@ const schemaData = {
       "priceCurrency": priceCurrency
     }
   },
-  "reviewRating": {
-    "@type": "Rating",
-    "ratingValue": ratingValue,
-    "bestRating": bestRating
-  },
   "author": {
     "@type": "Person",
-    "name": authorName
+    "name": "Elenilson",
+    "url": "https://pipelineasafi.com/author"
   }
 };
 ---

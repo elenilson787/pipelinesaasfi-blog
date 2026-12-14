@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import AdSense from '../../components/AdSense.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
 
 // Todas as notícias, da mais recente para a mais antiga
 const allNews = (await getCollection('news')).sort(
@@ -13,48 +15,33 @@ const allNews = (await getCollection('news')).sort(
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>News | PipelineSaaSFi</title>
-    <meta name="description" content="Crypto and finance news from PipelineSaaSFi: Bitcoin, Ethereum, ETFs and the software behind the markets.">
+    <title>SaaS & AI News | PipelineSaaSFi</title>
+    <meta name="description" content="SaaS and AI news from PipelineSaaSFi: AI models and agents, business software, automation platforms and developer tools, with sources cited.">
     <link rel="canonical" href="https://pipelineasafi.com/news/" />
     <meta property="og:type" content="website">
-    <meta property="og:title" content="News | PipelineSaaSFi">
-    <meta property="og:description" content="Crypto and finance news: Bitcoin, Ethereum, ETFs and the software behind the markets.">
+    <meta property="og:title" content="SaaS & AI News | PipelineSaaSFi">
+    <meta property="og:description" content="SaaS and AI news: models, agents, business software and developer tools, with sources cited.">
     <meta property="og:url" content="https://pipelineasafi.com/news/">
     <meta property="og:site_name" content="PipelineSaaSFi">
-    <meta property="og:image" content="https://pipelineasafi.com/images/social/og-home.jpg">
+    <meta property="og:image" content="https://pipelineasafi.com/images/news/openai-gpt-6-3-astra-flagship-launch.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="News | PipelineSaaSFi">
-    <meta name="twitter:description" content="Crypto and finance news: Bitcoin, Ethereum, ETFs and the software behind the markets.">
-    <meta name="twitter:image" content="https://pipelineasafi.com/images/social/og-home.jpg">
+    <meta name="twitter:title" content="SaaS & AI News | PipelineSaaSFi">
+    <meta name="twitter:description" content="SaaS and AI news: models, agents, business software and developer tools, with sources cited.">
+    <meta name="twitter:image" content="https://pipelineasafi.com/images/news/openai-gpt-6-3-astra-flagship-launch.jpg">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="/style.css">
     <AdSense />
 </head>
 
 <body>
-    <header class="navbar">
-        <div class="container navbar-content">
-            <a href="/" class="logo" aria-label="PipelineSaaSFi home">
-                Pipeline<span>SaaS</span>Fi
-            </a>
-            <nav class="main-nav">
-                <a href="/#reviews">All Reviews</a>
-                <a href="/news/">News</a>
-                <a href="/categories/automation/">Automation</a>
-                <a href="/categories/developers/">Developers</a>
-                <a href="/categories/sales/">Sales</a>
-                <a href="/categories/productivity/">Productivity</a>
-                <a href="/#guides">Guides</a>
-                <a href="/contact">Contact</a>
-            </nav>
-        </div>
-    </header>
+    <SiteHeader />
 
     <main class="container" style="padding: 60px 20px; max-width: 1100px; margin: 0 auto;">
         <div style="margin-bottom: 40px; text-align: center;">
             <span style="display: inline-block; background: linear-gradient(135deg, #3b82f6, #60a5fa); color: #ffffff; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 6px 14px; border-radius: 20px;">News</span>
-            <h1 style="font-size: 2.8rem; font-weight: 800; color: #f1f5f9; margin-top: 10px;">Crypto &amp; Finance News</h1>
+            <h1 style="font-size: 2.8rem; font-weight: 800; color: #f1f5f9; margin-top: 10px;">SaaS &amp; AI News</h1>
             <p style="color: #94a3b8; font-size: 1.15rem; max-width: 600px; margin: 10px auto 0;">
-                The latest developments in crypto and finance — with sources, dates and context. Not investment advice.
+                The latest developments in SaaS and AI software — researched from cited sources, with dates, attribution and context on why each story matters.
             </p>
         </div>
 
@@ -73,7 +60,7 @@ const allNews = (await getCollection('news')).sort(
                             <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">{item.data.description}</p>
                         </div>
                         <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: #94a3b8;">
-                            <span>📅 {item.data.date}</span>
+                            <span>By Elenilson · {item.data.date}</span>
                             {item.data.sourceName && (<span>Source: {item.data.sourceName}</span>)}
                         </div>
                     </div>
@@ -82,10 +69,6 @@ const allNews = (await getCollection('news')).sort(
         </div>
     </main>
 
-    <footer class="footer">
-        <div class="container footer-bottom-bar" style="text-align: center;">
-            <p>&copy; 2026 PipelineSaaSFi. All rights reserved.</p>
-        </div>
-    </footer>
+    <SiteFooter />
 </body>
 </html>

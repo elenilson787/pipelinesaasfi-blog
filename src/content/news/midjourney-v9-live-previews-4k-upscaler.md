@@ -41,6 +41,10 @@ V9 is available to existing subscribers, with plans at $10 for Basic, $30 for St
 
 For creators, the practical takeaway is simple: reach for V9 when the image carries text or needs to survive at print size, and test Thinking mode on the prompts that used to come back garbled. The model that made Midjourney famous for beautiful accidents now wants to be judged on doing exactly what it was asked.
 
+## Who V9 is really for
+
+V9's changes target control rather than novelty: live previews before spending a generation, a Thinking mode that checks layout and anatomy first, longer prompts followed more literally, and typography that survives in posters and covers. The caveats are practical — previews will not match submitted images exactly, Thinking mode may cost more, and there is still no API. Creators whose work carries text or needs print resolution gain most; those who valued Midjourney's unpredictability may find literal prompt-following a mixed blessing.
+
 ## Sources
 
 - DEV Community, "Midjourney V9: what's new, how to try it, and what to check first" (December 2026): https://dev.to/bgtpltdcyber/midjourney-v9-whats-new-how-to-try-it-and-what-to-check-first-2ap5
