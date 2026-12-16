@@ -3,11 +3,16 @@ import { getCollection } from 'astro:content';
 import AdSense from '../../components/AdSense.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import RelativeTimeScript from '../../components/RelativeTimeScript.astro';
 
 // Todas as notícias, da mais recente para a mais antiga
 const allNews = (await getCollection('news')).sort(
   (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
 );
+
+// Tempo de leitura estimado a partir do corpo do artigo (~200 palavras/min)
+const readMinutes = (entry) =>
+  Math.max(1, Math.round((entry.body || '').split(/\s+/).filter(Boolean).length / 200));
 ---
 
 <!DOCTYPE html>
@@ -60,7 +65,7 @@ const allNews = (await getCollection('news')).sort(
                             <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">{item.data.description}</p>
                         </div>
                         <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: #94a3b8;">
-                            <span>By Elenilson · {item.data.date}</span>
+                            <span>By Elenilson · <span class="rel-time" data-date={item.data.date} title={item.data.date}>{item.data.date}</span> · {readMinutes(item)} min read</span>
                             {item.data.sourceName && (<span>Source: {item.data.sourceName}</span>)}
                         </div>
                     </div>
@@ -70,5 +75,6 @@ const allNews = (await getCollection('news')).sort(
     </main>
 
     <SiteFooter />
+    <RelativeTimeScript />
 </body>
 </html>

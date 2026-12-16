@@ -1,0 +1,109 @@
+---
+// Bloco de produtos próprios (Gumroad) exibido no fim de notícias e reviews.
+// Títulos, preços e links espelham a seção "Buying Guides & Premium Resources" da home.
+const guides = [
+  {
+    badge: 'SOP & Technical Checklist',
+    title: 'The Bulletproof Cold Outreach Deliverability & DNS Checklist',
+    price: '$9.00',
+    url: 'https://elenilson32.gumroad.com/l/qaxibn',
+  },
+  {
+    badge: 'Playbook & Templates',
+    title: 'The B2B Outbound Sales & Cold Email Playbook',
+    price: '$12.00',
+    url: 'https://elenilson32.gumroad.com/l/abmmsb',
+  },
+  {
+    badge: 'Available Now',
+    title: 'The AI-Powered Inbound Content Architecture',
+    price: '$16.00',
+    url: 'https://elenilson32.gumroad.com/l/ulbtw',
+  },
+];
+---
+
+<aside class="premium-resources" aria-label="Premium resources by Elenilson">
+  <h2>Premium resources by Elenilson</h2>
+  <div class="premium-grid">
+    {guides.map((guide) => (
+      <div class="premium-card">
+        <span class="premium-badge">{guide.badge}</span>
+        <h3>{guide.title}</h3>
+        <div class="premium-footer">
+          <span class="premium-price">{guide.price}</span>
+          <a href={guide.url} target="_blank" rel="noopener noreferrer">Buy Now →</a>
+        </div>
+      </div>
+    ))}
+  </div>
+  <p class="premium-disclosure"><strong>Disclosure:</strong> these guides are Elenilson's own digital products, sold through Gumroad — buying one pays him directly. They are not affiliate offers or third-party recommendations.</p>
+</aside>
+
+<style>
+  .premium-resources {
+    margin-top: 3rem;
+    padding: 24px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 14px;
+  }
+  .premium-resources h2 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #f1f5f9;
+    margin: 0 0 18px;
+  }
+  .premium-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .premium-card {
+    background: #0b1220;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+  }
+  .premium-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #fbbf24;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+  }
+  .premium-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #e2e8f0;
+    margin: 0 0 16px;
+    flex-grow: 1;
+  }
+  .premium-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .premium-price {
+    font-weight: 800;
+    color: #fbbf24;
+  }
+  .premium-footer a {
+    color: #60a5fa;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .premium-footer a:hover { text-decoration: underline; }
+  .premium-disclosure {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    margin: 18px 0 0;
+  }
+</style>

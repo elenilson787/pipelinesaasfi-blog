@@ -5,6 +5,7 @@ import SchemaReview from '../../components/SchemaReview.astro';
 import SchemaFAQ from '../../components/SchemaFAQ.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import PremiumResources from '../../components/PremiumResources.astro';
 
 export async function getStaticPaths() {
   const reviews = await getCollection('reviews');
@@ -85,7 +86,7 @@ const imageAlt = review.data.imageAlt || review.data.title;
     <SiteHeader />
 
     <!-- Conteúdo da Review -->
-    <main class="container content-section" style="padding-top: 40px; max-width: 900px; margin: 0 auto;">
+    <main class="container content-section" style="padding-top: 40px; max-width: 760px; margin: 0 auto;">
         <article class="review-article">
 
             <div class="card-badge-vibrant">{review.data.badge}</div>
@@ -123,6 +124,8 @@ const imageAlt = review.data.imageAlt || review.data.title;
                 </div>
               </section>
             )}
+
+            <PremiumResources />
         </article>
     </main>
 
@@ -232,7 +235,7 @@ const imageAlt = review.data.imageAlt || review.data.title;
         font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
         color: #e2e8f0 !important;
         font-size: 1.125rem !important;
-        line-height: 1.85 !important;
+        line-height: 1.7 !important;
       }
 
       .article-body h2 {

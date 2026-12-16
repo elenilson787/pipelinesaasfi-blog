@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import AdSense from '../components/AdSense.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import RelativeTimeScript from '../components/RelativeTimeScript.astro';
 
 // Busca os reviews usando a coleção do Astro 5
 const allReviews = await getCollection('reviews');
@@ -12,6 +13,10 @@ const allReviews = await getCollection('reviews');
 const latestNews = (await getCollection('news'))
   .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime() || b.id.localeCompare(a.id))
   .slice(0, 4);
+
+// Tempo de leitura estimado a partir do corpo do artigo (~200 palavras/min)
+const readMinutes = (entry) =>
+  Math.max(1, Math.round((entry.body || '').split(/\s+/).filter(Boolean).length / 200));
 ---
 
 <!DOCTYPE html>
@@ -145,7 +150,7 @@ const latestNews = (await getCollection('news'))
                         )}
                         <div style="padding: 22px 24px 24px;">
                             <div class="card-badge" style="display: inline-block; width: fit-content; margin-bottom: 12px; padding: 4px 10px; color: #60a5fa; background: #12233d; border-radius: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">
-                                {latestNews[0].data.category || 'News'} · {latestNews[0].data.date}
+                                {latestNews[0].data.category || 'News'} · <span class="rel-time" data-date={latestNews[0].data.date} title={latestNews[0].data.date}>{latestNews[0].data.date}</span> · {readMinutes(latestNews[0])} min read
                             </div>
                             <h3 style="margin-bottom: 10px; font-size: 1.45rem; font-weight: 800; line-height: 1.3;">
                                 <a href={`/news/${latestNews[0].id}/`} style="color: #f1f5f9; text-decoration: none;">
@@ -169,7 +174,7 @@ const latestNews = (await getCollection('news'))
                                 </a>
                             )}
                             <div style="min-width: 0;">
-                                <span style="font-size: 0.75rem; font-weight: 700; color: #60a5fa; text-transform: uppercase; letter-spacing: 0.05em;">{item.data.category || 'News'} · {item.data.date}</span>
+                                <span style="font-size: 0.75rem; font-weight: 700; color: #60a5fa; text-transform: uppercase; letter-spacing: 0.05em;">{item.data.category || 'News'} · <span class="rel-time" data-date={item.data.date} title={item.data.date}>{item.data.date}</span> · {readMinutes(item)} min read</span>
                                 <h3 style="margin: 6px 0; font-size: 1.05rem; font-weight: 700; line-height: 1.35;">
                                     <a href={`/news/${item.id}/`} style="color: #f1f5f9; text-decoration: none;">
                                         {item.data.title}
@@ -328,6 +333,7 @@ const latestNews = (await getCollection('news'))
     </main>
 
     <SiteFooter />
+    <RelativeTimeScript />
 
     <!-- SCRIPT DE FILTRAGEM PRECISA DAS REVIEWS -->
     <script is:inline>
