@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import AdSense from '../../components/AdSense.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+
+// Todas as reviews, da atualização mais recente para a mais antiga
+const allReviews = (await getCollection('reviews')).sort(
+  (a, b) => new Date(b.data.updatedDate).getTime() - new Date(a.data.updatedDate).getTime()
+);
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS & AI Software Reviews | PipelineSaaSFi</title>
+    <meta name="description" content="Independent SaaS and AI software reviews and comparisons from PipelineSaaSFi: pricing checked against official sources, honest pros and cons, and clear verdicts on who each tool suits.">
+    <link rel="canonical" href="https://pipelineasafi.com/reviews/" />
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SaaS & AI Software Reviews | PipelineSaaSFi">
+    <meta property="og:description" content="Independent SaaS and AI software reviews and comparisons, with pricing checked against official sources.">
+    <meta property="og:url" content="https://pipelineasafi.com/reviews/">
+    <meta property="og:site_name" content="PipelineSaaSFi">
+    <meta property="og:image" content="https://pipelineasafi.com/images/social/og-home.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SaaS & AI Software Reviews | PipelineSaaSFi">
+    <meta name="twitter:description" content="Independent SaaS and AI software reviews and comparisons, with pricing checked against official sources.">
+    <meta name="twitter:image" content="https://pipelineasafi.com/images/social/og-home.jpg">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/style.css">
+    <AdSense />
+</head>
+
+<body>
+    <SiteHeader />
+
+    <main class="container" style="padding: 60px 20px; max-width: 1100px; margin: 0 auto;">
+        <div style="margin-bottom: 40px; text-align: center;">
+            <span style="display: inline-block; background: linear-gradient(135deg, #3b82f6, #60a5fa); color: #ffffff; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 6px 14px; border-radius: 20px;">Reviews</span>
+            <h1 style="font-size: 2.8rem; font-weight: 800; color: #f1f5f9; margin-top: 10px;">SaaS &amp; AI Software Reviews</h1>
+            <p style="color: #94a3b8; font-size: 1.15rem; max-width: 680px; margin: 10px auto 0;">
+                Every review and comparison we publish, newest update first. Pricing and plan limits are checked against each vendor's official pages, sources are cited at the end of each article, and every verdict says plainly who the tool suits — and who should skip it. How we work is explained in our <a href="/review-methodology" style="color: #60a5fa;">review methodology</a>.
+            </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;">
+            {allReviews.map((item) => (
+                <a href={`/reviews/${item.id}/`} style="text-decoration: none; color: inherit;">
+                    <div style="background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; height: 100%; display: flex; flex-direction: column;">
+                        {item.data.image && (
+                            <div style="width: 100%; height: 170px; overflow: hidden; border-radius: 10px; margin-bottom: 16px; background-color: #334155; border: 1px solid #334155;">
+                                <img src={item.data.image} alt={item.data.imageAlt || item.data.title} style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
+                            </div>
+                        )}
+                        <span style="font-size: 0.8rem; font-weight: 700; color: #60a5fa; text-transform: uppercase; letter-spacing: 0.05em;">{item.data.badge || item.data.category}</span>
+                        <h2 style="font-size: 1.3rem; font-weight: 700; color: #f1f5f9; margin: 10px 0;">{item.data.title}</h2>
+                        <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">{item.data.description}</p>
+                        <p style="color: #64748b; font-size: 0.85rem; margin-top: auto; padding-top: 14px;">Updated {item.data.updatedDate}{item.data.readTime ? ` · ${item.data.readTime}` : ''}</p>
+                    </div>
+                </a>
+            ))}
+        </div>
+    </main>
+
+    <SiteFooter />
+</body>
+</html>

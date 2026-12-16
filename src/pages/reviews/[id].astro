@@ -24,7 +24,7 @@ const canonicalUrl = `${siteUrl}/reviews/${review.id}/`;
 // URL absoluta da imagem de capa (para Open Graph / Twitter). Sem imagem, usa a capa padrão do site.
 const imageUrl = review.data.image
   ? (review.data.image.startsWith('http') ? review.data.image : `${siteUrl}${review.data.image}`)
-  : `${siteUrl}/images/news/openai-gpt-6-3-astra-flagship-launch.jpg`;
+  : `${siteUrl}/images/social/og-home.jpg`;
 const imageAlt = review.data.imageAlt || review.data.title;
 ---
 

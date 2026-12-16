@@ -1,73 +1,87 @@
 ---
-title: "Make.com Review (2026): Is It Better Than Zapier for Workflow Automation?"
-description: "A comprehensive Make.com review for 2026. We evaluate visual automation building, pricing tiers, API integrations, scenario capabilities, and how it compares to Zapier."
-updatedDate: "August 6, 2026"
-readTime: "8 min read"
+title: "Make.com Review (2026): Visual Automation, Credits Pricing and Who It Fits"
+description: "Make.com review updated December 2026: credit-based pricing, scenario builder, AI agents, error handling, pros and cons, and how it compares with Zapier and n8n."
+updatedDate: "December 15, 2026"
+readTime: "6 min read"
 badge: "Automation"
 category: "automation"
 ---
 
-# Make.com Review (2026): Is It Better Than Zapier for Workflow Automation?
+# Make.com Review (2026): Visual Automation, Credits Pricing and Who It Fits
 
-As businesses scale, manual data entry, repetitive copy-pasting, and disconnected web apps become major operational bottlenecks. While **Zapier** has long been the default solution for simple integrations, **Make.com** (formerly Integromat) has emerged as the go-to platform for power users requiring complex, visual, and cost-effective automation.
+Make (formerly Integromat) is a visual workflow automation platform: you connect apps on a canvas, decide what happens to the data at each step, and let the scenario run on a schedule or when a webhook fires. This review is based on Make's public documentation and pricing pages, checked on December 15, 2026 — prices in this category change often, so treat the numbers below as a dated snapshot and confirm them before buying.
 
-In this review, we analyze Make.com’s core capabilities, pricing structures, key advantages, and potential drawbacks to help you determine if it's the right automation engine for your stack.
+## The short answer
 
----
+Make fits operations, marketing and revenue teams that have outgrown simple "when X happens, do Y" automations and need branching, data transformation and error handling without writing a backend. It is usually cheaper per action than Zapier for multi-step work. It is a weaker fit if you want the simplest possible setup, need a very niche app connector that only Zapier carries, or need to self-host for data-residency reasons — Make runs in its own cloud.
 
-## What is Make.com?
+## How building works
 
-Make.com is a visual automation platform that allows you to connect apps, APIs, and complex data workflows without writing code. Through a drag-and-drop canvas, users can build "Scenarios" that automatically transfer, transform, and route data between thousands of popular business tools in real time.
+A workflow in Make is called a scenario. Instead of a linear list of steps, you get an infinite canvas where modules (the actions of each app) are connected visually. Routers split a flow into parallel paths with filters on each branch, iterators process arrays item by item, and aggregators collect results back into a single bundle. Because you can see the whole flow at once, debugging a complex scenario is generally easier than scrolling through a long linear chain, and the execution history shows the exact data each module received and produced.
 
----
+Two capabilities matter for serious use. First, data manipulation is built in: functions for text, numbers, dates and arrays, plus JSON parsing, let you reshape payloads between apps without an external code step. Second, error handling is a first-class feature. Directives such as Resume, Ignore, Break, Commit and Rollback decide what happens when an API call fails, so one bad record does not have to kill an entire run. A generic HTTP module also means any service with a REST API can be connected even when no native app exists.
 
-## Key Features
+In 2026 Make also pushes AI agents built on the same canvas: an agent module can call app modules, existing scenarios and MCP servers as tools, with a reasoning panel showing its decisions. Make labels AI Agents as beta on its pricing page, so budget credits carefully before putting an agent in production — token-heavy agents consume far more than ordinary modules.
 
-### 1. Visual Scenario Builder
-Unlike linear step-by-step builders, Make provides an infinite canvas where you can build complex multi-branch automation paths. You can visualize data flows, set conditional routers, and watch operations process in real time with interactive debugging.
+## Pricing: credits, not tasks
 
-### 2. Advanced Data Manipulation & Functions
-Make offers built-in programming-like logic without the need for code. You can parse JSON, format arrays, perform mathematical calculations, manipulate strings, and execute HTTP/REST API calls directly within your workflows.
+The biggest change since older versions of this review: in August 2025 Make replaced "operations" with **credits** as the billing unit. Most module actions cost 1 credit, including a trigger check that finds no new data; routers, filters and error handlers cost nothing; some AI features cost more. Extra credits bought on top of a plan carry a 25% surcharge, according to Make's help center.
 
-### 3. Error Handling & Retry Logic
-Enterprise workflows require resilience. Make includes native error-handling directives (Resume, Ignore, Break, Commit, Rollback), allowing your scenarios to automatically handle failed API requests or server downtime without crashing.
+At the entry tier of 10,000 credits per month, US pricing read in December 2026 was:
 
-### 4. Cost-Effective Operations
-Make calculates usage based on individual operations rather than full multi-step tasks. This model allows businesses to execute significantly more complex automation at a fraction of the cost of traditional competitors.
-
----
-
-## Make.com Pricing (2026 Overview)
-
-Make offers extremely competitive plans suitable for bootstrapped startups up to large organizations:
-
-| Plan | Price (Billed Annually) | Monthly Operations | Key Features |
+| Plan | Annual billing | Monthly billing | What it adds |
 | :--- | :--- | :--- | :--- |
-| **Free** | $0 | 1,000 | Access to 1,000+ apps, core visual scenario builder, 15-min intervals. |
-| **Core** | $9 / month | 10,000 | Unlimited active scenarios, minimum 1-min intervals, basic error handling. |
-| **Pro** | $16 / month | 10,000+ | Custom variables, full-text execution history search, priority execution. |
-| **Teams** | $29 / month | 10,000+ | Team roles, workspace isolation, high-priority scenario execution. |
+| **Free** | $0 | $0 | 1,000 credits/month, 2 active scenarios, 15-minute minimum interval |
+| **Core** | $11/month | $16/month | Unlimited active scenarios, 1-minute scheduling, Make API access |
+| **Pro** | $20/month | $28/month | Priority execution, custom variables, full-text execution log search |
+| **Teams** | $36/month | $51/month | Teams, team roles, shared templates |
+| **Enterprise** | Custom | Custom | Custom functions, enterprise apps, overage protection, 24/7 support |
 
----
+Each plan has a slider: you pick the plan, then the monthly credit volume, and the price scales with it. Core tops out at 300,000 credits a month; above that you move to Pro or Teams. The practical consequence is that estimating cost means estimating module actions, not workflow runs — a scenario with an iterator over 200 rows can spend hundreds of credits in one execution.
 
-## Pros & Cons
+## Pros and cons
 
-### Pros
-* **Unbeatable Pricing:** Delivers up to 5x to 10x more tasks per dollar compared to Zapier.
-* **Visual Flexibility:** Canvas interface makes complex branching logic easy to design and troubleshoot.
-* **Deep Customization:** Native HTTP module allows connections to any web app with an open API.
-* **Granular Control:** Detailed execution history lets you inspect the exact JSON payload of every step.
+**Pros**
 
-### Cons
-* **Slight Learning Curve:** More complex for total beginners than basic linear tools.
-* **App Library Size:** While vast, Zapier still holds a slight lead in long-tail niche app integrations.
+- Visual canvas makes branching logic and debugging genuinely easier than linear builders.
+- Credit pricing is typically much cheaper than per-task pricing for multi-step scenarios.
+- Strong native data tools (functions, JSON, iterators, aggregators) reduce the need for code steps.
+- Error-handling directives and detailed execution logs suit production workflows.
+- HTTP module and webhooks cover apps without a native connector.
 
----
+**Cons**
 
-## Verdict: Is Make.com Worth It?
+- Steeper learning curve than Zapier for complete beginners; concepts like bundles and iterators take time.
+- Credit consumption is harder to predict than a flat per-run price, especially with iterators and AI modules.
+- No self-hosting option; data passes through Make's cloud.
+- The app library, while large (Make cites 3,500+ apps), still trails Zapier on long-tail niche tools.
 
-If you need to build multi-step workflows, manipulate data on the fly, or optimize your software spend, **Make.com is currently the best visual automation platform on the market**. Its power-to-cost ratio is unmatched, making it an essential tool for modern B2B teams and automation specialists.
+## Alternatives worth comparing
 
-* **Best For:** Businesses, agencies, and technical builders who need powerful, visual, and cost-efficient workflow automation.
+Zapier remains the easier starting point and has the broadest connector catalogue; our [Zapier vs Make comparison](/reviews/zapier-vs-make/) goes deeper on that trade-off. If you want to self-host or write JavaScript/Python inside workflows, [n8n](/reviews/n8n-review/) is the main alternative — see also our [n8n vs Make breakdown](/reviews/n8n-vs-make/). Teams already standardized on Microsoft 365 may prefer Power Automate for internal processes.
 
-[Try Make.com for Free →](https://make.com)
+## Verdict
+
+For teams whose automations have real logic in them — conditional routing, data reshaping, retries — Make offers the best balance of power and price among hosted visual builders right now. Start on Free to learn the canvas, move to Core when the 15-minute interval or the 1,000-credit cap bites, and only pay for Pro or Teams when you need priority execution or team governance. If your workflows are simple two-step zaps, or compliance requires self-hosting, look elsewhere first.
+
+## FAQ
+
+**Is Make cheaper than Zapier?**
+Usually yes for multi-step work, because you pay per module action rather than per task, and routers and error handlers are free. Very simple one-action automations can be closer in cost.
+
+**What counts as one credit?**
+Most module actions cost 1 credit, including trigger checks that find nothing. Actions processing many items cost 1 credit per item, and some AI features cost more.
+
+**Does Make have a free plan?**
+Yes: 1,000 credits a month, 2 active scenarios and a 15-minute minimum scheduling interval, with no time limit.
+
+**Can Make connect to an app without a native integration?**
+Yes, through the HTTP module and webhooks, as long as the service exposes an API.
+
+## Sources
+
+Checked December 15, 2026:
+
+- [Make pricing](https://www.make.com/en/pricing)
+- [Make help center: adjustments to plans and pricing](https://help.make.com/adjustments-to-plans-and-pricing)
+- [Make blog: best AI agent platforms of 2026](https://www.make.com/blog/best-ai-agent-platforms)
