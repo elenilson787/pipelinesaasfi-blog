@@ -1,92 +1,101 @@
 ---
-title: "Rely.io Review (2026): The No-Code Developer Portal & Internal Data Platform?"
-description: "An in-depth Rely.io review for 2026. We evaluate no-code internal developer portals, microservice catalogs, software health tracking, and integration with n8n/Make workflows."
-updatedDate: "August 7, 2026"
-readTime: "8 min read"
+title: "Rely.io Review (2026): Internal Developer Portal Reported Shut Down — Read Before Buying"
+description: "Updated December 2026: Rely.io was a no-code internal developer portal, but third-party sources report it shut down in 2025 while its website and old pricing remain online. What it offered, what is unconfirmed, and safer alternatives."
+updatedDate: "December 15, 2026"
+readTime: "6 min read"
 badge: "Developer Tools"
 category: "developers"
 toolName: "Rely.io"
-price: "0"
 faqs:
-  - question: "What is Rely.io used for?"
-    answer: "Rely.io is a no-code Internal Developer Portal (IDP) that automatically creates a centralized software catalog, tracking microservices, cloud resources, CI/CD pipelines, and engineering metrics in real time."
-  - question: "Does Rely.io support webhooks and automation platforms like n8n or Make?"
-    answer: "Yes, Rely.io offers robust REST API and webhook connectors, allowing engineering teams to automatically update software catalogs and scorecards using n8n, Make, or custom CI/CD scripts."
-  - question: "Is Rely.io suitable for non-technical teams?"
-    answer: "While designed for engineering infrastructure, Rely.io features a complete drag-and-drop, no-code data builder that allows operations and growth teams to model software assets without writing YAML or code."
+  - question: "Is Rely.io still operating in December 2026?"
+    answer: "That is unconfirmed, and the evidence points the other way. Third-party sources report Rely.io ceased operations in 2025 and its founder moved to a new venture, although the website, pricing page and docs remain publicly accessible. Treat new purchases as high risk until the vendor proves otherwise."
+  - question: "What was Rely.io?"
+    answer: "A managed, no-code internal developer portal (IDP) from a Lisbon-based startup founded in 2020. It offered a software catalog with auto-discovery, engineering scorecards, an AI assistant over catalog data, and developer self-service features."
+  - question: "How much did Rely.io cost?"
+    answer: "Its still-public pricing page lists a 15-day free trial, Pro at $35/user/month or $30 billed annually, custom Enterprise pricing, and a Rely AI add-on at $15/user/month. Because the company is reported shut down, whether those plans can actually be bought today is unconfirmed."
+  - question: "What should teams use instead of Rely.io?"
+    answer: "Actively maintained internal developer portals such as Backstage (open source), Port, Cortex, OpsLevel or Roadie are the usual shortlist. Verify current pricing and vendor viability with each provider directly."
 ---
 
-# Rely.io Review (2026): The No-Code Developer Portal & Internal Data Platform?
+# Rely.io Review (2026): Internal Developer Portal Reported Shut Down — Read Before Buying
 
-As engineering teams and SaaS architectures scale, tracking microservices, cloud infrastructure, API dependencies, and internal security scorecards becomes a chaotic task. **Rely.io** (rely.io) has emerged as a leading no-code Internal Developer Portal (IDP) that unifies scattered engineering data into a single, automated source of truth.
+This update changes the conclusion of our earlier review, so it starts with the important part. Rely.io was a promising no-code internal developer portal, but as of December 2026 we cannot confirm that it is still an operating vendor — and multiple third-party sources report that the company shut down in 2025. Its website, pricing page and documentation remain online, which makes it easy to mistake a leftover marketing site for a living product.
 
-In this review, we analyze Rely.io’s core software catalog builder, engineering scorecard tracking, webhooks and automation integrations, pricing model, and how it compares to legacy developer platforms like Spotify's Backstage.
+This review is based on public sources checked on December 15, 2026: Rely.io's own still-accessible pages, plus independent reporting on the company's status. It is not based on hands-on testing. Where the vendor's pages describe features or prices, we present them as what was marketed, not as a currently purchasable offer.
 
----
+## What Rely.io was
 
-## What is Rely.io?
+Rely.io was a managed SaaS internal developer portal (IDP) built by a Lisbon-based startup founded in 2020. Instead of self-hosting Spotify's Backstage, teams would connect existing tools and get a catalog, ownership records and scorecards out of the box.
 
-Rely.io is a modern **Internal Developer Portal (IDP)** that enables engineering leaders, DevOps teams, and technical growth managers to map their entire software ecosystem without complex code setups. 
+The product, as described on its official site, had four main pieces:
 
-Through automated integrations and a flexible no-code graph builder, Rely.io aggregates data from GitHub, Kubernetes, AWS, Datadog, PagerDuty, and custom webhooks (via n8n or Make) into a clean, searchable dashboard.
+- **Software catalog with auto-discovery.** Integrations gathered services, dependencies, environments, deployments, on-call schedules and SLOs from tools such as GitHub, GitLab, Kubernetes, AWS, Azure, GCP, Datadog, PagerDuty, Jira, ArgoCD, Flux, SonarQube and Snyk, with an extensible out-of-the-box data model instead of hand-written YAML for everything.
+- **Scorecards and standards.** Teams could define production-readiness, observability and DORA-style checks and track adoption across services, with leaderboards to encourage fixes.
+- **AI assistant.** Rely AI answered natural-language questions across the catalog and connected tools, sold as an add-on to paid plans.
+- **Developer self-service.** A self-service hub for scaffolding services and provisioning resources was part of the Enterprise story, though the public pricing page long marked self-service actions as "coming soon," so how complete it became is unclear.
 
----
+A webhook and REST API allowed custom data to be pushed into the catalog, which is how automation tools could feed it. The portal itself was cloud-only; there was no fully self-hosted deployment.
 
-## Key Features
+## The shutdown question
 
-### 1. No-Code Software Catalog Builder
-Unlike open-source platforms like Spotify Backstage that require heavy engineering maintenance and YAML configurations, Rely.io provides a visual builder to model services, databases, repositories, environments, and ownership structures instantly.
+Here is what the public record shows. A December 2026 independent dossier on Rely.io, citing Devs.com.pt and PitchBook, reports that the company ceased operations in 2025 and its founder moved on to a new venture, while the product website, pricing page and docs stayed accessible. Founder José Velez's own public posts in November 2026 describe shutting Rely.io down in 2025 after raising several million dollars, then starting a new company. His new venture's job pages likewise refer to Rely.io in the past tense.
 
-### 2. Automated Engineering Scorecards & Standards
-Rely.io allows teams to define automated quality gates and security scorecards. You can track service health, test coverage, vulnerability reports, and production readiness across all microservices automatically.
+Against that, Rely.io's website still presents the product in the present tense, with testimonials and a pricing page. But the pages themselves appear stale: the copies indexed by search engines date from 2025, and claims on them — for example, that SOC 2 Type I and ISO 27001 certifications were "in process" — were never visibly updated. We found no official shutdown announcement on rely.io itself, and no evidence of a relaunch, acquisition or new owner keeping the service alive. The honest summary is: reported shut down by credible third parties, not officially confirmed by the vendor, and not demonstrably operating.
 
-### 3. Self-Service Developer Actions
-Engineering leads can create self-service developer workflows within Rely.io. Developers can trigger infrastructure provisioning, environment creation, or deployment pipelines directly from the portal without filing Jira tickets.
+For a buyer, that distinction barely matters: adopting a portal whose vendor may no longer exist risks losing support, patches and eventually the service itself, with your catalog data inside it.
 
-### 4. Deep Integration Ecosystem & Webhooks
-Rely.io connects natively with **GitHub, GitLab, Jira, Kubernetes, Datadog, AWS, and Cloudflare**. Furthermore, its open API and webhook support allow technical teams to feed custom automation data from **n8n, Make, or Python pipelines** effortlessly.
+## Pricing: listed, but not confirmed as buyable
 
----
+The still-public pricing page lists a 15-day free trial with unlimited users, a Pro plan at $35 per user per month ($30 billed annually, aimed at teams of 20–50 engineers, including SSO), a custom-priced Enterprise plan for 50+ engineers with RBAC, audit logs and a dedicated customer engineer, and the Rely AI add-on at $15 per user per month. Our previous edition's figures — a free tier and a $15 Growth plan — do not match the vendor's own page and have been removed.
 
-## Rely.io Pricing (2026 Overview)
+Because of the reported shutdown, we have also removed the price from this review's structured data. Do not budget around these numbers or enter payment details until a human at the company confirms, in writing, that the service is operating, supported and covered by a current contract and data-processing terms.
 
-Rely.io offers accessible pricing tiers tailored for both growing engineering startups and large enterprises:
+## Who it would have fit — and who should avoid it now
 
-| Plan | Price (Billed Annually) | Key Features |
-| :--- | :--- | :--- |
-| **Free Tier** | $0 / month | Up to 15 entities/services, core catalog features, basic GitHub and CI/CD integrations. |
-| **Growth** | $15 / user/month | Unlimited software entities, automated scorecards, custom integrations, team RBAC. |
-| **Enterprise** | Custom Pricing | Dedicated execution workers, advanced SSO/SAML, custom SLA support, audit logging. |
+At its peak, Rely.io fit platform and DevOps teams at growth-stage companies that wanted Backstage-style visibility without Backstage-style maintenance, and engineering leaders who wanted scorecards to drive standards. Small single-application startups never needed it; the value only appeared with many services and teams.
 
----
+In December 2026, the recommendation is simpler: do not start a new adoption. If your organization already uses Rely.io, treat this as a migration prompt — export your catalog, ownership and scorecard data while access lasts, confirm contract and data-deletion terms, and evaluate replacements before renewal. If you are evaluating IDPs fresh, put vendor viability on the checklist next to features.
 
-## Pros & Cons
+## Pros and cons, with hindsight
 
-### Pros
-* **Zero Maintenance Overhead:** Fully managed no-code alternative to complex open-source developer portals like Backstage.
-* **Instant Visibility:** Unifies microservices, cloud assets, and team ownership in a single visual dashboard.
-* **Automated Governance:** Real-time engineering scorecards ensure code quality and security standards.
-* **Highly Extendable:** Easy to integrate with custom automation tools (n8n, Zapier, Make) via REST APIs.
+**What was attractive**
 
-### Cons
-* **Requires Initial Mapping:** Setting up comprehensive domain models and ownership rules requires initial organizational alignment.
-* **Best Value for Growing Teams:** Smaller single-app startups may not fully utilize microservice catalog features until scaling up.
+- Managed alternative to self-hosting and maintaining Backstage
+- Auto-discovered catalog with an extensible data model
+- Scorecards for production readiness, SLOs and DORA metrics
+- Broad integration list and an API/webhook path for custom data
+- Public per-user pricing, uncommon in this category
 
----
+**What counts against it now**
 
-## Who Rely.io fits best
+- Reported shutdown in 2025; current availability unconfirmed
+- Website and pricing appear frozen in 2025, with no status update
+- Cloud-only deployment, with no self-hosted fallback if the service ends
+- Self-service features were marketed while still marked "coming soon"
+- Security certifications were described as in progress, never confirmed complete
+- Thin independent review footprint beyond launch-era coverage
 
-Rely.io fits engineering organizations whose service count has outgrown spreadsheets and wiki pages: platform teams that need a catalog of microservices, ownership records and scorecards without maintaining a self-hosted portal. The value rises with the number of services and teams, which is also the limit — a single-application startup will pay for structure it does not yet need, and the initial mapping of domains and ownership rules requires real organizational agreement before the dashboards mean anything.
+## Alternatives to evaluate instead
 
-## Final Verdict: Is Rely.io Worth It?
+The actively maintained shortlist in this category generally includes Backstage if you want open source and can staff it, and commercial portals such as Port, Cortex, OpsLevel and Roadie if you want a managed product — verify each one's current pricing and roadmap directly, since this market consolidates quickly. Whatever you choose, plan the data flows around it: our [n8n review](/reviews/n8n-review/) and [Make review](/reviews/make-review/) cover automation tools commonly used to sync catalog data, and [Zapier vs Make](/reviews/zapier-vs-make/) helps pick between them.
 
-If your engineering or technical growth team is struggling with microservice visibility, infrastructure sprawl, and manual service tracking, **Rely.io is the ultimate no-code internal developer portal in 2026**.
+## FAQ
 
-* **Best For:** CTOs, DevOps engineers, technical product managers, and engineering teams scaling complex SaaS architectures.
+**Can I still sign up for the free trial?** The page offering it is still online, but we could not confirm that signups are processed or supported. Do not connect production systems or sensitive data to it.
 
----
+**Did Rely.io change its name?** We found no evidence of a rename or successor product. The founder's new company operates in a different market, AI search visibility, not developer portals.
 
-### Try Rely.io Directly:
+**What if we are an existing customer?** Contact the vendor for written confirmation of service status, export your data, and start a replacement evaluation. Assume support may be unavailable until proven otherwise.
 
-* [Explore Rely.io for Free →](https://www.rely.io)
-* [Read Rely.io Documentation →](https://docs.rely.io)
+## Verdict
+
+With a reported 2025 shutdown, a frozen website and no confirmed operator, Rely.io should be treated as discontinued for purchasing purposes in December 2026. Choose an actively maintained alternative, and apply the same viability check — recent releases, current security documentation, a reachable team — to whichever portal you pick.
+
+## Sources
+
+Accessed December 15, 2026:
+
+- Rely.io official homepage (still online; content appears dated) — https://www.rely.io
+- Rely.io official pricing page (still online; availability unconfirmed) — https://rely.io/pricing
+- Independent dossier reporting the 2025 shutdown, citing Devs.com.pt and PitchBook — https://devtune.ai/verticals/internal-developer-platforms/relyio
+- Founder background noting Rely closed at the start of 2025 — https://topgeoagencies.net/people/jose-velez

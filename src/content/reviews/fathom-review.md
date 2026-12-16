@@ -1,88 +1,112 @@
 ---
-title: "Fathom AI Review (2026): Is the Free AI Meeting Assistant Worth It?"
-description: "An in-depth Fathom AI review for 2026. We evaluate free unlimited meeting recording, automatic summaries, CRM sync, and how it compares to Fireflies.ai and Otter."
-updatedDate: "August 7, 2026"
-readTime: "7 min read"
+title: "Fathom AI Review (2026): Is the Free AI Meeting Assistant Still Worth It?"
+description: "Updated December 2026 after the Superhuman acquisition: Fathom's free plan, Premium at $16/month billed yearly, Team and Business pricing, CRM limits and honest trade-offs."
+updatedDate: "December 15, 2026"
+readTime: "6 min read"
 badge: "Productivity"
 category: "productivity"
 toolName: "Fathom AI"
 price: "0"
 faqs:
-  - question: "Is Fathom AI completely free?"
-    answer: "Yes, Fathom offers a generous free tier with unlimited recording, transcription, and AI summary generation for individual users. Paid plans unlock team collaboration and advanced CRM features."
-  - question: "How does Fathom AI integrate with CRMs?"
-    answer: "Fathom automatically syncs meeting transcripts, highlights, and action items directly into HubSpot, Salesforce, and Close CRM."
-  - question: "Does Fathom work with Zoom, Google Meet, and Microsoft Teams?"
-    answer: "Yes, Fathom seamlessly supports Zoom, Google Meet, and Microsoft Teams calls across desktop and web interfaces."
+  - question: "Is Fathom still free in December 2026?"
+    answer: "Yes. Fathom's official pricing page lists a Free plan at $0 with unlimited recordings and transcriptions, instant AI summaries, clips, playlists and search across your calls. Advanced summaries, AI action items and team features require paid plans."
+  - question: "How much do Fathom's paid plans cost?"
+    answer: "Premium is $20/month or $16/month billed yearly. Team is $19/user/month or $15 billed yearly, and Business is $34 or $25 billed yearly, both with a two-user minimum. Enterprise is $35/user/month, annual billing only."
+  - question: "Did the Superhuman acquisition change Fathom?"
+    answer: "Superhuman announced the acquisition on September 14, 2026. Fathom said the app, login and product experience would not change at that time, and its December 2026 pricing page still lists the same free and paid structure."
+  - question: "Which meeting platforms does Fathom support?"
+    answer: "Fathom markets capture for Zoom, Google Meet and Microsoft Teams, with a choice of bot capture or bot-free capture in beta for Mac."
 ---
 
-# Fathom AI Review (2026): Is the Free AI Meeting Assistant Worth It?
+# Fathom AI Review (2026): Is the Free AI Meeting Assistant Still Worth It?
 
-Managing back-to-back video calls while taking manual notes is inefficient and leads to missed action items. **Fathom AI** (fathom.video) has disrupted the AI note-taker landscape by providing free, unlimited meeting recording, real-time transcription, and automated AI summary generation.
+Fathom built its reputation on a simple offer: record and transcribe every meeting for free, then charge for the intelligence layered on top. Two things make a December 2026 update worthwhile. First, the plan ladder is now five tiers deep, and the interesting limits sit in the fine print. Second, Fathom was acquired by Superhuman — the company formerly known as Grammarly — in September 2026, which raises fair questions about the free plan's future.
 
-In this review, we examine Fathom AI's core capabilities, free vs. paid tier limits, CRM integration efficiency, and how it stacks up against paid alternatives like Fireflies.ai and Otter.ai.
+This review is based on public sources checked on December 15, 2026, starting with Fathom's official pricing page and acquisition announcement, cross-checked against independent pricing coverage. It is not based on hands-on testing, and we do not assign a score.
 
----
+## What Fathom is
 
-## What is Fathom AI?
+Fathom is an AI meeting assistant for Zoom, Google Meet and Microsoft Teams. It captures calls either with a visible bot or, in beta on Mac, bot-free, then produces a transcript, an AI summary, clips and playlists. Around that core sit search across your meetings, Ask Fathom for conversational questions about calls, trackers that flag themes such as competitor mentions, and integrations with CRMs, Slack, Zapier, Make and AI tools via MCP.
 
-Fathom AI is an intelligent meeting assistant that joins your video calls on **Google Meet, Zoom, or Microsoft Teams**. It automatically records, transcribes, highlights key moments, and generates formatted meeting summaries within seconds after your call ends.
+## The free plan, honestly assessed
 
-Unlike many competitors that lock core features behind steep monthly subscriptions, Fathom provides its robust individual note-taking engine for free—making it a favorite among remote founders, sales reps, and growth marketers.
+The Free plan remains unusually generous on paper: unlimited recordings and transcriptions, instant AI summaries, clips, playlists and search across your own calls, at $0. For an individual who mainly wants a searchable record instead of manual notes, that covers the job.
 
----
+The catches are about depth, not volume. Advanced and customized summaries are limited on Free — Fathom's own pages describe limited use of templates — AI-generated action items and follow-up emails start on Premium, Ask Fathom's lookback on Free covers only recent calls, and CRM sync is capped at a small number of connected users per domain. In other words, Fathom gives away capture and charges for automation and team memory. Sales teams should budget for a paid tier from day one.
 
-## Key Features
+## Pricing checked in December 2026
 
-### 1. Free Unlimited Recording & AI Summaries
-The standout feature of Fathom is its free tier. Individual users get access to **unlimited call recording and AI summary generation** without strict monthly task caps or hidden time limits on call length.
+From Fathom's official pricing page, accessed December 15, 2026, in US dollars per user per month:
 
-### 2. One-Click Meeting Highlights
-During live calls, you can click a button or use a keyboard shortcut to flag important moments. Fathom creates video clips ("highlights") of those exact seconds, allowing you to easily share key decision points or customer feedback with team members.
+| Plan | Billed monthly | Billed yearly | Key additions |
+| :--- | :--- | :--- | :--- |
+| **Free** | $0 | $0 | Unlimited recordings and transcription, instant summaries, clips, playlists, search |
+| **Premium** | $20 | $16 | Advanced summaries, AI action items, conversational assistant, MCP integrations |
+| **Team** | $19 | $15 | Shared workspace, folders, comments, trackers, team search, HIPAA with standard BAA (2-user minimum) |
+| **Business** | $34 | $25 | Unlimited CRM connected users, CRM field sync, Deal View, coaching metrics, AI scorecards (2-user minimum) |
+| **Enterprise** | Annual only | $35 | SSO and SCIM, custom data retention, custom BAA eligibility, dedicated success manager |
 
-### 3. Native CRM & App Integrations
-Fathom automatically syncs formatted meeting summaries and action items into **HubSpot, Salesforce, and Close CRM**. You can also route summaries to Slack channels, Notion databases, or Zapier/Make/n8n webhooks.
+One quirk deserves attention: Team billed yearly ($15) is cheaper per user than Premium ($16), but the two-user minimum makes the smallest Team invoice $30/month equivalent. Solo users who need advanced summaries pay Premium; pairs and small teams should price Team first. Fathom advertises a 90-day money-back guarantee on paid plans; read its terms before relying on it.
 
-### 4. Enterprise-Grade Security & Privacy
-Fathom utilizes end-to-end encryption for stored recordings and complies with SOC 2 Type II, GDPR, and HIPAA standards, ensuring enterprise data remains private and secure.
+## Where Fathom earns its keep
 
----
+**Speed of the basic loop.** Recording, transcript and summary with no per-meeting caps removes the mental tax of note-taking, and clips make it easy to share the exact moment a customer said something important.
 
-## Fathom AI Pricing (2026 Overview)
+**Team memory.** On Team and above, search and Ask Fathom extend across the team's calls, and trackers can route flagged moments to Slack or email. This is where Fathom stops being a personal notetaker and becomes a shared record.
 
-Fathom maintains one of the most attractive pricing structures in the AI productivity space:
+**Revenue workflows.** Business adds CRM field sync — writing insights into specific CRM fields, not just attaching notes — plus Deal View and coaching scorecards: a lighter alternative to enterprise conversation-intelligence platforms, without their depth.
 
-| Plan | Price (Billed Annually) | Key Features |
-| :--- | :--- | :--- |
-| **Free Edition** | $0 / month | Unlimited call recording, AI summaries, basic CRM integrations, personal use. |
-| **Premium** | $19 / seat/month | Advanced AI summaries, enhanced search, action item automation, priority support. |
-| **Team Edition** | $29 / seat/month | Shared team repository, deal intelligence, advanced CRM auto-sync, team analytics. |
+**Integrations.** Zapier and Make are limited on Premium and fuller on Team and Business; MCP connections let Claude or ChatGPT query meeting context, with limits on free domains. An API with webhooks is also documented.
 
----
+## Privacy, security and the acquisition
 
-## Pros & Cons
+Fathom states SOC 2 Type II auditing, HIPAA options and GDPR alignment, with SSO and SCIM on higher tiers — verify these against your own compliance checklist.
 
-### Pros
-* **Unmatched Free Plan:** Free unlimited recording and AI summaries with no restrictive trial periods.
-* **Instant Processing:** Meeting transcripts and summaries are generated within seconds after call completion.
-* **Seamless CRM Integration:** Eliminates manual data entry in HubSpot and Salesforce automatically.
-* **Zero Learning Curve:** Very easy to set up with Google Calendar or Outlook Calendar.
+On September 14, 2026, Superhuman announced it had acquired Fathom. Fathom's announcement said nothing would change for users at that time — same app, same login — and a Fathom connector inside Superhuman Go is already live. As of our December 15, 2026 check, the pricing page still shows the free plan and the same paid ladder. What we cannot confirm is the long-term roadmap: acquisitions often eventually mean bundling, repricing or migration pressure. If your meeting archive matters, keep exports in your workflow regardless of vendor.
 
-### Cons
-* **Advanced Team Intelligence Requires Paid Plan:** Conversation intelligence metrics (talk-to-listen ratios, competitor tracking) are locked behind team plans.
-* **Fewer Custom AI Prompts on Free Tier:** Customizing the exact output structure of AI notes requires upgrading.
+## Who should use it — and who should not
 
----
+Fathom fits individuals, consultants, founders and small teams who live on video calls and want summaries without another subscription, and sales teams that want CRM updates without enterprise pricing. It is a weaker fit if you need deep conversation analytics, strict on-premise or self-hosted deployment, guaranteed bot-free capture on Windows today, or a vendor roadmap independent of a larger suite. Regulated industries should confirm BAA and retention terms on the exact plan they buy.
 
-## Final Verdict: Is Fathom AI Worth It?
+## Pros and cons
 
-If you want to eliminate manual note-taking during client or team meetings without incurring monthly SaaS expenses, **Fathom AI is the undisputed best free solution in 2026**.
+**Pros**
 
-* **Best For:** Independent professionals, sales executives, consultants, and growth teams seeking seamless meeting automation.
+- Genuinely unlimited recording and transcription on the free plan
+- Clear, public per-user pricing with no usage credits
+- Strong path from personal notes to team search and CRM field sync
+- Clips, playlists and trackers make meetings reusable, not just archived
+- Modern integrations, including MCP for AI assistants
 
----
+**Cons**
 
-### Try Fathom AI Directly:
+- The most useful automation sits behind Premium, Team or Business
+- CRM sync limits on lower tiers can surprise growing teams
+- Bot-free capture is still beta and Mac-focused
+- Post-acquisition pricing and product direction are not guaranteed
+- Summary quality in your language and domain can only be judged on your own calls
 
-* [Try Fathom AI for Free →](https://fathom.video)
-* [Explore Fathom Integrations →](https://fathom.video/integrations)
+## Alternatives
+
+Our [Fireflies.ai review](/reviews/fireflies-review/) covers the closest direct rival for team meeting intelligence. If meetings feed a CRM, compare how summaries land in your pipeline with our [HubSpot review](/reviews/hubspot-review/), and if you mainly need notes to flow into documents and projects, see our [Notion review](/reviews/notion-review/).
+
+## FAQ
+
+**Is Premium worth it for one person?** Only if advanced summaries, AI action items and full-history Ask Fathom save you real time; capture alone is free.
+
+**Why is Team cheaper than Premium?** Per user it is, on yearly billing, but the two-user minimum means solo users cannot buy it for one seat.
+
+**Can I export my data?** Fathom documents downloads and an API; confirm export formats for recordings and transcripts before building a long-term archive.
+
+## Verdict
+
+Fathom remains one of the easiest AI meeting tools to justify: start free, and upgrade only when action items, team search or CRM field sync become the bottleneck. The December 2026 pricing is transparent and the free tier is intact after the Superhuman acquisition — but treat that as a current fact, not a promise, and keep your meeting archive portable.
+
+## Sources
+
+Accessed December 15, 2026:
+
+- Fathom official pricing page — https://www.fathom.ai/pricing
+- Fathom, "Fathom Is Now Part of Superhuman" (September 14, 2026) — https://www.fathom.ai/superhuman
+- Superhuman acquisition announcement — https://blog.superhuman.com/superhuman-acquires-fathom/
+- Independent pricing cross-check (checked December 4, 2026) — https://castan.ai/blog/fathom-pricing

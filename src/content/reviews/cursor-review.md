@@ -1,88 +1,88 @@
 ---
-title: "Cursor AI Review (2026): Is It the Best AI Code Editor Replacing VS Code?"
-description: "An in-depth Cursor AI review for 2026. We evaluate full-codebase indexing, Claude 3.5 Sonnet & GPT-4o integration, terminal command generation, and pricing."
-updatedDate: "August 7, 2026"
-readTime: "8 min read"
+title: "Cursor Review (2026): Now Grok Build — Plans, Models and Pricing"
+description: "Cursor became the Grok Build desktop app in November 2026. Updated December 2026 review of the new X Subscription plans, included usage, third-party models, Teams seats and legacy Pro pricing."
+updatedDate: "December 15, 2026"
+readTime: "6 min read"
 badge: "Developer Tools"
 category: "developers"
-toolName: "Cursor AI"
+toolName: "Cursor (now Grok Build)"
 price: "0"
 faqs:
-  - question: "What is Cursor AI?"
-    answer: "Cursor AI is an advanced AI-first code editor built as a fork of VS Code. It indexes your entire repository to provide context-aware code generation, refactoring, and debugging using models like Claude 3.5 Sonnet and GPT-4o."
-  - question: "Is Cursor AI compatible with existing VS Code extensions?"
-    answer: "Yes, because Cursor is built directly on VS Code, you can import all your existing VS Code extensions, themes, keybindings, and settings with a single click."
-  - question: "Does Cursor AI keep your code private?"
-    answer: "Cursor offers a dedicated Privacy Mode where your code and prompts are never stored, logged, or used to train AI models."
+  - question: "Is Cursor still called Cursor?"
+    answer: "No. On November 30, 2026, Cursor became the Grok Build desktop app. The company says the editor, agent sessions and third-party models keep working as before; the name, packaging and plans are what changed most."
+  - question: "How much does Cursor / Grok Build cost for new users?"
+    answer: "New customers buy The X Subscription: Free at $0, Plus at $8/month, Premium at $30/month, Super at $100/month and Ultra at $200/month, before tax. Annual billing is $80, $300, $1,000 and $2,000 per year respectively. Legacy Pro at $20/month continues only for existing subscribers."
+  - question: "Are Claude, GPT and Gemini models included in the plan price?"
+    answer: "Not on the new plans. Free and Plus have no third-party models. From Premium up, third-party models are available at API list price, paid from prepaid credit, on top of the subscription."
+  - question: "Does Grok Build keep code private?"
+    answer: "Privacy Mode is designed so code is not used for training by Grok Build or model providers, and it is on by default for Enterprise teams. Cloud Agents are optional and require storing repository copies, so teams with strict policies should review that setting separately."
 ---
 
-# Cursor AI Review (2026): Is It the Best AI Code Editor Replacing VS Code?
+If you searched for Cursor pricing in December 2026 and landed on a Grok page, nothing is broken. On **November 30, 2026, Cursor became the Grok Build desktop app**, and new subscriptions are sold as part of **The X Subscription**, one plan covering Grok, Grok Build and X. That single change makes most older Cursor reviews — including the previous version of this one, with its Hobby/Pro/Business table and Claude 3.5 Sonnet references — out of date.
 
-Artificial intelligence in software development has evolved from simple line-completion plugins to fully context-aware coding environments. **Cursor AI** (cursor.com) has taken the developer community by storm—offering an AI-native fork of Visual Studio Code that understands entire project codebases, writes multi-file features, and fixes bugs autonomously.
+This update is based on the vendor's official pricing and documentation pages, checked in December 2026, plus one secondary source. It is a source-based analysis, not a hands-on benchmark, and it carries no score.
 
-In this review, we examine Cursor AI’s core capabilities, codebase indexing technology, AI model integrations (Claude 3.5 Sonnet, GPT-4o), pricing models, and how it compares to GitHub Copilot.
+## What the product is now
 
----
+Grok Build is the renamed Cursor editor plus companion surfaces: a terminal UI, cloud agents and automations. The core workflow will be familiar to Cursor users. **Agent** searches your codebase, edits multiple files, runs terminal commands and fixes errors, with modes for asking questions without edits (Ask), reviewing an approach before changes (Plan) and investigating bugs with runtime evidence (Debug). You can point the agent at specific files or folders with `@` mentions, and `.cursorignore` files still control which paths the agent and Tab completion can access — a detail worth knowing, because terminal and MCP tools are not fully blocked by that file, so secrets should not rely on it alone.
 
-## What is Cursor AI?
+From the Premium tier up, the documented feature set adds **Cloud Agents and Automations**, code hosting on **Origin**, and code review with **Bugbot**. Plus is deliberately narrower: first-party models at fixed settings, with no Auto mode, cloud agents, automations, Bugbot, third-party models or bring-your-own API keys.
 
-Cursor AI is an **AI-first code editor** designed to replace standard IDE setups. Because it is built directly on top of open-source Visual Studio Code, it retains full compatibility with all your favorite extensions and keybindings while embedding deep LLM orchestration directly into your editor workflow.
+## Models: included pool vs. paid third-party access
 
-Instead of just suggesting the next line of code, Cursor can index your entire repository, answer complex architecture questions, refactor across multiple files simultaneously, and debug terminal errors in real time.
+This is the biggest practical shift. Paid plans include a **weekly usage pool for first-party models** — currently Grok 4.7, 4.6, 4.5 and Composer 2.5 — shared across Grok chat and Grok Build. Different models draw from the pool at different rates, and top-ups buy additional usage beyond it.
 
----
+Third-party models from Anthropic, Google, OpenAI and others are **not part of the included pool** on the new plans. On Premium and above they bill at API list price from prepaid credit, from the first request. On Teams and Enterprise, eligible third-party requests also carry a Grok Build Token Rate of $0.25 per million tokens. So a developer who mainly wants Claude or GPT models inside the editor should budget subscription **plus** metered model spend, not the headline plan price alone. Exact per-model token rates change often; check the official models page before committing.
 
-## Key Features
+## Pricing for new customers (December 2026)
 
-### 1. Full-Codebase Indexing & Semantic Search
-Standard AI autocompletes only see the active file you are working on. Cursor indexes your entire codebase using semantic vector embeddings. You can press `Cmd + K` or `@codebase` to ask questions about how different modules, APIs, or database schemas interact across your entire project.
+| Plan | Monthly | Annual | Included usage | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| Free | $0 | $0 | Limited | Agent and Chat; no third-party models |
+| Plus | $8/mo | $80/yr | Base weekly pool | First-party models, fixed settings |
+| Premium | $30/mo | $300/yr | 4x Plus | Adds cloud agents, Bugbot, third-party models at API price |
+| Super | $100/mo | $1,000/yr | 15x Plus | Priority model access at peak times |
+| Ultra | $200/mo | $2,000/yr | 50x Plus | Earliest access to new products and models |
 
-### 2. Multi-File Code Generation & Composer (`Cmd + I`)
-Cursor’s **Composer feature** allows you to describe a complex feature in plain English, and the AI will generate or modify code across multiple files at once. It automatically creates new files, updates existing functions, and handles import dependencies.
+Prices exclude tax. **Teams seats** mirror the individual tiers — Premium $30, Super $100 and Ultra $200 per seat per month, with matching weekly usage, centralised billing and the option to mix tiers; Plus is not sold to teams. Enterprise is custom.
 
-### 3. Cutting-Edge AI Models (Claude 3.5 Sonnet & GPT-4o)
-Cursor allows developers to switch between leading AI models seamlessly. Whether you prefer **Anthropic’s Claude 3.5 Sonnet** for logic and architecture or **OpenAI’s GPT-4o** for quick refactoring, Cursor routes your prompts to the best model for the job.
+Existing subscribers are not forced to move. Legacy plans keep working as they are: **Pro at $20/month, Pro+ at $60/month, Ultra at $200/month**, and legacy Teams Standard/Premium at $40/$120 per user. Switching to The X Subscription is optional but permanent, so legacy Pro users who rely on the old two-pool monthly allowance should compare carefully before switching — the comparable new tier, Premium, costs $10/month more and treats third-party models as metered extras.
 
-### 4. Terminal Error Debugging
-When a build or terminal command fails, you can press `Cmd + K` inside the integrated terminal. Cursor reads the error stack trace and automatically suggests or applies the fix to your code files.
+## Who it fits, and who should pause
 
----
+It fits developers who want an agent that works across a whole repository — multi-file features, refactors, test writing and error fixing — and who are comfortable reviewing diffs rather than accepting edits blindly. Teams that mix heavy and light agent users can also use the seat tiers sensibly instead of putting everyone on the top plan.
 
-## Cursor AI Pricing (2026 Overview)
+Pause if your workflow depends on a specific third-party model all day: on the new plans that usage is metered from the first token, and the total can exceed the subscription by a lot. Pause, too, if bundling coding with Grok chat and X Premium benefits has no value for you — you are paying for a bundle whether you use all of it or not. And if your organisation prohibits code storage, keep Cloud Agents off and confirm Privacy Mode and data-residency settings before rollout; US-only residency carries a 10% uplift on eligible model pricing.
 
-Cursor offers a generous free tier alongside flexible subscription plans for professional developers and engineering teams:
+## Pros and cons
 
-| Plan | Price (Billed Annually) | Key Features |
-| :--- | :--- | :--- |
-| **Hobby (Free)** | $0 / month | 2,000 completions/mo, 50 slow premium requests/mo, 14-day Pro trial. |
-| **Pro** | $20 / month | Unlimited completions, 500 fast premium requests/mo (Claude 3.5 Sonnet / GPT-4o), unlimited slow requests. |
-| **Business** | $40 / user/month | Everything in Pro, centralized team billing, enterprise privacy controls, enforcing Privacy Mode default. |
+**Pros**
 
----
+- Agent workflow covers codebase search, multi-file edits, terminal commands and checkpoints for rolling changes back.
+- Clear ladder from a free tier to very high included usage, with annual billing roughly two months cheaper.
+- Legacy subscribers can stay on Pro/Pro+ pricing instead of being migrated automatically.
+- Privacy Mode prevents code being used for training, with team-level enforcement available.
 
-## Pros & Cons
+**Cons**
 
-### Pros
-* **Flawless VS Code Migration:** Import all your existing extensions, settings, and themes instantly.
-* **Deep Codebase Context:** Indexes entire projects for highly accurate, context-aware answers and edits.
-* **Multi-Model Support:** Access Claude 3.5 Sonnet, GPT-4o, and custom models in one unified editor.
-* **Massive Productivity Boost:** Composer mode speeds up multi-file feature building by 5x to 10x.
+- Third-party models are an extra metered cost on new plans, which makes total spend harder to predict.
+- Plus is heavily restricted: no cloud agents, Bugbot, Auto mode or third-party models.
+- The bundle ties a coding tool to Grok and X benefits many developers will not use.
+- Plan names, models and usage rules have changed repeatedly, so any pricing comparison ages fast.
 
-### Cons
-* **Requires Active Internet Connection for AI:** AI features require cloud model requests (though standard editing works offline).
-* **Can Consume Fast AI Quotas Quickly:** Heavy usage of multi-file Composer requests uses premium fast requests.
+## Alternatives to compare
 
----
+Developers comparing editors usually also look at VS Code with an AI extension, terminal-first coding agents, and IDEs built around a single model provider. The honest comparison points are: how much included usage you really get, whether your preferred model is included or metered, how agent edits are reviewed and rolled back, and what privacy controls your team can enforce. On those criteria Grok Build is strongest on agent breadth and weakest on pricing simplicity. For adjacent automation tooling, see our [n8n review](/reviews/n8n-review/) and [Make.com review](/reviews/make-review/); for a different kind of AI productivity tool, our [Notion review](/reviews/notion-review/) covers the workspace side.
 
-## Final Verdict: Is Cursor AI Worth It?
+## Verdict
 
-If you are a software developer, technical founder, or growth engineer looking to maximize your coding throughput, **Cursor AI is the single best AI code editor available in 2026**.
+Cursor did not disappear — it was renamed, rebundled and repriced. For new users, **Premium at $30/month is the realistic starting point** if you want cloud agents, Bugbot and access to third-party models, with the caveat that those models cost extra per token. Plus at $8 is a cheap way to try first-party models, but its restrictions are real. Existing Pro subscribers at $20/month should not switch on impulse: the legacy plan may still be the better deal for their usage pattern. Re-check the official pricing page on the day you buy, because this product's plans have changed more than once in 2026.
 
-* **Best For:** Full-stack developers, software engineers, technical founders, and no-code/low-code builders scaling complex applications.
+## Sources
 
----
+Accessed December 15, 2026:
 
-### Try Cursor AI Directly:
-
-* [Download Cursor AI for Free →](https://www.cursor.com)
-* [Read Cursor AI Documentation →](https://docs.cursor.com)
+- [Grok Build / X Subscription pricing (official docs)](https://docs.grok.com/x-subscription/pricing)
+- [Models & pricing (official docs)](https://docs.grok.com/build/agents-window/models-and-pricing)
+- [Cursor is now Grok Build (official announcement, November 30, 2026)](https://forum.cursor.com/t/cursor-is-now-grok-build/179623)
+- [Privacy and data (official docs)](https://docs.grok.com/build/agents-window/help/security-and-privacy/privacy)
