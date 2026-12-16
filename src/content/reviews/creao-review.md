@@ -14,6 +14,8 @@ faqs:
     answer: "Creao documents daily, weekly, monthly and custom cron schedules, but its official pages disagree on the entry plan: the FAQ says any paid plan, while a changelog entry says scheduled runs moved to Pro Plus in August 2026 for new subscribers. Confirm in your account before buying for this feature."
   - question: "Is Creao AI free to start?"
     answer: "Yes. The Free plan needs no credit card and includes 30 one-time credits plus 5 daily credits, standard models and one member, with limits such as one personal connector per agent app and 10 MB uploads."
+image: /images/reviews/creao-review.webp
+imageAlt: "Robotic hand reaching toward a glowing blue digital network"
 ---
 
 Creao AI (styled CREAO by the company) is still an active, hosted AI agent platform in December 2026 — not renamed or discontinued. What changed is the product's shape: a December 8, 2026 changelog introduced **Reo**, a personal agent with one continuous conversation, alongside projects, meetings and specialist agents.

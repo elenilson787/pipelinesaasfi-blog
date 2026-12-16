@@ -14,6 +14,8 @@ faqs:
     answer: "Meshy's pricing FAQ lists FBX, OBJ, USDZ, GLB, STL, BLEND and 3MF downloads for Image to 3D, covering game engines, Blender and 3D-printing slicers."
   - question: "How many models does Meshy Pro actually buy?"
     answer: "Pro includes 1,000 credits a month. A standard textured model costs 30 credits (20 for the mesh, 10 for 2K/4K texture), so Pro covers roughly 33 finished models — fewer if you add Ultra geometry (+5) or a low-poly version (+10) to each run."
+image: /images/reviews/meshy-review.webp
+imageAlt: "3D artist working at a dual-monitor setup with modeling software and the Meshy logo"
 ---
 
 Meshy's plan lineup has been rebuilt since our August review. The old Max tier is gone; in its place are **Premium** and **Ultra** for individuals and a repriced **Studio** team plan, and the flagship generation model is now **Meshy 7.5**, rolled out in late November 2026. The pricing question is therefore not just "what does Pro cost" but "how many finished models does a credit pool buy" — which is where most reviews get vague.

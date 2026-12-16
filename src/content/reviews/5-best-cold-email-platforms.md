@@ -14,6 +14,8 @@ faqs:
     answer: "Apollo is better if you need the lead database and sequencer in one per-seat product. Dedicated senders such as Smartlead and Instantly are built for distributing volume across many mailboxes, and usually assume you bring your own lists."
   - question: "What changed in cold email pricing during 2026?"
     answer: "A lot. Smartlead renamed its plans to Base, Pro, Unlimited Smart and Prime; Instantly raised Hypergrowth to $107/month; lemlist moved email to volume-based pricing from $69/month; and Clay replaced Starter, Explorer and Pro with Launch and Growth for new customers."
+image: /images/reviews/5-best-cold-email-platforms.webp
+imageAlt: "Overhead view of hands typing on a laptop beside paper envelopes on a white desk"
 ---
 
 Cold email platforms changed their pricing more than their core features in 2026. Plan names were retired, a mid-tier price rose, one vendor moved from per-seat to per-volume email pricing, and another replaced its whole plan ladder. A comparison written in August is therefore already misleading, so every price below was rechecked against vendor pricing pages and documentation in December 2026.

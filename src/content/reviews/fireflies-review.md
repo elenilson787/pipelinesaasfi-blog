@@ -5,6 +5,8 @@ updatedDate: "December 15, 2026"
 readTime: "6 min read"
 badge: "AI Tools"
 category: "ai"
+image: /images/reviews/fireflies-review.webp
+imageAlt: "Woman on a group video call on a laptop at a desk with a notebook"
 ---
 
 # Fireflies.ai Review (2026): AI Meeting Notes, Seat Pricing and Storage Limits

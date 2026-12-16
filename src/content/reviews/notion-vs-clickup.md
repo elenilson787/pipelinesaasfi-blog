@@ -5,6 +5,8 @@ updatedDate: "December 15, 2026"
 readTime: "6 min read"
 badge: "AI Tools"
 category: "ai"
+image: /images/reviews/notion-vs-clickup.webp
+imageAlt: "Kanban whiteboard with To do, In progress and Done columns and sticky notes, with the Notion logo"
 ---
 
 Both of these products changed their pricing structure in late 2026, so start by discarding the old numbers. ClickUp retired its Unlimited plan for new workspaces, replaced it with Core, raised Business and added a $100 MAX tier, folding its AI into the plans instead of selling it as an add-on. Notion retired its standalone AI add-on earlier and, in October–November 2026, moved AI usage onto a credit system. Any comparison quoting ClickUp Unlimited at $7 or Notion AI as an $8–10 add-on is describing a product you can no longer buy. Figures below are from the vendors' pricing pages and December 2026 secondary checks, reviewed on December 15, 2026.

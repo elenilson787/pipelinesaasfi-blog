@@ -5,6 +5,8 @@ badge: "B2B Lead Generation"
 updatedDate: "December 15, 2026"
 readTime: "6 min read"
 category: "sales"
+image: /images/reviews/clay-review.webp
+imageAlt: "Close-up of hands typing on a laptop showing data charts"
 ---
 
 Clay is the tool outbound teams reach for when a single contact database is not enough. Instead of buying one vendor's data, you build a table where each column can query a different provider, run an AI research agent, or push the finished row into your CRM or sequencer. That flexibility is the whole pitch — and, for teams that do not need it, the whole problem.

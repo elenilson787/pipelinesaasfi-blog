@@ -16,6 +16,8 @@ faqs:
     answer: "Partly. Verified prospect emails are a $59/month add-on on Base and Pro, while Unlimited Smart includes 50,000 per month and Unlimited Prime includes 170,000 per month. Many teams still bring their own lists from a separate data provider."
   - question: "Can Smartlead replace a CRM?"
     answer: "It has a master inbox, reply categorisation and CRM integrations, but it is primarily a sending and reply-management engine. Most B2B teams still sync interested replies into a CRM such as HubSpot or Pipedrive."
+image: /images/reviews/smartlead-review.webp
+imageAlt: "Close-up of a mail app icon on a smartphone screen, with the Smartlead logo"
 ---
 
 Smartlead's pitch has not changed — send cold email from many mailboxes without paying per mailbox — but its plan names, prices and limits have. The old Basic/Pro/Custom lineup in earlier versions of this review is gone. As of December 2026 the four self-serve plans are **Base, Pro, Unlimited Smart and Unlimited Prime**, and the middle of the range costs more than it used to: Pro is now $94/month, not $79.

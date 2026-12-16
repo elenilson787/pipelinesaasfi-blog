@@ -16,6 +16,8 @@ faqs:
     answer: "Yes, a 14-day trial of Multichannel features, excluding in-app calls, with 200 free data credits, according to the official pricing page."
   - question: "Which channels can lemlist automate?"
     answer: "Email on the Email plan. Multichannel adds LinkedIn and SMS automation plus calls and VoIP integrations, with WhatsApp available as an add-on."
+image: /images/reviews/lemlist-review.webp
+imageAlt: "Woman working on a laptop in a bright office with the Lemlist logo"
 ---
 
 # Lemlist Review (2026): Multichannel Outbound, Current Pricing and Limits

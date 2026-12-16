@@ -14,6 +14,8 @@ faqs:
     answer: "Yes. HeyGen's pricing page lists a Custom Video Avatar with your own voice and likeness on paid plans, plus 700+ ready-made presenters. Additional custom avatars are sold as an add-on."
   - question: "Can I buy extra HeyGen credits mid-month?"
     answer: "Only on Business, at $5 per 100 credits with optional auto-reload. Creator users must upgrade to Pro, and Pro users move to a higher credit tier; neither plan sells one-time credit packs."
+image: /images/reviews/heygen-review.webp
+imageAlt: "Silhouette of a cameraman filming in a dark studio with the HeyGen logo"
 ---
 
 HeyGen has changed since our August review in one important way: the flagship avatar engine is now **Avatar 6**, split into a Turbo mode on the Creator plan and a Pro mode reserved for higher tiers, and every paid plan runs on a single monthly credit pool. That makes the headline prices easy to read and the real cost per finished minute something you have to calculate.

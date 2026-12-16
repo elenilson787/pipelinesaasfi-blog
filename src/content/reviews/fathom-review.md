@@ -16,6 +16,8 @@ faqs:
     answer: "Superhuman announced the acquisition on September 14, 2026. Fathom said the app, login and product experience would not change at that time, and its December 2026 pricing page still lists the same free and paid structure."
   - question: "Which meeting platforms does Fathom support?"
     answer: "Fathom markets capture for Zoom, Google Meet and Microsoft Teams, with a choice of bot capture or bot-free capture in beta for Mac."
+image: /images/reviews/fathom-review.webp
+imageAlt: "Woman taking notes during a video call on a laptop, with the Fathom logo"
 ---
 
 # Fathom AI Review (2026): Is the Free AI Meeting Assistant Still Worth It?

@@ -5,6 +5,8 @@ updatedDate: "December 15, 2026"
 readTime: "6 min read"
 badge: "Lead Generation"
 category: "sales"
+image: /images/reviews/instantly-review.webp
+imageAlt: "Close-up of hands typing on a laptop keyboard with the Instantly logo"
 ---
 
 # Instantly.ai Review (2026): Cold Email at Scale, Real Plan Limits and Costs

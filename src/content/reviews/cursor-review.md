@@ -16,6 +16,8 @@ faqs:
     answer: "Not on the new plans. Free and Plus have no third-party models. From Premium up, third-party models are available at API list price, paid from prepaid credit, on top of the subscription."
   - question: "Does Grok Build keep code private?"
     answer: "Privacy Mode is designed so code is not used for training by Grok Build or model providers, and it is on by default for Enterprise teams. Cloud Agents are optional and require storing repository copies, so teams with strict policies should review that setting separately."
+image: /images/reviews/cursor-review.webp
+imageAlt: "Laptop screen showing colorful programming code in a dark room, with the Cursor logo"
 ---
 
 If you searched for Cursor pricing in December 2026 and landed on a Grok page, nothing is broken. On **November 30, 2026, Cursor became the Grok Build desktop app**, and new subscriptions are sold as part of **The X Subscription**, one plan covering Grok, Grok Build and X. That single change makes most older Cursor reviews — including the previous version of this one, with its Hobby/Pro/Business table and Claude 3.5 Sonnet references — out of date.

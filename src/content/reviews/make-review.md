@@ -5,6 +5,8 @@ updatedDate: "December 15, 2026"
 readTime: "6 min read"
 badge: "Automation"
 category: "automation"
+image: /images/reviews/make-review.webp
+imageAlt: "Woman working at a multi-monitor computer workstation with the Make logo"
 ---
 
 # Make.com Review (2026): Visual Automation, Credits Pricing and Who It Fits

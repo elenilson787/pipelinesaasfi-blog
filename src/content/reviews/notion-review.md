@@ -5,6 +5,8 @@ updatedDate: "December 15, 2026"
 readTime: "6 min read"
 badge: "AI Tools"
 category: "ai"
+image: /images/reviews/notion-review.webp
+imageAlt: "Notebook and pen on a wooden desk next to a laptop, with the Notion logo"
 ---
 
 # Notion Review (2026): Workspace, Databases and the New AI Pricing Reality

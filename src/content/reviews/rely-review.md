@@ -15,6 +15,8 @@ faqs:
     answer: "Its still-public pricing page lists a 15-day free trial, Pro at $35/user/month or $30 billed annually, custom Enterprise pricing, and a Rely AI add-on at $15/user/month. Because the company is reported shut down, whether those plans can actually be bought today is unconfirmed."
   - question: "What should teams use instead of Rely.io?"
     answer: "Actively maintained internal developer portals such as Backstage (open source), Port, Cortex, OpsLevel or Roadie are the usual shortlist. Verify current pricing and vendor viability with each provider directly."
+image: /images/reviews/rely-review.webp
+imageAlt: "Two software developers working at monitors with code in a modern office"
 ---
 
 # Rely.io Review (2026): Internal Developer Portal Reported Shut Down — Read Before Buying

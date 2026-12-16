@@ -5,6 +5,8 @@ badge: "CRM"
 updatedDate: "December 15, 2026"
 readTime: "6 min read"
 category: "crm"
+image: /images/reviews/hubspot-review.webp
+imageAlt: "Three professionals in a business meeting around a conference table with the HubSpot logo"
 ---
 
 HubSpot's reputation rests on a free CRM that used to feel almost unlimited. That era is over. If you are reading an older guide that promises a million contacts and unlimited users, it is describing a product HubSpot no longer sells. This review is based on HubSpot's published pricing pages and product catalog as checked on December 15, 2026, and it focuses on the question small businesses actually face: what does HubSpot cost once the free tier runs out?

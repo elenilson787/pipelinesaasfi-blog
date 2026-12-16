@@ -14,6 +14,8 @@ faqs:
     answer: "n8n suits technical teams that want self-hosting, code inside workflows and per-execution pricing. Make and Zapier are easier hosted options for non-technical users."
   - question: "Do I need coding skills to use n8n?"
     answer: "No. n8n has a visual node-based builder, and optionally supports custom JavaScript and Python in Code nodes for advanced logic."
+image: /images/reviews/n8n-review.webp
+imageAlt: "Blue ethernet cables plugged into a network switch, with the n8n logo"
 ---
 
 # n8n Review (2026): Self-Hosted Automation, AI Agents and Execution Pricing

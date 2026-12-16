@@ -14,6 +14,8 @@ faqs:
     answer: "We could not confirm that. PolyPal's current website and App Store listing describe live subtitles, voice translation and 'original voice sync' for video, but do not document speaker voice cloning, so this review does not claim it."
   - question: "How many languages does PolyPal support?"
     answer: "PolyPal's website and App Store listing say 100+ languages. Some secondary coverage notes lower figures on other PolyPal pages, so check your specific language pair in the free tier before paying."
+image: /images/reviews/polypal-review.webp
+imageAlt: "Woman wearing a headset on a video call at her laptop, with the PolyPal logo"
 ---
 
 First, a status check, because our August review contained claims that no longer hold up. **PolyPal is alive and actively updated** — it is the live-translation app from Timekettle, the translator-earbud maker, sold through polypal.ai and the app stores under Shenzhen Timekettle Technologies. It has not been renamed or discontinued. But two things in the old version were wrong: Pro is not $19/month with unlimited translation, and we could not verify the voice-cloning feature the old text described. This update corrects both.
