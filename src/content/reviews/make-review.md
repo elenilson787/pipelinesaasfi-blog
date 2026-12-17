@@ -68,6 +68,8 @@ For teams whose automations have real logic in them — conditional routing, dat
 
 > **Skip the blank canvas.** Our own [SaaS Automation Workflow Pack](https://elenilson32.gumroad.com/l/hqztrk) includes four importable Make scenarios — lead capture to Sheets + Slack, RSS AI digest, form-to-CRM welcome email, and uptime alerts — plus six n8n workflows (US$24). Want to test the idea first? [Grab one workflow free](https://elenilson32.gumroad.com/l/zlnljq). Disclosure: both are Elenilson's own products on Gumroad.
 
+> **Don't want to build it yourself?** I build this done-for-you: lead scoring, Sheets/CRM logging and Slack alerts, tested end to end. See the [case study with real Hot/Warm/Invalid results](/news/lead-scoring-system-case-study/) and the [fixed-price packages from US$250](/services/). Disclosure: this is Elenilson's own service.
+
 ## FAQ
 
 **Is Make cheaper than Zapier?**

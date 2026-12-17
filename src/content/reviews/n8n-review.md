@@ -74,6 +74,8 @@ For technical teams, n8n is the automation platform to beat in 2026: start free 
 
 > **Try a ready-made n8n workflow, free.** We built a [Lead Capture → Slack Alert workflow](https://elenilson32.gumroad.com/l/zlnljq) you can import in minutes — it's a free sample from our own [SaaS Automation Workflow Pack](https://elenilson32.gumroad.com/l/hqztrk) (10 n8n & Make workflows, US$24). Disclosure: both are Elenilson's own products on Gumroad.
 
+> **Don't want to build it yourself?** I build this done-for-you: lead scoring, Sheets/CRM logging and Slack alerts, tested end to end. See the [case study with real Hot/Warm/Invalid results](/news/lead-scoring-system-case-study/) and the [fixed-price packages from US$250](/services/). Disclosure: this is Elenilson's own service.
+
 ## FAQ
 
 **Is n8n completely free?**

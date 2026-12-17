@@ -41,6 +41,8 @@ So: test with the test URL, confirm the Slack message looks right, then activate
 
 Lead response time is one of the few growth levers a small team fully controls, and it is usually lost to plumbing, not effort: the form works, the notification goes to a shared inbox, and nobody sees it until the next morning. Moving the alert into Slack does not make your offer better, but it removes the delay between interest and first reply, which is where a surprising share of demos are won or lost. It is also the right first automation to build, because it forces you to learn the two skills every later workflow reuses — receiving webhooks and connecting credentials — on something with immediate, visible payoff. Once leads are flowing into a channel, the natural next steps are logging them to a sheet or CRM and adding an uptime alert, which is exactly the sequence most teams automate second and third.
 
+> **Don't want to build it yourself?** I build this done-for-you: lead scoring, Sheets/CRM logging and Slack alerts, tested end to end. See the [case study with real Hot/Warm/Invalid results](/news/lead-scoring-system-case-study/) and the [fixed-price packages from US$250](/services/). Disclosure: this is Elenilson's own service.
+
 ## Sources
 
 Checked December 17, 2026:
