@@ -1,0 +1,68 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import AdSense from '../components/AdSense.astro';
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free n8n & Make Workflow Templates | PipelineSaaSFi</title>
+<meta name="description" content="One free lead-capture workflow plus a 10-workflow n8n and Make template pack for lead capture, monitoring and AI-assisted ops. Importable JSON and blueprints with setup notes.">
+<link rel="canonical" href="https://pipelineasafi.com/templates/">
+<meta property="og:type" content="website"><meta property="og:title" content="Free n8n & Make Workflow Templates">
+<meta property="og:description" content="One free lead-capture workflow plus a 10-workflow n8n and Make template pack for lead capture, monitoring and AI-assisted ops. Importable JSON and blueprints with setup notes.">
+<meta property="og:url" content="https://pipelineasafi.com/templates/"><meta property="og:site_name" content="PipelineSaaSFi">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/style.css"><AdSense />
+</head>
+<body>
+<SiteHeader />
+<main class="container" style="max-width:960px;margin:0 auto;padding:48px 20px;color:#e2e8f0;line-height:1.7">
+
+<p style="color:#60a5fa;font-weight:700;text-transform:uppercase;letter-spacing:.06em">Workflow templates</p>
+<h1 style="font-size:2.5rem;line-height:1.2;color:#f1f5f9">Free n8n &amp; Make Workflow Templates</h1>
+<p style="font-size:1.1rem">Start with one workflow free, then grab the full pack if it saves you the setup time. Every template ships with placeholder values — channels, emails, URLs, keywords — that you replace with your own, and you connect your own accounts inside n8n or Make. Nothing here contains credentials, and nothing runs until you activate it.</p>
+
+<div style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px;border-color:#2563eb;margin-top:28px">
+<h2 style="color:#f1f5f9;margin-top:0">Free: Lead Capture → Slack Alert (n8n)</h2>
+<p>A form or webhook submission becomes a formatted lead alert in your Slack channel. It is the same first step used in our <a href="/news/how-to-send-form-leads-to-slack-with-n8n/" style="color:#60a5fa">step-by-step tutorial</a> and in the done-for-you service.</p>
+<p><strong style="color:#cbd5e1">Setup:</strong> download, import the JSON into n8n, connect your Slack credential, set your channel, send a test submission, then point your form at the production webhook URL.</p>
+<p><a href="https://elenilson32.gumroad.com/l/zlnljq" target="_blank" rel="noopener" style="display:inline-block;padding:13px 26px;border-radius:10px;background:#2563eb;color:#fff;font-weight:800;text-decoration:none">Download the free workflow</a></p>
+<p style="color:#94a3b8;font-size:.95rem">Pay what you want, US$0 minimum, delivered through Gumroad.</p>
+</div>
+
+<h2 style="color:#f1f5f9;margin-top:44px">The full pack: SaaS Automation Workflow Pack — US$24</h2>
+<p>Ten ready-to-import workflows — six for n8n, four Make blueprints — covering lead capture, monitoring and AI-assisted operations, with an install guide and a post-import checklist. You do not need both platforms: each set stands on its own.</p>
+
+<h3 style="color:#f1f5f9">n8n workflows (6)</h3>
+<div style="display:grid;gap:16px"><article style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px"><h3 style="color:#f1f5f9;margin-top:0">01 · Lead Capture → Slack Alert</h3><p>Form/webhook submission becomes a formatted Slack lead alert in seconds.</p><p style="color:#94a3b8"><strong style="color:#cbd5e1">Setup:</strong> Import the JSON, connect your Slack credential, set your channel, send a test submission.</p></article>
+<article style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px"><h3 style="color:#f1f5f9;margin-top:0">02 · RSS Keyword Monitor</h3><p>Polls RSS feeds and alerts you only when a new item matches your keywords.</p><p style="color:#94a3b8"><strong style="color:#cbd5e1">Setup:</strong> Replace the feed URLs and keyword list, connect Slack, run once to check the filter.</p></article>
+<article style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px"><h3 style="color:#f1f5f9;margin-top:0">03 · Meeting Notes AI Summary</h3><p>Raw meeting notes or transcript text in, structured summary with action items out.</p><p style="color:#94a3b8"><strong style="color:#cbd5e1">Setup:</strong> Add your OpenAI API key, adjust the prompt to your meeting format, test with sample notes.</p></article>
+<article style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px"><h3 style="color:#f1f5f9;margin-top:0">04 · Uptime Monitor Alert</h3><p>Checks a URL on a schedule and posts to Slack when it does not return HTTP 200.</p><p style="color:#94a3b8"><strong style="color:#cbd5e1">Setup:</strong> Set your URL and check interval, connect Slack, point it at a page you control first.</p></article>
+<article style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px"><h3 style="color:#f1f5f9;margin-top:0">05 · Cold Email Reply Classifier</h3><p>Classifies inbound replies — interested, objection, out of office, unsubscribe — and routes each type.</p><p style="color:#94a3b8"><strong style="color:#cbd5e1">Setup:</strong> Connect your inbox/webhook and OpenAI key, tune the categories, test with sample replies.</p></article>
+<article style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px"><h3 style="color:#f1f5f9;margin-top:0">06 · Daily News Digest</h3><p>Collects the day's items from your RSS sources, summarizes with AI, delivers one digest.</p><p style="color:#94a3b8"><strong style="color:#cbd5e1">Setup:</strong> Set your feeds and delivery channel/email, add your OpenAI key, check the schedule.</p></article></div>
+<h3 style="color:#f1f5f9;margin-top:32px">Make scenarios (4)</h3>
+<div style="display:grid;gap:16px"><article style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px"><h3 style="color:#f1f5f9;margin-top:0">01 · Lead Capture → Sheets + Slack</h3><p>Logs every new lead to a Google Sheet and posts a Slack alert at the same time.</p><p style="color:#94a3b8"><strong style="color:#cbd5e1">Setup:</strong> Import the blueprint, reconnect Google Sheets and Slack, pick your sheet/tab, run once.</p></article>
+<article style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px"><h3 style="color:#f1f5f9;margin-top:0">02 · RSS → AI Digest by Email</h3><p>Summarizes new RSS items with AI and emails you the digest.</p><p style="color:#94a3b8"><strong style="color:#cbd5e1">Setup:</strong> Set feeds, connect Gmail and your AI account, remap fields if Make asks, run once.</p></article>
+<article style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px"><h3 style="color:#f1f5f9;margin-top:0">03 · Form → CRM + Welcome Email</h3><p>Creates a CRM contact from a form submission and sends a welcome email.</p><p style="color:#94a3b8"><strong style="color:#cbd5e1">Setup:</strong> Connect your CRM and Gmail, map form fields to contact properties, test with your own email.</p></article>
+<article style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px"><h3 style="color:#f1f5f9;margin-top:0">04 · Uptime Check Alert</h3><p>Checks a URL on a schedule and alerts you if it is down.</p><p style="color:#94a3b8"><strong style="color:#cbd5e1">Setup:</strong> Set the URL and interval (mind your Make credits), connect the alert channel, run once.</p></article></div>
+
+<div style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px;margin-top:36px">
+<h2 style="color:#f1f5f9;margin-top:0">Honest notes before you buy</h2>
+<ul>
+<li>The pack files are validated JSON/blueprints with placeholder values and a setup checklist. They have <strong>not</strong> all been test-imported into live n8n and Make accounts, so treat the first import as a setup session, not a one-click install.</li>
+<li>Make may ask you to remap fields and reconnect accounts when importing a blueprint — that is normal Make behaviour and the guide walks through it.</li>
+<li>AI workflows run on your own OpenAI API key and bill to your account. Scheduled scenarios consume Make credits or n8n executions, so check intervals against your plan.</li>
+<li>Budget about 5–10 minutes per workflow the first time; most of it is connecting credentials.</li>
+</ul>
+<p><a href="https://elenilson32.gumroad.com/l/hqztrk" target="_blank" rel="noopener" style="display:inline-block;padding:13px 26px;border-radius:10px;background:#2563eb;color:#fff;font-weight:800;text-decoration:none">Get the 10-workflow pack — US$24</a></p>
+</div>
+
+<div style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px;margin-top:24px;text-align:center">
+<h2 style="color:#f1f5f9;margin-top:0">Prefer it built and tested for you?</h2>
+<p>The <a href="/services/" style="color:#60a5fa">Lead Response Automation service</a> installs lead capture with Hot/Warm/Cold scoring, Sheets or CRM sync and Slack alerts in your own accounts — fixed price from US$250, tested end to end. See the <a href="/news/lead-scoring-system-case-study/" style="color:#60a5fa">case study</a> or try the free <a href="/tools/lead-score-simulator/" style="color:#60a5fa">Lead Score Simulator</a> first.</p>
+<p style="color:#94a3b8;font-size:.95rem">Disclosure: the free sample, the workflow pack and the service are Elenilson's own offers, sold through Gumroad and Contra.</p>
+</div>
+</main>
+<SiteFooter />
+</body></html>
