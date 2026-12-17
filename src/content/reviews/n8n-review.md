@@ -72,6 +72,8 @@ n8n fits technical growth teams, agencies, AI engineers and privacy-conscious co
 
 For technical teams, n8n is the automation platform to beat in 2026: start free self-hosted or on Cloud Starter, and costs stay predictable as workflows grow more complex. Non-technical teams should still start with a hosted visual builder and only move when pricing, privacy or AI-agent needs justify the operational overhead.
 
+> **Try a ready-made n8n workflow, free.** We built a [Lead Capture → Slack Alert workflow](https://elenilson32.gumroad.com/l/zlnljq) you can import in minutes — it's a free sample from our own [SaaS Automation Workflow Pack](https://elenilson32.gumroad.com/l/hqztrk) (10 n8n & Make workflows, US$24). Disclosure: both are Elenilson's own products on Gumroad.
+
 ## FAQ
 
 **Is n8n completely free?**

@@ -66,6 +66,8 @@ Zapier remains the easier starting point and has the broadest connector catalogu
 
 For teams whose automations have real logic in them — conditional routing, data reshaping, retries — Make offers the best balance of power and price among hosted visual builders right now. Start on Free to learn the canvas, move to Core when the 15-minute interval or the 1,000-credit cap bites, and only pay for Pro or Teams when you need priority execution or team governance. If your workflows are simple two-step zaps, or compliance requires self-hosting, look elsewhere first.
 
+> **Skip the blank canvas.** Our own [SaaS Automation Workflow Pack](https://elenilson32.gumroad.com/l/hqztrk) includes four importable Make scenarios — lead capture to Sheets + Slack, RSS AI digest, form-to-CRM welcome email, and uptime alerts — plus six n8n workflows (US$24). Want to test the idea first? [Grab one workflow free](https://elenilson32.gumroad.com/l/zlnljq). Disclosure: both are Elenilson's own products on Gumroad.
+
 ## FAQ
 
 **Is Make cheaper than Zapier?**

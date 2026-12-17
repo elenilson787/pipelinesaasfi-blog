@@ -69,6 +69,8 @@ On AI specifically, the gap has narrowed: Make AI Agents, still labelled Beta on
 - **Agency running many client automations:** n8n if you can operate a server and want flat costs; Make if clients need to see and edit scenarios themselves.
 - **Simple two-step automations only:** either works; compare against Zapier for ease before committing.
 
+> **Whichever you pick, don't start from zero.** Our own [SaaS Automation Workflow Pack](https://elenilson32.gumroad.com/l/hqztrk) covers both platforms — six n8n workflows and four Make scenarios for lead capture, monitoring, and AI summaries (US$24). [Try one workflow free first](https://elenilson32.gumroad.com/l/zlnljq). Disclosure: both are Elenilson's own products on Gumroad.
+
 ## FAQ
 
 **Which is cheaper?**
