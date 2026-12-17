@@ -1,0 +1,159 @@
+---
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import AdSense from '../../components/AdSense.astro';
+import SchemaFAQ from '../../components/SchemaFAQ.astro';
+const faqs = [
+  { question: 'How does this lead score simulator work?', answer: 'Toggle the attributes a form lead has and the tool adds transparent points: valid email +30, business email +15, company +15, budget at or above 1,000 +20 (any budget +10), detailed message +10, urgency words +20, phone +5. An invalid email subtracts 50 and the score is floored at 0. Hot is 70 or more, Warm is 45 to 69, Cold is below 45, and an invalid email is always Invalid. You can change every weight and threshold.' },
+  { question: 'Are these the rules used in the real automation?', answer: 'Yes. These are the exact default rules from the lead response system tested end to end in n8n, where a hot sample lead scored 100, a warm one 50 and an invalid one 0. The case study on this site shows the real outputs.' },
+  { question: 'Can I use different scoring rules for my team?', answer: 'Yes. Adjust the weights and the Hot/Warm thresholds in the simulator to match what a good lead looks like for you, then use those numbers when you build the workflow or brief whoever builds it.' },
+  { question: 'Does the simulator store my data?', answer: 'No. It runs entirely in your browser with no sign-up, and nothing you toggle or type is sent anywhere.' },
+];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead Score Simulator — Hot, Warm, Cold or Invalid? | PipelineSaaSFi</title>
+<meta name="description" content="Free lead scoring simulator: toggle email, company, budget, urgency and phone to see a transparent 0-100 score and Hot/Warm/Cold/Invalid badge. Adjustable weights, no sign-up.">
+<link rel="canonical" href="https://pipelineasafi.com/tools/lead-score-simulator/">
+<meta property="og:type" content="website"><meta property="og:title" content="Lead Score Simulator">
+<meta property="og:description" content="See exactly why a lead scores Hot, Warm, Cold or Invalid — transparent rules you can adjust.">
+<meta property="og:url" content="https://pipelineasafi.com/tools/lead-score-simulator/"><meta property="og:site_name" content="PipelineSaaSFi">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/style.css"><AdSense />
+<SchemaFAQ faqs={faqs} />
+<style>
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.tool-grid{grid-template-columns:1fr}}
+.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px}
+.card label{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #263449}
+.card input[type=number]{width:90px;padding:8px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#f1f5f9}
+.card input[type=checkbox]{width:20px;height:20px;accent-color:#2563eb}
+.preset{padding:10px 16px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#e2e8f0;font-weight:700;cursor:pointer}
+.preset:hover{border-color:#60a5fa}
+.badge{display:inline-block;padding:8px 18px;border-radius:999px;font-weight:800;font-size:1.1rem}
+</style>
+</head>
+<body>
+<SiteHeader />
+<main class="container" style="max-width:960px;margin:0 auto;padding:48px 20px;color:#e2e8f0;line-height:1.7">
+<p style="color:#60a5fa;font-weight:700;text-transform:uppercase;letter-spacing:.06em"><a href="/tools/" style="color:#60a5fa">Free tools</a></p>
+<h1 style="font-size:2.4rem;line-height:1.2;color:#f1f5f9">Lead Score Simulator</h1>
+<p style="font-size:1.1rem">What makes a form lead worth calling first? Toggle the attributes below and watch the score move. These are the exact transparent rules from our <a href="/news/lead-scoring-system-case-study/" style="color:#60a5fa">tested lead scoring system</a> — every point has a reason your team can read, no black box.</p>
+
+<p style="display:flex;gap:10px;flex-wrap:wrap;margin:20px 0">
+<button type="button" class="preset" id="preset-hot">Hot example — Sarah Miller (fictional)</button>
+<button type="button" class="preset" id="preset-warm">Warm example</button>
+<button type="button" class="preset" id="preset-invalid">Invalid example</button>
+<button type="button" class="preset" id="preset-reset">Reset rules</button>
+</p>
+
+<div class="tool-grid">
+<section class="card" aria-label="Lead attributes">
+<h2 style="color:#f1f5f9;margin-top:0">The lead</h2>
+<label>Valid email <input type="checkbox" id="attr-valid" checked></label>
+<label>Business email (not Gmail/Yahoo) <input type="checkbox" id="attr-business" checked></label>
+<label>Company provided <input type="checkbox" id="attr-company" checked></label>
+<label>Budget (US$) <input type="number" id="attr-budget" value="2500" min="0" step="50"></label>
+<label>Detailed message <input type="checkbox" id="attr-detailed" checked></label>
+<label>Urgency words (“quote”, “this week”) <input type="checkbox" id="attr-urgency" checked></label>
+<label>Phone provided <input type="checkbox" id="attr-phone" checked></label>
+<label>Invalid email <input type="checkbox" id="attr-invalid"></label>
+</section>
+
+<section class="card" aria-label="Result" aria-live="polite">
+<h2 style="color:#f1f5f9;margin-top:0">The score</h2>
+<p style="font-size:3.2rem;font-weight:800;color:#f1f5f9;margin:0"><span id="score">100</span><span style="font-size:1.4rem;color:#94a3b8"> / 100</span></p>
+<p><span class="badge" id="badge" style="background:#7f1d1d;color:#fecaca">HOT — call first</span></p>
+<div style="height:14px;border-radius:999px;background:#0f172a;overflow:hidden"><div id="bar" style="height:100%;width:100%;background:#ef4444;transition:width .3s"></div></div>
+<ul id="reasons" style="padding-left:20px;margin-bottom:0"></ul>
+</section>
+</div>
+
+<details class="card" style="margin-top:20px">
+<summary style="cursor:pointer;font-weight:700;color:#f1f5f9">Adjust the rules (weights &amp; thresholds)</summary>
+<div class="tool-grid" style="margin-top:12px">
+<div>
+<label>Valid email points <input type="number" id="w-valid" value="30"></label>
+<label>Business email points <input type="number" id="w-business" value="15"></label>
+<label>Company points <input type="number" id="w-company" value="15"></label>
+<label>Budget ≥ 1,000 points <input type="number" id="w-budget-high" value="20"></label>
+<label>Any budget points <input type="number" id="w-budget-low" value="10"></label>
+</div>
+<div>
+<label>Detailed message points <input type="number" id="w-detailed" value="10"></label>
+<label>Urgency points <input type="number" id="w-urgency" value="20"></label>
+<label>Phone points <input type="number" id="w-phone" value="5"></label>
+<label>Invalid email penalty <input type="number" id="w-invalid" value="-50"></label>
+<label>Hot threshold <input type="number" id="t-hot" value="70"></label>
+<label>Warm threshold <input type="number" id="t-warm" value="45"></label>
+</div>
+</div>
+</details>
+
+<h2 style="color:#f1f5f9;margin-top:44px">How to read the result</h2>
+<p><strong>Hot (70+)</strong> means the lead looks ready to buy: alert the team instantly and call first. <strong>Warm (45–69)</strong> is a real enquiry that needs a reply today, not a siren. <strong>Cold (below 45)</strong> goes to the sheet or CRM quietly. <strong>Invalid</strong> — a broken email — is blocked from the CRM and reported separately, so bad data never pollutes your pipeline. In our live test the same rules produced Hot 100, Warm 50 and Invalid 0; the <a href="/news/lead-scoring-system-case-study/" style="color:#60a5fa">case study</a> shows the real outputs, and the <a href="/news/how-to-send-form-leads-to-slack-with-n8n/" style="color:#60a5fa">n8n tutorial</a> shows how to wire the alert.</p>
+
+<div class="faq-container">
+<h2 style="color:#f1f5f9">FAQ</h2>
+{faqs.map((f) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}
+</div>
+
+<div class="card" style="margin-top:32px;text-align:center">
+<h2 style="color:#f1f5f9;margin-top:0">Want this scoring inside your CRM?</h2>
+<p>We build it done-for-you in n8n or Make — scored, saved to Sheets or your CRM, alerted to Slack in seconds. Fixed price from US$250.</p>
+<p><a href="/services/" style="display:inline-block;padding:14px 28px;border-radius:10px;background:#2563eb;color:#fff;font-weight:800;text-decoration:none">See the service</a></p>
+<p style="color:#94a3b8;font-size:.95rem">Prefer to build it yourself? Start with the <a href="https://elenilson32.gumroad.com/l/zlnljq" style="color:#60a5fa">free Lead Capture → Slack Alert workflow</a>. Disclosure: the free sample, the workflow pack and the service are Elenilson's own offers.</p>
+</div>
+</main>
+<SiteFooter />
+<script is:inline>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var num=function(id,def){var v=parseFloat($(id).value);return isNaN(v)?def:v};
+  function calc(){
+    var invalid=$('attr-invalid').checked;
+    var budget=Math.max(0,num('attr-budget',0));
+    var parts=[];
+    function add(label,pts){parts.push({label:label,pts:pts})}
+    if($('attr-valid').checked&&!invalid)add('Valid email',num('w-valid',30));
+    if($('attr-business').checked&&!invalid)add('Business email',num('w-business',15));
+    if($('attr-company').checked)add('Company provided',num('w-company',15));
+    if(budget>=1000)add('Budget ≥ US$1,000',num('w-budget-high',20));
+    else if(budget>0)add('Budget provided',num('w-budget-low',10));
+    if($('attr-detailed').checked)add('Detailed message',num('w-detailed',10));
+    if($('attr-urgency').checked)add('Urgency signal',num('w-urgency',20));
+    if($('attr-phone').checked)add('Phone provided',num('w-phone',5));
+    if(invalid)add('Invalid email',num('w-invalid',-50));
+    var raw=parts.reduce(function(s,p){return s+p.pts},0);
+    var score=Math.max(0,Math.min(100,Math.round(raw)));
+    var hot=num('t-hot',70),warm=num('t-warm',45);
+    var badge,bg,fg,bar;
+    if(invalid){badge='INVALID — blocked';bg='#334155';fg='#e2e8f0';bar='#64748b'}
+    else if(score>=hot){badge='HOT — call first';bg='#7f1d1d';fg='#fecaca';bar='#ef4444'}
+    else if(score>=warm){badge='WARM — reply today';bg='#78350f';fg='#fde68a';bar='#f59e0b'}
+    else{badge='COLD — log quietly';bg='#1e3a5f';fg='#bfdbfe';bar='#3b82f6'}
+    $('score').textContent=score;
+    var b=$('badge');b.textContent=badge;b.style.background=bg;b.style.color=fg;
+    var barEl=$('bar');barEl.style.width=score+'%';barEl.style.background=bar;
+    $('reasons').innerHTML=parts.length?parts.map(function(p){
+      return '<li>'+p.label+': <strong>'+(p.pts>=0?'+':'')+p.pts+'</strong></li>'}).join('')
+      :'<li>No scoring signals — this lead would be logged quietly.</li>';
+  }
+  function preset(p){
+    $('attr-valid').checked=p.valid;$('attr-business').checked=p.business;
+    $('attr-company').checked=p.company;$('attr-budget').value=p.budget;
+    $('attr-detailed').checked=p.detailed;$('attr-urgency').checked=p.urgency;
+    $('attr-phone').checked=p.phone;$('attr-invalid').checked=p.invalid;calc();
+  }
+  $('preset-hot').addEventListener('click',function(){preset({valid:true,business:true,company:true,budget:2500,detailed:true,urgency:true,phone:true,invalid:false})});
+  $('preset-warm').addEventListener('click',function(){preset({valid:true,business:false,company:false,budget:500,detailed:true,urgency:false,phone:false,invalid:false})});
+  $('preset-invalid').addEventListener('click',function(){preset({valid:false,business:false,company:false,budget:0,detailed:false,urgency:false,phone:false,invalid:true})});
+  $('preset-reset').addEventListener('click',function(){
+    var d={'w-valid':30,'w-business':15,'w-company':15,'w-budget-high':20,'w-budget-low':10,'w-detailed':10,'w-urgency':20,'w-phone':5,'w-invalid':-50,'t-hot':70,'t-warm':45};
+    Object.keys(d).forEach(function(k){$(k).value=d[k]});calc();
+  });
+  document.querySelectorAll('input').forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc)});
+  calc();
+})();
+</script>
+</body></html>

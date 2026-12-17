@@ -73,3 +73,6 @@ The [72-second demo](https://contra.com/p/AUYMQrYv-lead-response-automation-demo
 - Our own live test run in n8n Cloud, December 17, 2026 (screenshots above).
 - [How to Send Form Leads to Slack with n8n](/news/how-to-send-form-leads-to-slack-with-n8n/) — the two-node version of this pattern.
 - [n8n review](/reviews/n8n-review/) and [Make review](/reviews/make-review/) for platform pricing and trade-offs.
+
+
+Want to try the rules yourself? The free [Lead Score Simulator](/tools/lead-score-simulator/) uses the same weights and thresholds, and the [Automation ROI Calculator](/tools/automation-roi-calculator/) estimates payback at your lead volume.

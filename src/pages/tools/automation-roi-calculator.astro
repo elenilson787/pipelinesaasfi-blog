@@ -1,0 +1,115 @@
+---
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import AdSense from '../../components/AdSense.astro';
+import SchemaFAQ from '../../components/SchemaFAQ.astro';
+const faqs = [
+  { question: 'How is the payback period calculated?', answer: 'Monthly value equals hours saved per month multiplied by your hourly cost. Payback in months equals the package price divided by that monthly value. If the monthly value is zero, there is no payback and the tool says so instead of inventing a number.' },
+  { question: 'What does the response-time improvement mean?', answer: 'It estimates how many of your hot leads per month would get an instant alert instead of waiting in an inbox, using your hot-lead percentage and the improvement percentage you enter. It is shown as leads reached faster, not converted into money, because faster replies do not guarantee sales.' },
+  { question: 'Are the savings guaranteed?', answer: 'No. This is an estimate based on your own inputs: leads per month, minutes of manual handling per lead, hourly cost and the share of that handling automation removes. Change the inputs and the result changes. It does not promise revenue or profit.' },
+  { question: 'What costs are not included?', answer: 'Your own n8n or Make, Slack and CRM subscriptions, and any optional monthly care package. The payback shown covers the one-time build price only (US$250 starter or US$450 system).' },
+];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automation ROI Calculator — Lead Response Payback | PipelineSaaSFi</title>
+<meta name="description" content="Free automation ROI calculator: hours saved, monthly value and payback period for a US$250 or US$450 lead response automation. Honest assumptions, no sign-up.">
+<link rel="canonical" href="https://pipelineasafi.com/tools/automation-roi-calculator/">
+<meta property="og:type" content="website"><meta property="og:title" content="Automation ROI Calculator">
+<meta property="og:description" content="How fast does lead response automation pay for itself? Run your own numbers.">
+<meta property="og:url" content="https://pipelineasafi.com/tools/automation-roi-calculator/"><meta property="og:site_name" content="PipelineSaaSFi">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/style.css"><AdSense />
+<SchemaFAQ faqs={faqs} />
+<style>
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.tool-grid{grid-template-columns:1fr}}
+.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px}
+.card label{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #263449}
+.card input[type=number]{width:110px;padding:8px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#f1f5f9}
+.out{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #263449}
+.out strong{color:#f1f5f9}
+</style>
+</head>
+<body>
+<SiteHeader />
+<main class="container" style="max-width:960px;margin:0 auto;padding:48px 20px;color:#e2e8f0;line-height:1.7">
+<p style="color:#60a5fa;font-weight:700;text-transform:uppercase;letter-spacing:.06em"><a href="/tools/" style="color:#60a5fa">Free tools</a></p>
+<h1 style="font-size:2.4rem;line-height:1.2;color:#f1f5f9">Automation ROI Calculator</h1>
+<p style="font-size:1.1rem">How fast would lead response automation pay for itself in your team? Enter your own numbers — the tool shows its assumptions and never converts “faster replies” into promised revenue.</p>
+
+<div class="tool-grid" style="margin-top:24px">
+<section class="card" aria-label="Your numbers">
+<h2 style="color:#f1f5f9;margin-top:0">Your numbers</h2>
+<label>Form leads per month <input type="number" id="in-leads" value="120" min="0" step="10"></label>
+<label>Manual minutes per lead <input type="number" id="in-minutes" value="6" min="0" step="1"></label>
+<label>Hourly cost of that time (US$) <input type="number" id="in-hourly" value="25" min="0" step="5"></label>
+<label>Handling automation removes (%) <input type="number" id="in-saved" value="80" min="0" max="100" step="5"></label>
+<label>Hot leads (%) <input type="number" id="in-hot" value="20" min="0" max="100" step="5"></label>
+<label>Hot leads reached instantly instead of late (%) <input type="number" id="in-faster" value="70" min="0" max="100" step="5"></label>
+<p style="color:#94a3b8;font-size:.92rem">Manual minutes = checking the inbox, copying to a sheet or CRM, deciding who follows up, pinging the team. Automation removes most of that, not the sales conversation itself.</p>
+</section>
+
+<section class="card" aria-label="Result" aria-live="polite">
+<h2 style="color:#f1f5f9;margin-top:0">The estimate</h2>
+<div class="out"><span>Hours saved per month</span><strong id="out-hours">—</strong></div>
+<div class="out"><span>Monthly value of saved time</span><strong id="out-monthly">—</strong></div>
+<div class="out"><span>Hot leads reached instantly / month</span><strong id="out-faster">—</strong></div>
+<div class="out"><span>Payback — US$250 Starter</span><strong id="out-pay250">—</strong></div>
+<div class="out"><span>Payback — US$450 System</span><strong id="out-pay450">—</strong></div>
+<div class="out"><span>12-month net after US$250 build</span><strong id="out-net250">—</strong></div>
+<div class="out"><span>12-month net after US$450 build</span><strong id="out-net450">—</strong></div>
+<p style="color:#94a3b8;font-size:.92rem;margin-bottom:0">Excludes your own n8n/Make, Slack and CRM subscriptions and optional monthly care.</p>
+</section>
+</div>
+
+<h2 style="color:#f1f5f9;margin-top:44px">Honest assumptions</h2>
+<p>The money side of this calculator is deliberately boring: it only values the manual handling time automation removes. It does <strong>not</strong> assume faster replies close more deals — that effect is real for many teams but impossible to promise, so hot leads reached instantly are shown as a count, not dollars. Sensitivity matters: halve your leads or your minutes per lead and the payback roughly doubles. If your form gets five leads a month, automation is a convenience, not an investment, and this tool will show you exactly that. The scoring side is in the <a href="/tools/lead-score-simulator/" style="color:#60a5fa">Lead Score Simulator</a>, and the tested system behind both tools is in the <a href="/news/lead-scoring-system-case-study/" style="color:#60a5fa">case study</a>.</p>
+
+<div class="faq-container">
+<h2 style="color:#f1f5f9">FAQ</h2>
+{faqs.map((f) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}
+</div>
+
+<div class="card" style="margin-top:32px;text-align:center">
+<h2 style="color:#f1f5f9;margin-top:0">Numbers look good?</h2>
+<p>The done-for-you build is fixed price: Starter Lead Alert US$250, Lead Response System with CRM US$450, implemented in your own accounts.</p>
+<p><a href="/services/" style="display:inline-block;padding:14px 28px;border-radius:10px;background:#2563eb;color:#fff;font-weight:800;text-decoration:none">See the service</a></p>
+<p style="color:#94a3b8;font-size:.95rem">Disclosure: the service, the free sample workflow and the workflow pack mentioned on this site are Elenilson's own offers. This calculator is an estimate, not a guarantee of savings or revenue.</p>
+</div>
+</main>
+<SiteFooter />
+<script is:inline>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function clamp(v,lo,hi){return Math.min(hi,Math.max(lo,v))}
+  function num(id,def){var v=parseFloat($(id).value);return isNaN(v)?def:v}
+  var money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  function payback(price,monthly){
+    if(monthly<=0)return 'no payback at these inputs';
+    var m=price/monthly;
+    if(m<1)return 'under 1 month';
+    return m.toFixed(1)+' months';
+  }
+  function calc(){
+    var leads=Math.max(0,num('in-leads',0));
+    var minutes=Math.max(0,num('in-minutes',0));
+    var hourly=Math.max(0,num('in-hourly',0));
+    var saved=clamp(num('in-saved',0),0,100)/100;
+    var hot=clamp(num('in-hot',0),0,100)/100;
+    var faster=clamp(num('in-faster',0),0,100)/100;
+    var hours=leads*minutes*saved/60;
+    var monthly=hours*hourly;
+    $('out-hours').textContent=hours.toFixed(1)+' h';
+    $('out-monthly').textContent=money.format(monthly);
+    $('out-faster').textContent=Math.round(leads*hot*faster)+' leads';
+    $('out-pay250').textContent=payback(250,monthly);
+    $('out-pay450').textContent=payback(450,monthly);
+    $('out-net250').textContent=money.format(monthly*12-250);
+    $('out-net450').textContent=money.format(monthly*12-450);
+  }
+  document.querySelectorAll('input').forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc)});
+  calc();
+})();
+</script>
+</body></html>
