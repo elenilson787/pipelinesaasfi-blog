@@ -7,6 +7,7 @@ image: /images/news/desert-ant-labs-21-million-seed-on-device-ai.webp
 imageAlt: "A person holding a smartphone in front of a laptop on a wooden desk"
 sourceName: "Desert Ant Labs"
 sourceUrl: "https://desertant.com/blog/21m-seed-round/"
+noindex: true
 ---
 
 Desert Ant Labs, an Amsterdam startup building small artificial intelligence models that run directly on phones and laptops, has raised a €21 million seed round, the company announced on December 21. The oversubscribed round was co-led by Plural and Relentless, with Speedinvest, NP-Hard Ventures, TQ Ventures and Point Nine also taking part alongside founders and angel investors. Fortune, which first reported the deal, put the round at about $23 million. Desert Ant did not disclose a valuation.

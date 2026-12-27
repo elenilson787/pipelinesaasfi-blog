@@ -7,6 +7,7 @@ image: /images/news/mujin-168-million-series-d-extension-70-equity-98-debt-mujin
 imageAlt: "Orange industrial robot arms palletizing crates in a factory, with the Mujin logo"
 sourceName: "Mujin — company announcement"
 sourceUrl: "https://mujin-corp.com/resources/news/mujin-secures-168-million-in-series-d-extension-to-accelerate-physical-ai-and-global-industrial-automation"
+noindex: true
 ---
 
 Mujin has raised $168 million through an extension of its Series D round, and the structure of the money is as notable as the headline number. The Tokyo-headquartered industrial automation company announced on December 22 that the package consists of $70 million in equity and $98 million in debt, bringing its cumulative financing to approximately $579 million.

@@ -7,6 +7,7 @@ image: "/images/news/goodfire-200-million-series-c-2-1-billion-valuation.webp"
 imageAlt: "A developer working at a laptop displaying lines of code."
 sourceName: "Goodfire"
 sourceUrl: "https://www.goodfire.com/blog/our-series-c"
+noindex: true
 ---
 
 Goodfire announced on December 15 that it has raised a $200 million Series C to work on interpretability, the field that tries to explain what happens inside AI models rather than only judging their outputs. The round was led by NEA, with returning investor Juniper Ventures taking part alongside new investors Battery Ventures, Sound Ventures and Zanbato, the company said. Returning backers also included B Capital, South Park Commons, Lightspeed Venture Partners, Menlo Ventures, DFJ Growth, Salesforce Ventures, Wing Venture Capital and Work-Bench.

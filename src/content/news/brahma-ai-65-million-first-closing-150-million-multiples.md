@@ -7,6 +7,7 @@ image: /images/news/brahma-ai-65-million-first-closing-150-million-multiples.web
 imageAlt: "A professional broadcast camera on a tripod, with the Brahma AI logo"
 sourceName: "Prime Focus Limited — Regulation 30 update on the Brahma AI investment round"
 sourceUrl: "https://www.primefocus.com/wp-content/uploads/2026/12/Reg-30_Brahma-AI_update.pdf"
+noindex: true
 ---
 
 Brahma AI has received the first $65 million of its $150 million investment round led by Multiples Private Equity, Prime Focus Limited disclosed in a stock-exchange filing dated December 24. The first closing took place on December 23, and Prime Focus said every condition to funding under the definitive agreements had been satisfied. The disclosure, made under India's Regulation 30 listing rules, is based on information from Double Negative Holdings Limited, a step-down subsidiary, and from the two Brahma AI companies receiving the money, both now described as associate companies of Prime Focus rather than subsidiaries.

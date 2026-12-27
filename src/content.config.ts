@@ -34,6 +34,7 @@ const news = defineCollection({
     imageAlt: z.string().optional(),
     sourceName: z.string().optional(), // ex.: "Investopedia"
     sourceUrl: z.string().optional(),
+    noindex: z.boolean().optional(), // poda AdSense 27/12/2026: fora do índice, no ar
   }),
 });
 

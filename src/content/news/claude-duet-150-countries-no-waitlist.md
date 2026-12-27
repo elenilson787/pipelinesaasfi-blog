@@ -7,6 +7,7 @@ image: "/images/news/claude-duet-150-countries-no-waitlist.webp"
 imageAlt: "A laptop on a clean white desk in a bright modern workspace"
 sourceName: "9to5Mac"
 sourceUrl: "https://9to5mac.com/2026/12/10/claude-duet-drops-waitlist-expands-to-more-than-150-countries/"
+noindex: true
 ---
 
 Anthropic has taken Claude Duet out of research preview. Announced on December 10, the company's proactive AI agent for work is now available with no waitlist to subscribers on Pro, Max, Ultra and Team plans in more than 150 countries — Anthropic's help center lists 153 — on iOS, Android, Mac and the web.

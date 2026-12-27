@@ -7,6 +7,7 @@ image: "/images/news/solid-6-million-seed-autonomous-ai-agents-business-operatio
 imageAlt: "Office workers at desks with multiple computer monitors in a bright open-plan workspace."
 sourceName: "Solid"
 sourceUrl: "https://solid.tech/news/seed-round"
+noindex: true
 ---
 
 Solid, a San Francisco startup building autonomous AI agents that run business operations end to end, announced on December 17 a $6 million seed round co-led by Glasswing Ventures and Runa Capital. Angel investors from OpenAI, Nvidia and other AI companies also participated, the company said in its own announcement, and SiliconANGLE reported the same amount, leads and participants the same day.

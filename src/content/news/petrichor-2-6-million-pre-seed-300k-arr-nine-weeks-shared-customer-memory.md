@@ -7,6 +7,7 @@ image: /images/news/petrichor-2-6-million-pre-seed-300k-arr-nine-weeks-shared-cu
 imageAlt: "The Petrichor team in Belgrade, with the Petrichor logo"
 sourceName: "Petrichor — Petrichor raises €2.6M after reaching $300K ARR in nine weeks"
 sourceUrl: "https://trypetrichor.com/blog/petrichor-raises-2-6m-pre-seed"
+noindex: true
 ---
 
 Belgrade startup Petrichor has raised €2.6 million, about $3 million, in a pre-seed round co-led by LAUNCHub Ventures and Day One Capital. The company announced the round on December 22 and calls it the largest publicly announced pre-seed round in the Western Balkans — a record claim that comes from Petrichor itself. The startup was founded in October 2026, less than three months before the announcement, and says it reached $300,000 in annual recurring revenue within nine weeks of launch.

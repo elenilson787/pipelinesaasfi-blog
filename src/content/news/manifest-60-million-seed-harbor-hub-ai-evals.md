@@ -7,6 +7,7 @@ image: "/images/news/manifest-60-million-seed-harbor-hub-ai-evals.webp"
 imageAlt: "A person writing code on a laptop, seen over the shoulder."
 sourceName: "Andreessen Horowitz"
 sourceUrl: "https://a16z.com/announcement/investing-in-manifest/"
+noindex: true
 ---
 
 Manifest, the new company built around the Harbor framework for evaluating AI models and agents, announced on December 15 that it has raised a $60 million seed round and made its first product, Harbor Hub, generally available. Andreessen Horowitz (a16z) and Laude Ventures co-led the round, with Amplify Partners and Atomus Ventures taking part alongside angel investors including Andrej Karpathy, Guillermo Rauch, Aravind Srinivas and John Schulman, according to the investors' announcements and press reporting of the launch.

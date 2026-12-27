@@ -7,6 +7,7 @@ image: "/images/news/vertical-15-million-seed-autonomous-engineer-founders-fund-
 imageAlt: "A Formula 1 car on track, the kind of aerodynamics-heavy hardware Vertical's founders worked on."
 sourceName: "Tech.eu"
 sourceUrl: "https://tech.eu/2026/12/17/formula-1-and-deepmind-veterans-launch-vertical-with-15m-to-build-an-autonomous-engineer/"
+noindex: true
 ---
 
 Vertical, a London-based AI lab building what it calls an autonomous engineer, emerged from stealth on December 17 with $15 million in seed funding led by Founders Fund and Creandum. Gigascale Capital, Hedosophia, House Capital, Liquid 2 Ventures and Seven Stars also participated, according to Tech.eu and SiliconANGLE, which reported the same amount, leads and participants the same day. The company did not disclose a valuation, pricing or a general-availability date.

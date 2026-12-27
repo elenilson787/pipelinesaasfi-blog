@@ -37,6 +37,7 @@ const minutes = readMinutes(item);
     <title>{item.data.title} | PipelineSaaSFi</title>
     <meta name="description" content={item.data.description}>
     <link rel="canonical" href={canonicalUrl} />
+    {item.data.noindex && <meta name="robots" content="noindex, follow" />}
 
     <!-- Open Graph Tags -->
     <meta property="og:type" content="article">

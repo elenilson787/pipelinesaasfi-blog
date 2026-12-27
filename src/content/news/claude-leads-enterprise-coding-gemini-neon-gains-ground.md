@@ -7,6 +7,7 @@ image: "/images/news/claude-leads-enterprise-coding-gemini-neon-gains-ground.web
 imageAlt: "A developer writing code on a laptop, with a second monitor showing code in the background"
 sourceName: "VentureBeat"
 sourceUrl: "https://venturebeat.com/orchestration/gemini-4-neon-is-gaining-ground-with-developers-but-claude-led-gemini-58-to-5-for-coding-in-vbs-november-surveys?ref=welcome.ai"
+noindex: true
 ---
 
 Google's Gemini 4 Neon is putting real pressure on Anthropic's Claude, but the enterprise coding crown has not changed hands yet. Across five VentureBeat Intelligence surveys in November, 58% of 459 respondents said their organization relies most on Claude for writing and testing code. Google's Gemini was the choice of just 5%, while OpenAI's GPT came second at 20%. Claude led in each of the five surveys individually.

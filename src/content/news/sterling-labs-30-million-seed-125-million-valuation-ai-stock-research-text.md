@@ -7,6 +7,7 @@ image: "/images/news/sterling-labs-30-million-seed-125-million-valuation-ai-stoc
 imageAlt: "A hand holding a smartphone showing a folder of trading apps against a blue background."
 sourceName: "Sterling Labs"
 sourceUrl: "https://sterlinglabs.co"
+noindex: true
 ---
 
 Sterling Labs has raised a $30 million seed round at a $125 million post-money valuation, founder and chief executive Alek Safarov confirmed to Axios, according to Dealroom's summary of the deal published on December 20. The San Francisco startup sells AI stock research subscriptions to retail investors for $30 a month. Lightspeed and Ribbit Capital co-led the round, with DRW and Motive Partners also participating.

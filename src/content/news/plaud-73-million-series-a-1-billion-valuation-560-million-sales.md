@@ -7,6 +7,7 @@ image: /images/news/plaud-73-million-series-a-1-billion-valuation-560-million-sa
 imageAlt: "Professionals seated around a long conference table in a bright office meeting room"
 sourceName: "Inc. — interview with Plaud CEO Nathan Xu"
 sourceUrl: "https://www.inc.com/aaron-mok/this-note-taking-startup-is-eyeing-560-million-in-sales-its-biggest-hurdle-is-a-social-taboo/91435180"
+noindex: true
 ---
 
 Plaud, the San Francisco maker of AI note-taking devices, has raised $73 million in a Series A round at a valuation above $1 billion, co-founder and chief executive Nathan Xu told Inc. in an interview published on December 21. Investors named in the round include Vertex Ventures and Carbide Ventures. Xu did not name a lead investor, and the company has not said how it plans to spend the new capital.

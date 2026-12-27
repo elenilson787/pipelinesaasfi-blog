@@ -7,6 +7,7 @@ image: "/images/news/google-gemini-transcribe-1-transcribe-live-1.webp"
 imageAlt: "A recording studio with a professional microphone in the foreground and a mixing console in the background"
 sourceName: "Dataconomy"
 sourceUrl: "https://dataconomy.com/2026/12/11/google-launches-gemini-transcription-models-for-live-and/"
+noindex: true
 ---
 
 Google DeepMind has released two new speech-to-text models, Gemini Transcribe 1 and Gemini Transcribe Live 1, splitting transcription into two jobs: one for live conversations, the other for long recordings. Announced on December 10, the pair are the first Gemini Audio models under Google's new naming system, and both are adapted from Gemini 3 Pro.

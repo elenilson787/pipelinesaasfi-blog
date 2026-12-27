@@ -7,6 +7,7 @@ image: /images/news/oasys-now-3-million-euro-seed-hospital-patient-records.webp
 imageAlt: "A clinician typing at a keyboard with a stethoscope on the desk"
 sourceName: "OASYS NOW — official announcement"
 sourceUrl: "https://www.oasysnow.com/blog/oasys-now-raises-%E2%82%AC3-million-to-make-patient-records-safely-usable-for-care-and-research"
+noindex: true
 ---
 
 OASYS NOW, a Dutch health-data company based in Delft, has raised €3 million in a seed round led by Royalis Investments and InnovationQuarter Capital, the company announced on December 22. General Catalyst and TenNine VC, both existing backers, invested again, and Intermax Group founder Ludo Baauw joined the round alongside Carmen van Vilsteren, Joanna Invests, AtVenture, Egas Holding, Stephen McLean Jr. and Rechtvaardig Kapitaal. General Catalyst first backed the startup after it won the Slush 100 startup competition in 2024.
