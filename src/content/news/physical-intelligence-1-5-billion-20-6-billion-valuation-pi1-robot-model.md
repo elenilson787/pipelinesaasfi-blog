@@ -7,6 +7,7 @@ image: "/images/news/physical-intelligence-1-5-billion-20-6-billion-valuation-pi
 imageAlt: "An engineer standing beside a humanoid collaborative robot."
 sourceName: "Physical Intelligence"
 sourceUrl: "https://www.pi.website/blog/pi1"
+noindex: true
 ---
 
 Physical Intelligence has raised $1.5 billion in new funding led by existing backers Avenir and Lux Capital, at a $20.6 billion valuation, SiliconANGLE reported on December 16, with Reuters reporting the same amount, valuation and lead investors the same day through a source familiar with the matter. The round brings the San Francisco startup's total funding to about $3.5 billion, after roughly $2 billion raised previously from investors including Amazon founder Jeff Bezos, Thrive Capital and CapitalG.

@@ -7,6 +7,7 @@ image: "/images/news/rogo-400-million-series-e-3-75-billion-valuation.webp"
 imageAlt: "The New York Stock Exchange building on Wall Street. Photo: Arild Vågen, Wikimedia Commons, CC BY-SA 4.0"
 sourceName: "TechCrunch"
 sourceUrl: "https://techcrunch.com/2026/12/10/ai-fintech-rogo-hits-3-75b-valuation-8-months-after-its-last-mega-raise/"
+noindex: true
 ---
 
 Rogo, the AI platform built for investment banks and asset managers, has raised $400 million in a Series E at a $3.75 billion valuation — and crossed $100 million in annual recurring revenue in the same announcement. The round, disclosed on December 10, nearly doubles the valuation Rogo reached in April, and it lands as Wall Street moves from experimenting with AI to rebuilding entire workflows around it.

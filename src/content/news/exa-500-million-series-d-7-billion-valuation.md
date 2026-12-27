@@ -7,6 +7,7 @@ image: "/images/news/exa-500-million-series-d-7-billion-valuation.webp"
 imageAlt: "Rows of server racks in a data center, the infrastructure behind AI search"
 sourceName: "Deal Announcements"
 sourceUrl: "https://dealannouncements.com/articles/menlo-ventures-leads-500m-into-exa-at-7b-valuation"
+noindex: true
 ---
 
 Exa Labs has raised $500 million at a $7 billion valuation to expand the search infrastructure that AI applications use to query the web. Menlo Ventures led the Series D round, with TCV, Tiger Global, Evantic Capital and Sapphire Ventures also participating, Fortune reported on December 10. The financing arrives roughly seven months after Exa closed a $250 million round in May, marking one of the fastest valuation step-ups in the AI infrastructure segment this year.

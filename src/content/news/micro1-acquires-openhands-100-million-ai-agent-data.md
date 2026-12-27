@@ -7,6 +7,7 @@ image: /images/news/micro1-acquires-openhands-100-million-ai-agent-data.webp
 imageAlt: "Colorful software code on a computer monitor, with the micro1 logo"
 sourceName: "micro1"
 sourceUrl: "https://www.micro1.ai/blog/micro1-acquires-openhands"
+noindex: true
 ---
 
 micro1, the AI data and talent company, announced on Monday that it has entered into an agreement to acquire OpenHands, the open-source platform for building and running AI coding agents. The company put the value of the deal at more than $100 million, including retention packages for the team. It did not announce a closing date, so the transaction should be read as an agreed acquisition rather than a completed one.

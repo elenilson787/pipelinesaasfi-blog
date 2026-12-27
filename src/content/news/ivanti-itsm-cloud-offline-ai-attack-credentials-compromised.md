@@ -7,6 +7,7 @@ image: /images/news/ivanti-itsm-cloud-offline-ai-attack-credentials-compromised.
 imageAlt: "A person working at a computer wearing headphones, with the Ivanti logo"
 sourceName: "Ivanti — IT Service Management security incident advisory"
 sourceUrl: "https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident"
+noindex: true
 ---
 
 Ivanti has suspended all of its IT Service Management (ITSM) cloud environments to contain a security incident, and the help-desk platform was still offline on December 23 with no date for bringing it back. The company says the intrusion was an automated attack originating from AI tooling, including at least the ARTEX framework, that abused legitimate functionality rather than a zero-day vulnerability.

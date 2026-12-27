@@ -7,6 +7,7 @@ image: "/images/news/cyera-1-billion-series-h-20-billion-valuation.webp"
 imageAlt: "Rows of server racks inside a data center."
 sourceName: "Cyera"
 sourceUrl: "https://www.cyera.com/press-releases/cyera-raises-1-billion-to-deliver-the-intelligent-platform-needed-to-secure-the-agentic-enterprise"
+noindex: true
 ---
 
 Cyera announced on December 16 that it has raised $1 billion in new funding at a $20 billion valuation, up from $12 billion in its previous round. The Series H was led by Cyberstarts, the firm's first investor, with participation from Accel, Blackstone, Coatue, Growth Equity at Goldman Sachs Alternatives, Morgan Stanley Investment Management, Sequoia, Temasek and all existing investors, according to the company.

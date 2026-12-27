@@ -7,6 +7,7 @@ image: "/images/news/databricks-4-billion-236-billion-valuation-8-billion-run-ra
 imageAlt: "Rows of server racks with blue indicator lights in a data center."
 sourceName: "Databricks"
 sourceUrl: "https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year"
+noindex: true
 ---
 
 Databricks announced on December 16 that it has raised $4 billion in strategic funding at a $236 billion valuation, and that it crossed an $8 billion revenue run-rate during its third quarter, growing more than 70% year over year. The round was led by TPG and co-led by Clearlake, J.P. Morgan Asset Management and T. Rowe Price, according to the company.

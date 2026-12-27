@@ -7,6 +7,7 @@ image: /images/news/actively-ai-act-1-sales-model-58-percent-salesbench.webp
 imageAlt: "A sales team working at laptops in a modern office, with the Actively AI logo"
 sourceName: "Actively AI via PR Newswire — ACT-1 release announcement"
 sourceUrl: "https://www.prnewswire.com/news-releases/actively-ai-releases-act-1-the-first-specialized-model-for-sales-and-customer-facing-work-that-outperforms-frontier-models-302974918.html"
+noindex: true
 ---
 
 Actively AI has released ACT-1, a model built specifically for sales and customer-facing work rather than general-purpose chat. The company announced the release on December 24 and describes ACT-1 as the first specialized sales model to outperform frontier models on its benchmark. Design partners are testing the model now, and Actively says general availability will follow in the coming weeks, first directly from the company and through inference providers, with model gateways and hyperscale clouds to come later.

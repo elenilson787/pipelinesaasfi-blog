@@ -7,6 +7,7 @@ image: "/images/news/cognition-3-billion-78-billion-valuation.webp"
 imageAlt: "An autonomous AI coding agent working on glowing lines of code on a dark background"
 sourceName: "Dealroom"
 sourceUrl: "https://dealroom.co/news/info-cu1h6s-cognition-raises-over-3-billion-at-a-78-billion-valuation/"
+noindex: true
 ---
 
 Cognition, the San Francisco startup behind the autonomous coding agent Devin, has raised more than $3 billion at a $78 billion valuation — its third funding round of 2026 and the largest single financing ever taken by an application-layer AI company that is not a frontier lab.

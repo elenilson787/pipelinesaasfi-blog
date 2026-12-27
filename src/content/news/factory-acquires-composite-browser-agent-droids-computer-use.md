@@ -7,6 +7,7 @@ image: /images/news/factory-acquires-composite-browser-agent-droids-computer-use
 imageAlt: "San Francisco skyline seen from Marin Headlands, with the Factory logo"
 sourceName: "Factory — company announcement"
 sourceUrl: "https://factory.com/news/composite"
+noindex: true
 ---
 
 Factory is buying its way out of the repository. In an announcement published on December 23, the enterprise coding-agent company said it has acquired Composite, a browser-automation startup founded in 2025. Composite co-founder Charlie Deane and his team are joining Factory to help its agents, called Droids, "work across the entire computer, not just the codebase." Neither side disclosed the price, and the announcement did not say whether Composite's other co-founder and chief executive, Yang Fan Yun, is joining as well, as The Next Web noted in its account of the deal.

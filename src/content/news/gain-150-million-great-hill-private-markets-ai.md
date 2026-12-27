@@ -7,6 +7,7 @@ image: "/images/news/gain-150-million-great-hill-private-markets-ai.webp"
 imageAlt: "Amsterdam canal houses and office buildings under a clear sky."
 sourceName: "Business Wire"
 sourceUrl: "https://www.morningstar.com/news/business-wire/20261213866777/gain-secures-150-million-growth-investment-from-great-hill-partners"
+noindex: true
 ---
 
 Gain, the AI-powered private-markets intelligence platform, announced on December 14 a strategic minority investment of approximately $150 million from Great Hill Partners. Co-founders and co-CEOs Nicola Ebmeyer and Frister Haveman will continue to lead the company and remain significant shareholders, so this is growth capital for a founder-led business rather than a change of control.

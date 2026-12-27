@@ -7,6 +7,7 @@ image: "/images/news/clickhouse-500-million-series-e-25-billion-valuation.webp"
 imageAlt: "Rows of server racks with glowing indicator lights in a data center."
 sourceName: "Business Wire"
 sourceUrl: "https://www.businesswire.com/news/home/20261214122903/en/ClickHouse-Raises-$500-Million-Series-E-Led-by-Goldman-Sachs-to-Unify-the-Enterprise-Data-Stack-for-the-Agentic-AI-Era"
+noindex: true
 ---
 
 ClickHouse, the data platform built around real-time analytics, announced on December 14 a $500 million Series E round led by Growth Equity at Goldman Sachs Alternatives. The financing values the company at $25 billion, up from $15 billion at its Series D in January 2026 — a jump of roughly two-thirds in less than a year. TechCrunch and Reuters reported the same round size and valuation, and TechCrunch noted the previous round was a $400 million Series D led by Dragoneer.

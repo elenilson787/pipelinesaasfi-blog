@@ -7,6 +7,7 @@ image: /images/news/sap-exclusive-talks-acquire-pigment-ai-planning.webp
 imageAlt: "The Eiffel Tower above Paris under a blue sky, with the SAP logo"
 sourceName: "SAP News Center"
 sourceUrl: "https://news.sap.com/2026/12/sap-to-acquire-pigment-deliver-autonomous-enterprise-planning/"
+noindex: true
 ---
 
 SAP and Pigment announced on Tuesday that they have entered exclusive discussions for SAP to acquire Pigment, the Paris-founded, AI-native enterprise planning platform. This is not a signed, completed deal yet: the companies said the planned transaction is subject to consultation with Pigment's works council and to customary closing conditions, including regulatory approvals. If those conditions are met, closing is expected in the first half of 2027. Financial terms were not disclosed.

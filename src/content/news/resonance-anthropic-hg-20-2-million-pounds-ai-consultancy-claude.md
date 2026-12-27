@@ -7,6 +7,7 @@ image: /images/news/resonance-anthropic-hg-20-2-million-pounds-ai-consultancy-cl
 imageAlt: "London office skyline, with the Anthropic logo"
 sourceName: "Hg — New AI transformation company raises funding to advance AI adoption in Europe"
 sourceUrl: "https://hgcapital.com/insights/new-ai-transformation-company-raises-funding"
+noindex: true
 ---
 
 Resonance, the new European AI consultancy backed by Anthropic and private equity firm Hg, sold about £20.2 million of shares to investors, according to UK company filings dated November 13 and reported by The Next Web on December 25. The filing shows 10.8 million investor shares issued at £1.8675 each, representing 23% of the shares that carry votes. It does not name the buyers or say how much Anthropic and Hg each paid, and no valuation has been disclosed.
