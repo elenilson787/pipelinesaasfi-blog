@@ -1,0 +1,219 @@
+---
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import AdSense from '../../components/AdSense.astro';
+import SchemaFAQ from '../../components/SchemaFAQ.astro';
+const faqs = [
+  { question: 'How is the monthly AI API cost calculated?', answer: 'Monthly cost equals input tokens times the input price, plus output tokens times the output price, with both prices quoted per 1 million tokens. This calculator multiplies your requests per month by your average input and output tokens per request, then applies each model list price. Cached input tokens are billed at the cheaper cached rate for the share you enter.' },
+  { question: 'Why do output tokens cost more than input tokens?', answer: 'Generating text is sequential: the model produces output one token at a time, while it can read your prompt in parallel. That is why every major provider prices output several times higher than input — typically five times on current models. A chatty system prompt hurts less than a verbose answer format.' },
+  { question: 'What is prompt caching and how much does it save?', answer: 'If the start of your prompt repeats across requests — a long system prompt, few-shot examples, a fixed document — providers can cache that prefix and bill repeat reads at a steep discount, often 90 to 95 percent below the normal input rate. Enter the share of your input tokens that would be cache hits and the table reprices every model.' },
+  { question: 'When does the Batch API discount apply?', answer: 'Batch and flex tiers process requests asynchronously, usually within hours instead of instantly, at about half the standard token price on OpenAI, Anthropic and Google. It fits offline jobs such as classification, summarisation backfills and evaluation runs. It does not fit a live chatbot, so the toggle is off by default.' },
+  { question: 'Are these model prices current?', answer: 'The list prices in the table were checked against the providers pricing pages on 30 December 2026. Providers change prices and retire models with little notice, so treat the result as a budgeting estimate and confirm the rate on the provider page before committing. You can also type your own prices into the custom row to model a negotiated or newer rate.' },
+  { question: 'What costs does this calculator not include?', answer: 'Tool calls and built-in search fees, image and audio tokens, embeddings, fine-tuning, data residency or priority tier uplifts, and long-context surcharges some providers add above a prompt-size threshold. Taxes are also excluded. If your workload uses those, add them on top of the token estimate.' },
+];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI API Cost Calculator — Compare GPT, Claude &amp; Gemini Token Prices | PipelineSaaSFi</title>
+<meta name="description" content="Free AI API cost calculator: enter requests and tokens per request, compare monthly cost across OpenAI GPT, Anthropic Claude and Google Gemini models, with prompt caching and batch discounts.">
+<link rel="canonical" href="https://pipelineasafi.com/tools/ai-api-cost-calculator/">
+<meta property="og:type" content="website"><meta property="og:title" content="AI API Cost Calculator">
+<meta property="og:description" content="What will your AI feature cost per month? Compare GPT, Claude and Gemini token prices on your own workload.">
+<meta property="og:url" content="https://pipelineasafi.com/tools/ai-api-cost-calculator/"><meta property="og:site_name" content="PipelineSaaSFi">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/style.css"><AdSense />
+<SchemaFAQ faqs={faqs} />
+<style>
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.tool-grid{grid-template-columns:1fr}}
+.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px}
+.card label{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #263449}
+.card input[type=number]{width:120px;padding:8px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#f1f5f9}
+.card select{max-width:190px;padding:8px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#f1f5f9}
+.out{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #263449}
+.out strong{color:#f1f5f9}
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.preset-row button{padding:8px 14px;border-radius:999px;border:1px solid #475569;background:#0f172a;color:#e2e8f0;cursor:pointer;font-weight:600}
+.preset-row button:hover{border-color:#60a5fa;color:#93c5fd}
+table.cmp{width:100%;border-collapse:collapse;font-size:.95rem}
+table.cmp th,table.cmp td{padding:9px 10px;border-bottom:1px solid #263449;text-align:right}
+table.cmp th:first-child,table.cmp td:first-child{text-align:left}
+table.cmp th{color:#94a3b8;font-weight:700}
+table.cmp tr.cheapest td{background:rgba(37,99,235,.14)}
+table.cmp tr.selected td{outline:1px solid #60a5fa;outline-offset:-1px}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;background:#2563eb;color:#fff;font-size:.72rem;font-weight:800;margin-left:8px;vertical-align:middle}
+.table-wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<SiteHeader />
+<main class="container" style="max-width:960px;margin:0 auto;padding:48px 20px;color:#e2e8f0;line-height:1.7">
+<p style="color:#60a5fa;font-weight:700;text-transform:uppercase;letter-spacing:.06em"><a href="/tools/" style="color:#60a5fa">Free tools</a></p>
+<h1 style="font-size:2.4rem;line-height:1.2;color:#f1f5f9">AI API Cost Calculator</h1>
+<p style="font-size:1.1rem">What will your AI feature actually cost per month? Enter your workload once and compare the same requests across current OpenAI GPT, Anthropic Claude and Google Gemini models — including the two discounts that change the answer most: prompt caching and batch processing. Everything runs in your browser; your numbers are never sent anywhere.</p>
+
+<div class="preset-row" aria-label="Workload presets">
+<span style="color:#94a3b8;font-weight:700;align-self:center">Try a preset:</span>
+<button type="button" data-preset="chat">Support chatbot</button>
+<button type="button" data-preset="summary">Document summariser</button>
+<button type="button" data-preset="agent">Coding agent</button>
+<button type="button" data-preset="classify">Bulk classification (batch)</button>
+</div>
+
+<div class="tool-grid" style="margin-top:16px">
+<section class="card" aria-label="Your workload">
+<h2 style="color:#f1f5f9;margin-top:0">Your workload</h2>
+<label>Requests per month <input type="number" id="in-requests" value="50000" min="0" step="1000"></label>
+<label>Average input tokens per request <input type="number" id="in-intok" value="2000" min="0" step="100"></label>
+<label>Average output tokens per request <input type="number" id="in-outtok" value="500" min="0" step="50"></label>
+<label>Input tokens served from cache (%) <input type="number" id="in-cached" value="0" min="0" max="100" step="5"></label>
+<label>Processing tier
+<select id="in-tier">
+<option value="1" selected>Standard (real-time)</option>
+<option value="0.5">Batch / flex (about 50% off)</option>
+</select></label>
+<label>Highlight model
+<select id="in-model"></select></label>
+<p style="color:#94a3b8;font-size:.92rem;margin-bottom:0">A token is roughly three quarters of an English word. Count your system prompt and retrieved context in the input tokens — in most production apps they dwarf the user message. Reasoning or “thinking” tokens are billed as output, so include them in the output average.</p>
+</section>
+
+<section class="card" aria-label="Result for highlighted model" aria-live="polite">
+<h2 style="color:#f1f5f9;margin-top:0" id="out-title">Estimate</h2>
+<div class="out"><span>Monthly input tokens</span><strong id="out-intok">—</strong></div>
+<div class="out"><span>Monthly output tokens</span><strong id="out-outtok">—</strong></div>
+<div class="out"><span>Cost per request</span><strong id="out-perreq">—</strong></div>
+<div class="out"><span>Cost per 1,000 requests</span><strong id="out-per1k">—</strong></div>
+<div class="out"><span>Monthly cost</span><strong id="out-monthly">—</strong></div>
+<div class="out"><span>Yearly cost</span><strong id="out-yearly">—</strong></div>
+<p style="color:#94a3b8;font-size:.92rem;margin-bottom:0" id="out-note"></p>
+</section>
+</div>
+
+<h2 style="color:#f1f5f9;margin-top:44px">Same workload, every model</h2>
+<p>Sorted cheapest first. Prices are standard list prices in US dollars per 1 million tokens, checked against the providers’ pricing pages on 30 December 2026. The cheapest row for your workload is highlighted — but cheapest is only the right answer if the model is good enough for the task, which is exactly the trade-off the worked example below walks through.</p>
+<div class="card table-wrap" style="padding:8px 16px">
+<table class="cmp" aria-label="Model cost comparison">
+<thead><tr><th>Model</th><th>Input /1M</th><th>Cached /1M</th><th>Output /1M</th><th>Per 1k requests</th><th>Monthly</th></tr></thead>
+<tbody id="cmp-body"></tbody>
+</table>
+</div>
+<p style="color:#94a3b8;font-size:.92rem">Claude Haiku 5.5 rate shown applies to prompts up to 100,000 tokens; longer prompts cost five times more per token. Some providers add long-context surcharges above a prompt-size threshold (for example OpenAI above 272,000 input tokens) — not included here. Verify current rates: <a href="https://developers.openai.com/api/docs/pricing" style="color:#60a5fa" rel="noopener">OpenAI pricing</a>, <a href="https://platform.claude.com/docs/en/about-claude/pricing" style="color:#60a5fa" rel="noopener">Anthropic pricing</a>, <a href="https://ai.google.dev/gemini-api/docs/pricing" style="color:#60a5fa" rel="noopener">Google Gemini pricing</a>.</p>
+
+<section class="card" aria-label="Custom prices" style="margin-top:24px">
+<h2 style="color:#f1f5f9;margin-top:0">Your own prices</h2>
+<p style="margin-top:0">Negotiated rate, a newer model, or an open-weight host? Type any per-million prices and the “Custom” row in the table reprices instantly.</p>
+<label>Custom input price (US$ /1M) <input type="number" id="in-cust-in" value="1" min="0" step="0.1"></label>
+<label>Custom cached input price (US$ /1M) <input type="number" id="in-cust-cache" value="0.1" min="0" step="0.01"></label>
+<label>Custom output price (US$ /1M) <input type="number" id="in-cust-out" value="5" min="0" step="0.1"></label>
+</section>
+
+<h2 style="color:#f1f5f9;margin-top:44px">How AI API pricing works</h2>
+<p>Every major provider bills the same way: per token, with separate rates for what you send (input) and what the model writes back (output), quoted per million tokens. Output almost always costs about five times the input rate, because generation is sequential while reading your prompt is parallel. Two consequences follow. First, the shape of your workload matters as much as its size: a summariser that reads 8,000 tokens and writes 300 lives on cheap input, while a coding agent that writes thousands of tokens per step pays the expensive rate all day. Second, trimming output — shorter answers, structured JSON instead of prose, a hard max-token cap — usually saves more than trimming the prompt.</p>
+<p>The two discounts are where budgets are won or lost. <strong>Prompt caching</strong> bills a repeated prompt prefix at a small fraction of the input rate (often 90–95% off), so a long fixed system prompt or a document you query repeatedly should be structured to sit at the front of every request, unchanged. <strong>Batch processing</strong> roughly halves the price again, in exchange for answers within hours rather than seconds. Neither discount requires a cheaper model — they reward workload design. The honest limit of this calculator is everything around the tokens: tool-call fees, web-search grounding, image and audio tokens, embeddings for retrieval, and priority or data-residency uplifts are real line items it does not model.</p>
+
+<h2 style="color:#f1f5f9;margin-top:36px">Worked example: a support chatbot at 50,000 requests a month</h2>
+<p>Take the default inputs above: 50,000 requests a month, each sending 2,000 input tokens (system prompt, help-centre context and the customer message) and receiving a 500-token answer. That is 100 million input tokens and 25 million output tokens a month. On Claude Sonnet 5.6 at US$2 input and US$10 output per million, the maths is 100 × US$2 + 25 × US$10 = <strong>US$450 a month</strong>, or just under a cent per conversation. The same workload on the flagship GPT-6.3 Astra (US$8 / US$40) costs US$1,800 — four times more for capability a support bot rarely needs — while GPT-6 Luna (US$0.10 / US$0.50) costs US$22.50, if its answers are good enough.</p>
+<p>Now design the workload instead of just shopping models. If 60% of each prompt is the same system instructions and help-centre text, caching that prefix on Sonnet 5.6 (cached reads at US$0.10 per million) drops the input bill from US$200 to about US$86 and the total to roughly US$336 — a 25% saving with the identical model and answers. Routing simple questions to a small model and escalating only hard ones to Sonnet usually saves more still. That ordering — cache first, route second, downgrade last — is the practical lesson of the table: model choice sets the ceiling, but prompt design decides where under it you land. For the automation side of the same budget, see our <a href="/tools/automation-roi-calculator/" style="color:#60a5fa">Automation ROI Calculator</a>.</p>
+
+<div class="faq-container">
+<h2 style="color:#f1f5f9">FAQ</h2>
+{faqs.map((f) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}
+</div>
+
+<p style="color:#94a3b8;font-size:.92rem;margin-top:28px">Estimate only, based on the list prices and assumptions shown on this page. Providers change prices and retire models; confirm the current rate before budgeting or signing a contract.</p>
+</main>
+<SiteFooter />
+<script is:inline>
+(function(){
+  var MODELS=[
+    {name:'GPT-6.3 Astra',provider:'OpenAI',inp:8,cache:0.40,out:40},
+    {name:'GPT-6.2 Sol',provider:'OpenAI',inp:2,cache:0.10,out:10},
+    {name:'GPT-6.1 Terra',provider:'OpenAI',inp:1,cache:0.05,out:5},
+    {name:'GPT-6 Luna',provider:'OpenAI',inp:0.10,cache:0.01,out:0.50},
+    {name:'Claude Fable 5.2',provider:'Anthropic',inp:8,cache:0.20,out:40},
+    {name:'Claude Opus 5.6',provider:'Anthropic',inp:4,cache:0.20,out:20},
+    {name:'Claude Sonnet 5.6',provider:'Anthropic',inp:2,cache:0.10,out:10},
+    {name:'Claude Haiku 5.5',provider:'Anthropic',inp:0.10,cache:0.01,out:0.50},
+    {name:'Gemini 4 Carbon',provider:'Google',inp:4,cache:0.20,out:20},
+    {name:'Gemini 4 Neon',provider:'Google',inp:3,cache:0.15,out:15},
+    {name:'Gemini 4 Hydrogen',provider:'Google',inp:1.50,cache:0.075,out:7.50},
+    {name:'Gemini 3.5 Flash-Lite',provider:'Google',inp:0.30,cache:0.03,out:2.50}
+  ];
+  var PRESETS={
+    chat:{requests:50000,intok:2000,outtok:500,cached:0,tier:'1'},
+    summary:{requests:10000,intok:8000,outtok:300,cached:0,tier:'1'},
+    agent:{requests:20000,intok:15000,outtok:3000,cached:50,tier:'1'},
+    classify:{requests:500000,intok:600,outtok:20,cached:30,tier:'0.5'}
+  };
+  var $=function(id){return document.getElementById(id)};
+  var money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});
+  var moneySmall=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:4,maximumFractionDigits:4});
+  var numFmt=new Intl.NumberFormat('en-US');
+  function num(id){var v=parseFloat($(id).value);return isNaN(v)||v<0?0:v}
+  function fmtMoney(v){return v!==0&&Math.abs(v)<0.01?moneySmall.format(v):money.format(v)}
+  function fmtTokens(v){
+    if(v>=1e9)return (v/1e9).toFixed(2)+'B';
+    if(v>=1e6)return (v/1e6).toFixed(1)+'M';
+    if(v>=1e3)return (v/1e3).toFixed(1)+'K';
+    return numFmt.format(Math.round(v));
+  }
+  var select=$('in-model');
+  MODELS.concat([{name:'Custom',provider:'Your prices'}]).forEach(function(m){
+    var o=document.createElement('option');o.value=m.name;o.textContent=m.name+' ('+m.provider+')';select.appendChild(o);
+  });
+  select.value='Claude Sonnet 5.6';
+  function allModels(){
+    return MODELS.concat([{name:'Custom',provider:'Your prices',inp:num('in-cust-in'),cache:num('in-cust-cache'),out:num('in-cust-out')}]);
+  }
+  function monthlyCost(m,requests,intok,outtok,cachedShare,tier){
+    var inTok=requests*intok, outTok=requests*outtok;
+    var inCost=(inTok*(1-cachedShare)*m.inp+inTok*cachedShare*m.cache)/1e6;
+    var outCost=outTok*m.out/1e6;
+    return (inCost+outCost)*tier;
+  }
+  function calc(){
+    var requests=num('in-requests'),intok=num('in-intok'),outtok=num('in-outtok');
+    var cachedShare=Math.min(100,num('in-cached'))/100;
+    var tier=parseFloat($('in-tier').value)||1;
+    var rows=allModels().map(function(m){
+      var monthly=monthlyCost(m,requests,intok,outtok,cachedShare,tier);
+      return {m:m,monthly:monthly,per1k:requests>0?monthly/requests*1000:0};
+    }).sort(function(a,b){return a.monthly-b.monthly});
+    var body=$('cmp-body');body.innerHTML='';
+    rows.forEach(function(r,i){
+      var tr=document.createElement('tr');
+      if(i===0&&requests>0)tr.className='cheapest';
+      if(r.m.name===select.value)tr.className=(tr.className+' selected').trim();
+      var cells=[
+        r.m.name+' <span style="color:#94a3b8">('+r.m.provider+')</span>'+(i===0&&requests>0?'<span class="tag">CHEAPEST</span>':''),
+        money.format(r.m.inp),money.format(r.m.cache),money.format(r.m.out),
+        fmtMoney(r.per1k),fmtMoney(r.monthly)
+      ];
+      cells.forEach(function(c){var td=document.createElement('td');td.innerHTML=c;tr.appendChild(td)});
+      body.appendChild(tr);
+    });
+    var sel=rows.filter(function(r){return r.m.name===select.value})[0]||rows[0];
+    $('out-title').textContent='Estimate — '+sel.m.name;
+    $('out-intok').textContent=fmtTokens(requests*intok)+' tokens';
+    $('out-outtok').textContent=fmtTokens(requests*outtok)+' tokens';
+    $('out-perreq').textContent=requests>0?fmtMoney(sel.monthly/requests):'—';
+    $('out-per1k').textContent=fmtMoney(sel.per1k);
+    $('out-monthly').textContent=fmtMoney(sel.monthly);
+    $('out-yearly').textContent=fmtMoney(sel.monthly*12);
+    var cheapest=rows[0];
+    $('out-note').textContent=(requests>0&&cheapest.m.name!==sel.m.name)
+      ?'Cheapest for this workload: '+cheapest.m.name+' at '+fmtMoney(cheapest.monthly)+'/month — if its quality is enough for the task.'
+      :'List prices checked 30 December 2026; confirm the current rate with the provider.';
+  }
+  document.querySelectorAll('input,select').forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc)});
+  document.querySelectorAll('[data-preset]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var p=PRESETS[btn.getAttribute('data-preset')];if(!p)return;
+      $('in-requests').value=p.requests;$('in-intok').value=p.intok;$('in-outtok').value=p.outtok;
+      $('in-cached').value=p.cached;$('in-tier').value=p.tier;calc();
+    });
+  });
+  calc();
+})();
+</script>
+</body></html>
